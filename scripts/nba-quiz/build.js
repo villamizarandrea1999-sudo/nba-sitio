@@ -129,6 +129,7 @@ ${H2('More NBA Games')}
 <ul class="list-disc pl-lg space-y-2 text-on-surface-variant">
 <li>${int('/nba-connections/#play', 'NBA Connections')}: sort 16 NBA names into four groups of four. New puzzle daily.</li>
 <li>${int('/blog/nba-immaculate-grid/#play', 'NBA 3x3 Grid (Immaculate Grid basketball)')}: name a player for every team, award and stat square.</li>
+<li>${int('/basketball-quiz/#play', 'Basketball Quiz')}: general basketball questions on rules, the court, history, college hoops and the Olympics.</li>
 </ul>`;
 
 // ---------- assemble from the luka weight page ----------
@@ -153,7 +154,8 @@ const ld = [
 ].map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`).join('\n');
 const afterLd = tpl.slice(tpl.indexOf('</head>'), tpl.indexOf('<main'));
 let footer = tpl.slice(tpl.indexOf('</article>') + '</article>'.length);
-footer = footer.replace('<script src="../script.js"></script>', '<script src="../script.js"></script>\n<script src="../assets/nba-quiz.js"></script>');
+const CFG = `<script>window.QUIZ_CFG = { name: 'NBA Quiz', url: '/nba-quiz/', key: 'nbaquiz', more: 'try the general <a href="/basketball-quiz/#play">Basketball Quiz</a> or today\\'s <a href="/nba-connections/#play">NBA Connections</a>' };</script>`;
+footer = footer.replace('<script src="../script.js"></script>', `<script src="../script.js"></script>\n${CFG}\n<script src="../assets/nba-quiz.js"></script>\n<script src="../assets/quiz-engine.js"></script>`);
 if (!footer.includes('nba-quiz.js')) throw new Error('quiz script tag not added');
 const main = `<main class="max-w-container-max mx-auto px-grid-margin py-md">
 <div class="mb-md font-label-caps text-xs text-on-surface-variant">
