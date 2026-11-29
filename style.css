@@ -951,3 +951,29 @@ body {
 
 /* Ticker: pause on hover/focus so headlines can be read and clicked */
 .animate-ticker:hover, .animate-ticker:focus-within { animation-play-state: paused; }
+
+/* NBA Quiz (/nba-quiz/) */
+#quiz-app { color: #fff; min-height: 420px; }
+.quiz-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 20px; }
+.quiz-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.quiz-chip { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.75); }
+.quiz-d-E { background: rgba(111, 207, 100, 0.2); color: #a8e6a1; }
+.quiz-d-M { background: rgba(240, 210, 74, 0.2); color: #fbe98a; }
+.quiz-d-H { background: rgba(168, 117, 240, 0.25); color: #d3b3ff; }
+.quiz-q { font-size: clamp(20px, 2.6vw, 28px); font-weight: 700; line-height: 1.25; margin: 6px 0 18px; }
+.quiz-opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 768px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+.quiz-opt { text-align: left; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-size: 16px; font-weight: 600; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.quiz-opt:hover:not(:disabled) { background: rgba(255, 154, 61, 0.15); border-color: #ff9a3d; transform: translateY(-1px); }
+.quiz-opt:disabled { cursor: default; opacity: 0.7; }
+.quiz-opt.is-right { background: linear-gradient(135deg, #a8e6a1, #6fcf64); color: #1a1c1c; border-color: transparent; opacity: 1; }
+.quiz-opt.is-wrong { background: linear-gradient(135deg, #ff8a80, #e5534b); color: #1a1c1c; border-color: transparent; opacity: 1; }
+.quiz-why { min-height: 24px; margin: 16px 0 0; color: rgba(255, 255, 255, 0.85); font-size: 15px; line-height: 1.5; }
+.quiz-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.quiz-final { font-size: clamp(56px, 9vw, 96px); font-weight: 800; font-style: italic; line-height: 1; margin: 18px 0 8px; }
+.quiz-emoji { font-size: 22px; letter-spacing: 2px; margin-bottom: 8px; }
+.quiz-msg { color: rgba(255, 255, 255, 0.85); font-size: 17px; }
+.quiz-status { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #ffb77d; min-height: 18px; margin-top: 10px; }
+.quiz-more { color: rgba(255, 255, 255, 0.6); font-size: 14px; margin-top: 14px; }
+.quiz-more a { color: #ffb77d; text-decoration: underline; }
+.quiz-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
