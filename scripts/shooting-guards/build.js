@@ -135,6 +135,11 @@ ${table(['Player', 'PPG', 'Titles', 'MVP', 'All-NBA (1st)', 'All-Star'], hmRows)
 ${H2('How We Ranked Them')}
 <p>We counted a player as a shooting guard if Basketball-Reference lists the position for him and he spent most of his peak there. That includes Jerry West and James Harden, who are also listed at point guard. Vince Carter and Tracy McGrady, who split their careers between guard and forward, just miss our top 10. Then we weighed peak, winning, longevity and production. No formula decides the order, but every claim in this ranking is a number you can look up. Want to test how well you know these players? Try today's ${int('/blog/nba-immaculate-grid/#play', 'NBA GRID 3x3')}.</p>
 
+<div class="article-callout">
+<span class="callout-label">PLAY TODAY'S NBA GAMES</span>
+<p>Like NBA trivia? Take today's ${int('/nba-quiz/#play', 'NBA Quiz')}, 10 questions from easy to hard, or sort 16 names into four groups in ${int('/nba-connections/#play', 'NBA Connections')}.</p>
+</div>
+
 ${H2('Frequently Asked Questions')}
 <div class="space-y-md mt-sm">
 ${faqs.map(([q, a]) => `<div><h3 class="font-headline-md text-[18px] mb-1">${esc(q)}</h3><p class="text-on-surface-variant">${esc(a)}</p></div>`).join('\n')}

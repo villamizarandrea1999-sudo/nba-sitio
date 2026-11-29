@@ -17,6 +17,7 @@ const topTeams = Object.keys(byTeam).filter(t => byTeam[t].length === maxTeam).m
 const oldest = [...P].sort((a, b) => new Date(a.birth) - new Date(b.birth))[0];
 const youngest = [...P].sort((a, b) => new Date(b.birth) - new Date(a.birth))[0];
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const int = (href, txt) => `<a href="${href}" class="text-primary underline">${txt}</a>`;
 const bref = (id, txt) => `<a href="https://www.basketball-reference.com/players/${id[0]}/${id}.html" class="text-primary underline" rel="noopener" target="_blank">${txt}</a>`;
 const list = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
 const nameOf = n => { const p = P.find(x => x.name === n); if (!p) throw new Error('missing ' + n); return p; };
@@ -49,8 +50,8 @@ async function chart() {
 }
 
 // ---------- content ----------
-const title = "6'7 NBA Players: Every Active Player Listed at 6-7 (2026-27)";
-const desc = `${N} NBA players are listed at 6'7" this season, more than any other height. See every one by team, the best 6'7" players ever, and where the 6-7 meme began.`;
+const title = "6'7 NBA Players: Full 2026-27 List by Team + Best 6-7s Ever";
+const desc = `Every NBA player listed at 6'7" this season, team by team, plus the best 6'7" players right now and of all time, and where the "6-7" meme comes from.`;
 const faqs = [
   [`Which NBA players are 6'7"?`, `${N} players on 2026-27 NBA rosters are listed at 6'7", including LaMelo Ball, OG Anunoby, Khris Middleton, Amen and Ausar Thompson, Dyson Daniels and Brandon Miller. ${TW} of the ${N} are on two-way contracts.`],
   [`Is 6'7" tall for an NBA player?`, `Not by NBA standards. 6'7" is right in the middle: it's the league's median height and its most common one this season. Of ${TOTAL} rostered players, 246 are shorter and 219 are taller, and the average listing is about 6'6.8".`],
@@ -126,6 +127,11 @@ ${table(['Player', 'Career', 'Highlights'], legRows)}
 ${H2(`Why 6'7" Is a Meme Now: LaMelo Ball and "6-7"`)}
 <p>Heard kids shouting "six-seven" and wondered what's going on? Blame a song. <strong>"Doot Doot (6 7)"</strong> is a track by Philly rapper <strong>Skrilla</strong> that first came out in December 2024 and got its official release on February 7, 2025. People on TikTok started cutting <strong>LaMelo Ball</strong> highlights to the beat drop (he's listed at 6'7"), and in 2025 those edits blew up.</p>
 <p>After that it turned into a joke that could mean pretty much anything, all over TikTok and Instagram. Skrilla has said himself that there's no set meaning. Dictionary.com even made "67" its Word of the Year in October 2025. The basketball side of it is simple enough: 6'7" is LaMelo's height, and it's the most common height in the NBA.</p>
+
+<div class="article-callout">
+<span class="callout-label">PLAY TODAY'S NBA GAMES</span>
+<p>Like NBA trivia? Take today's ${int('/nba-quiz/#play', 'NBA Quiz')}, 10 questions from easy to hard, or sort 16 names into four groups in ${int('/nba-connections/#play', 'NBA Connections')}.</p>
+</div>
 
 ${H2('Frequently Asked Questions')}
 <div class="space-y-md mt-sm">

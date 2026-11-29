@@ -1,0 +1,751 @@
+{
+ "asOf": "2026-11-29",
+ "teams": {
+  "ATL": {
+   "name": "Atlanta Hawks",
+   "standard": [
+    "Nickeil Alexander-Walker",
+    "Dyson Daniels",
+    "Luguentz Dort",
+    "Zuby Ejiofor",
+    "Dorian Finney-Smith",
+    "Kingston Flemings",
+    "Mouhamed Gueye",
+    "Jalen Johnson",
+    "Corey Kispert",
+    "Jock Landale",
+    "CJ McCollum",
+    "Asa Newell",
+    "Onyeka Okongwu",
+    "Henri Veesaar",
+    "Aaron Wiggins"
+   ],
+   "twoWay": [
+    "Rafael Castro",
+    "RayJ Dennis",
+    "Jalen Wilson"
+   ]
+  },
+  "BOS": {
+   "name": "Boston Celtics",
+   "standard": [
+    "Chris Cenac Jr.",
+    "Mike Conley",
+    "Luka Garza",
+    "Paul George",
+    "Hugo Gonzalez",
+    "Ron Harper Jr.",
+    "Sam Hauser",
+    "Payton Pritchard",
+    "Neemias Queta",
+    "Mitchell Robinson",
+    "Baylor Scheierman",
+    "Jayson Tatum",
+    "Jordan Walsh",
+    "Derrick White"
+   ],
+   "twoWay": [
+    "Devin Carter",
+    "Dillon Mitchell",
+    "Amari Williams"
+   ]
+  },
+  "BRK": {
+   "name": "Brooklyn Nets",
+   "standard": [
+    "Mikel Brown Jr.",
+    "Noah Clowney",
+    "Egor Demin",
+    "Keon Ellis",
+    "Joshua Jefferson",
+    "Terance Mann",
+    "Josh Minott",
+    "Michael Porter Jr.",
+    "Drake Powell",
+    "Julius Randle",
+    "Ben Saraf",
+    "Day'Ron Sharpe",
+    "Nolan Traore",
+    "Moritz Wagner",
+    "Danny Wolf"
+   ],
+   "twoWay": [
+    "Tyler Bilodeau",
+    "Chaney Johnson",
+    "Grant Nelson"
+   ]
+  },
+  "CHO": {
+   "name": "Charlotte Hornets",
+   "standard": [
+    "Grayson Allen",
+    "Christian Anderson",
+    "Moussa Diabate",
+    "Sion James",
+    "Ryan Kalkbrenner",
+    "Kon Knueppel",
+    "Liam McNeeley",
+    "Brandon Miller",
+    "Royce O'Neale",
+    "Naz Reid",
+    "Tidjane Salaun",
+    "Dennis Schroder",
+    "Hannes Steinbach",
+    "Coby White",
+    "Grant Williams"
+   ],
+   "twoWay": [
+    "Michael Ajayi",
+    "Kylan Boswell",
+    "PJ Hall"
+   ]
+  },
+  "CHI": {
+   "name": "Chicago Bulls",
+   "standard": [
+    "Matas Buzelis",
+    "Nic Claxton",
+    "Zach Collins",
+    "Noa Essengue",
+    "Josh Giddey",
+    "Buddy Hield",
+    "Tre Jones",
+    "Leonard Miller",
+    "Isaac Okoro",
+    "Norman Powell",
+    "Jalen Smith",
+    "Dailyn Swain",
+    "Patrick Williams",
+    "Caleb Wilson"
+   ],
+   "twoWay": [
+    "Tobe Awaka",
+    "Jordan Hawkins",
+    "Jaylin Sellers"
+   ]
+  },
+  "CLE": {
+   "name": "Cleveland Cavaliers",
+   "standard": [
+    "Jarrett Allen",
+    "Thomas Bryant",
+    "Khalifa Diop",
+    "James Harden",
+    "Mario Hezonja",
+    "Sam Merrill",
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "Craig Porter Jr.",
+    "Tyrese Proctor",
+    "Meleek Thomas",
+    "Nae'Qwan Tomlin",
+    "Jaylon Tyson",
+    "Peyton Watson"
+   ],
+   "twoWay": [
+    "Zack Austin",
+    "Norchad Omier",
+    "Ernest Udeh Jr."
+   ]
+  },
+  "DAL": {
+   "name": "Dallas Mavericks",
+   "standard": [
+    "Santi Aldama",
+    "Tarik Biberovic",
+    "Max Christie",
+    "Moussa Cisse",
+    "Sergio de Larrea",
+    "Cooper Flagg",
+    "Daniel Gafford",
+    "Kyrie Irving",
+    "Morez Johnson Jr.",
+    "Dereck Lively II",
+    "Naji Marshall",
+    "Caleb Martin",
+    "Zaccharie Risacher",
+    "Marcus Sasser",
+    "P.J. Washington"
+   ],
+   "twoWay": [
+    "Walter Clayton Jr.",
+    "Jett Howard",
+    "Tobi Lawal"
+   ]
+  },
+  "DEN": {
+   "name": "Denver Nuggets",
+   "standard": [
+    "Marvin Bagley III",
+    "Christian Braun",
+    "Trevon Brazile",
+    "DeMar DeRozan",
+    "Alpha Diallo",
+    "Aaron Gordon",
+    "DaRon Holmes II",
+    "Cameron Johnson",
+    "Nikola Jokic",
+    "Spencer Jones",
+    "Tyus Jones",
+    "Jamal Murray",
+    "Zeke Nnaji",
+    "Julian Strawther"
+   ],
+   "twoWay": [
+    "Bryce Hopkins",
+    "Ryan Nembhard",
+    "Cam Whitmore"
+   ]
+  },
+  "DET": {
+   "name": "Detroit Pistons",
+   "standard": [
+    "John Collins",
+    "Cade Cunningham",
+    "Jalen Duren",
+    "Javonte Green",
+    "Ronald Holland II",
+    "Kevin Huerter",
+    "Daniss Jenkins",
+    "Isaiah Joe",
+    "Chaz Lanier",
+    "Ebuka Okorie",
+    "Taurean Prince",
+    "Paul Reed",
+    "Duncan Robinson",
+    "Tolu Smith",
+    "Ausar Thompson"
+   ],
+   "twoWay": [
+    "Elijah Harkless",
+    "Isaac Jones",
+    "Ugonna Onyenso"
+   ]
+  },
+  "GSW": {
+   "name": "Golden State Warriors",
+   "standard": [
+    "Charles Bassey",
+    "Jimmy Butler III",
+    "Stephen Curry",
+    "Draymond Green",
+    "Al Horford",
+    "Yaxel Lendeborg",
+    "De'Anthony Melton",
+    "Moses Moody",
+    "Georges Niang",
+    "Gary Payton II",
+    "Brandin Podziemski",
+    "Kristaps Porzingis",
+    "Will Richard",
+    "Gui Santos",
+    "Brandon Williams"
+   ],
+   "twoWay": [
+    "LJ Cryer",
+    "Graham Ike",
+    "Malevy Leons"
+   ]
+  },
+  "HOU": {
+   "name": "Houston Rockets",
+   "standard": [
+    "Steven Adams",
+    "Bogdan Bogdanovic",
+    "Clint Capela",
+    "Isaiah Crawford",
+    "Kevin Durant",
+    "Tari Eason",
+    "Alperen Sengun",
+    "Reed Sheppard",
+    "Marcus Smart",
+    "Jabari Smith Jr.",
+    "Jae'Sean Tate",
+    "Amen Thompson",
+    "Bruce Thornton",
+    "Fred VanVleet"
+   ],
+   "twoWay": [
+    "Quadir Copeland",
+    "Julian Phillips",
+    "Oscar Tshiebwe"
+   ]
+  },
+  "IND": {
+   "name": "Indiana Pacers",
+   "standard": [
+    "Johnny Furphy",
+    "Tyrese Haliburton",
+    "Jay Huff",
+    "Quenton Jackson",
+    "T.J. McConnell",
+    "Larry Nance Jr.",
+    "Andrew Nembhard",
+    "Aaron Nesmith",
+    "Kelly Oubre Jr.",
+    "Ben Sheppard",
+    "Pascal Siakam",
+    "Obi Toppin",
+    "Jarace Walker",
+    "Ivica Zubac"
+   ],
+   "twoWay": [
+    "Kobe Brown",
+    "Jalen Slawson",
+    "Braden Smith"
+   ]
+  },
+  "LAC": {
+   "name": "LA Clippers",
+   "standard": [
+    "Bradley Beal",
+    "Gradey Dick",
+    "Kris Dunn",
+    "Darius Garland",
+    "Rui Hachimura",
+    "Brandon Ingram",
+    "Isaiah Jackson",
+    "Derrick Jones Jr.",
+    "Brook Lopez",
+    "Baba Miller",
+    "Jordan Miller",
+    "Yanic Konan Niederhauser",
+    "Kobe Sanders",
+    "Max Strus",
+    "Keaton Wagler"
+   ],
+   "twoWay": [
+    "Cam Christie",
+    "Nick Martinelli",
+    "Jalen Pickett"
+   ]
+  },
+  "LAL": {
+   "name": "Los Angeles Lakers",
+   "standard": [
+    "Cameron Carr",
+    "Luka Doncic",
+    "Quentin Grimes",
+    "Jaden Hardy",
+    "Bronny James",
+    "Walker Kessler",
+    "Jake LaRavia",
+    "Kevon Looney",
+    "Sandro Mamukelashvili",
+    "Austin Reaves",
+    "Collin Sexton",
+    "Adou Thiero",
+    "Matisse Thybulle",
+    "Jarred Vanderbilt",
+    "Ziaire Williams"
+   ],
+   "twoWay": [
+    "Carson Cooper",
+    "Arthur Kaluma",
+    "Chris Manon"
+   ]
+  },
+  "MEM": {
+   "name": "Memphis Grizzlies",
+   "standard": [
+    "Cameron Boozer",
+    "Cedric Coward",
+    "Zach Edey",
+    "Jerami Grant",
+    "Taylor Hendricks",
+    "GG Jackson",
+    "Ty Jerome",
+    "Karim Lopez",
+    "Lawson Lovering",
+    "Kris Murray",
+    "Scotty Pippen Jr.",
+    "Quinten Post",
+    "Olivier-Maxence Prosper",
+    "Cam Spencer",
+    "Isaiah Stewart",
+    "Jaylen Wells"
+   ],
+   "twoWay": [
+    "Jahmai Mashack",
+    "Richie Saunders",
+    "Javon Small"
+   ]
+  },
+  "MIA": {
+   "name": "Miami Heat",
+   "standard": [
+    "Bam Adebayo",
+    "Giannis Antetokounmpo",
+    "Ryan Conwell",
+    "Simone Fontecchio",
+    "Myron Gardner",
+    "Tim Hardaway Jr.",
+    "Nikola Jovic",
+    "Pelle Larsson",
+    "Davion Mitchell",
+    "Bobby Portis",
+    "Nick Richards",
+    "Dru Smith",
+    "Klay Thompson",
+    "Andrew Wiggins"
+   ],
+   "twoWay": [
+    "Tre Donaldson",
+    "Vladislav Goldin",
+    "Keshad Johnson"
+   ]
+  },
+  "MIL": {
+   "name": "Milwaukee Bucks",
+   "standard": [
+    "Nate Ament",
+    "Brayden Burries",
+    "Ousmane Dieng",
+    "AJ Green",
+    "Tyler Herro",
+    "Kasparas Jakucionis",
+    "Jaime Jaquez Jr.",
+    "Kyle Kuzma",
+    "Caris LeVert",
+    "Bogoljub Markovic",
+    "Ryan Rollins",
+    "Jericho Sims",
+    "Gary Trent Jr.",
+    "Myles Turner",
+    "Kel'el Ware"
+   ],
+   "twoWay": [
+    "Kam Jones",
+    "Pete Nance",
+    "Cormac Ryan"
+   ]
+  },
+  "MIN": {
+   "name": "Minnesota Timberwolves",
+   "standard": [
+    "LaMelo Ball",
+    "Joan Beringer",
+    "Jaylen Clark",
+    "Donte DiVincenzo",
+    "Ayo Dosunmu",
+    "Anthony Edwards",
+    "Isaiah Evans",
+    "Rudy Gobert",
+    "Bones Hyland",
+    "Jonathan Kuminga",
+    "Trey Lyles",
+    "Jaden McDaniels",
+    "Terrence Shannon Jr.",
+    "Cody Williams"
+   ],
+   "twoWay": [
+    "Johni Broome",
+    "Zyon Pullin",
+    "Rocco Zikarsky"
+   ]
+  },
+  "NOP": {
+   "name": "New Orleans Pelicans",
+   "standard": [
+    "Saddiq Bey",
+    "Jeremiah Fears",
+    "AJ Johnson",
+    "Herbert Jones",
+    "DeAndre Jordan",
+    "Bennedict Mathurin",
+    "Karlo Matkovic",
+    "Bryce McGowens",
+    "Yves Missi",
+    "Trey Murphy III",
+    "Dejounte Murray",
+    "Jordan Poole",
+    "Derik Queen",
+    "Trendon Watford",
+    "Zion Williamson"
+   ],
+   "twoWay": [
+    "Malik Dia",
+    "Jaron Pierre Jr.",
+    "Julian Reese"
+   ]
+  },
+  "NYK": {
+   "name": "New York Knicks",
+   "standard": [
+    "Jose Alvarado",
+    "OG Anunoby",
+    "Mikal Bridges",
+    "Jalen Brunson",
+    "Jordan Clarkson",
+    "Pacome Dadiet",
+    "Mohamed Diawara",
+    "Andre Drummond",
+    "Josh Hart",
+    "Tyler Kolek",
+    "Miles McBride",
+    "Landry Shamet",
+    "Karl-Anthony Towns",
+    "James Wiseman"
+   ],
+   "twoWay": [
+    "Jaden Akins",
+    "Dalton Knecht",
+    "Tyler Nickel"
+   ]
+  },
+  "OKC": {
+   "name": "Oklahoma City Thunder",
+   "standard": [
+    "Alex Caruso",
+    "Nique Clifford",
+    "Shai Gilgeous-Alexander",
+    "Isaiah Hartenstein",
+    "Chet Holmgren",
+    "Aday Mara",
+    "Jared McCain",
+    "Ajay Mitchell",
+    "Thomas Sorber",
+    "Bennett Stirtz",
+    "Nikola Topic",
+    "Cason Wallace",
+    "Jalen Williams",
+    "Jaylin Williams",
+    "Kenrich Williams"
+   ],
+   "twoWay": [
+    "Brooks Barnhizer",
+    "Josh Dix",
+    "Micah Peavy"
+   ]
+  },
+  "ORL": {
+   "name": "Orlando Magic",
+   "standard": [
+    "Paolo Banchero",
+    "Desmond Bane",
+    "Goga Bitadze",
+    "Anthony Black",
+    "Jamal Cain",
+    "Jevon Carter",
+    "Wendell Carter Jr.",
+    "Tristan da Silva",
+    "Jonathan Isaac",
+    "Noah Penda",
+    "Kevin Porter Jr.",
+    "Jase Richardson",
+    "Jalen Suggs",
+    "Nikola Vucevic",
+    "Franz Wagner"
+   ],
+   "twoWay": [
+    "Colin Castleton",
+    "Alex Morales",
+    "Izaiyah Nelson"
+   ]
+  },
+  "PHI": {
+   "name": "Philadelphia 76ers",
+   "standard": [
+    "Dominick Barlow",
+    "Adem Bona",
+    "Jaylen Brown",
+    "Kentavious Caldwell-Pope",
+    "VJ Edgecombe",
+    "Justin Edwards",
+    "Joel Embiid",
+    "Ariel Hukporti",
+    "LeBron James",
+    "Tyrese Maxey",
+    "Labaron Philon Jr.",
+    "Anfernee Simons",
+    "Dean Wade",
+    "Jabari Walker"
+   ],
+   "twoWay": [
+    "Tacko Fall",
+    "Caleb Love",
+    "Rayan Rupert"
+   ]
+  },
+  "PHO": {
+   "name": "Phoenix Suns",
+   "standard": [
+    "Devin Booker",
+    "Jamaree Bouyea",
+    "Miles Bridges",
+    "Dillon Brooks",
+    "Ryan Dunn",
+    "Rasheer Fleming",
+    "Collin Gillespie",
+    "Jordan Goodwin",
+    "Jalen Green",
+    "Oso Ighodaro",
+    "Luke Kennard",
+    "Khaman Maluach",
+    "Koa Peat",
+    "Mark Williams"
+   ],
+   "twoWay": [
+    "Duop Reath",
+    "Pat Spencer",
+    "Drew Timme"
+   ]
+  },
+  "POR": {
+   "name": "Portland Trail Blazers",
+   "standard": [
+    "Deni Avdija",
+    "Toumani Camara",
+    "Branden Carlson",
+    "Sidy Cissoko",
+    "Donovan Clingan",
+    "Yang Hansen",
+    "Scoot Henderson",
+    "Jrue Holiday",
+    "Vit Krejci",
+    "Damian Lillard",
+    "Ja Morant",
+    "Micah Potter",
+    "Shaedon Sharpe",
+    "Robert Williams III"
+   ],
+   "twoWay": [
+    "Jayson Kent",
+    "John Tonje",
+    "Chris Youngblood"
+   ]
+  },
+  "SAC": {
+   "name": "Sacramento Kings",
+   "standard": [
+    "Precious Achiuwa",
+    "Darius Acuff Jr.",
+    "Dylan Cardwell",
+    "De'Andre Hunter",
+    "Alex Karaban",
+    "Zach LaVine",
+    "Malik Monk",
+    "Keegan Murray",
+    "Daeqwon Plowden",
+    "Mason Plumlee",
+    "Maxime Raynaud",
+    "Domantas Sabonis",
+    "Emanuel Sharp",
+    "Ben Simmons",
+    "Gabe Vincent"
+   ],
+   "twoWay": [
+    "Leaky Black",
+    "Jonathan Mogbo",
+    "Sean Pedulla"
+   ]
+  },
+  "SAS": {
+   "name": "San Antonio Spurs",
+   "standard": [
+    "Harrison Barnes",
+    "Carter Bryant",
+    "Stephon Castle",
+    "Julian Champagnie",
+    "De'Aaron Fox",
+    "Dylan Harper",
+    "Tobias Harris",
+    "Keldon Johnson",
+    "Luke Kornet",
+    "Jordan McLaughlin",
+    "Jayden Quaintance",
+    "Tarris Reed Jr.",
+    "Devin Vassell",
+    "Victor Wembanyama"
+   ],
+   "twoWay": [
+    "Maliq Brown",
+    "Ja'Kobi Gillespie",
+    "David Jones Garcia"
+   ]
+  },
+  "TOR": {
+   "name": "Toronto Raptors",
+   "standard": [
+    "Kyle Anderson",
+    "Scottie Barnes",
+    "RJ Barrett",
+    "Jamison Battle",
+    "Jaden Bradley",
+    "Allen Graves",
+    "Trayce Jackson-Davis",
+    "Kawhi Leonard",
+    "Alijah Martin",
+    "Collin Murray-Boyles",
+    "Jakob Poeltl",
+    "Immanuel Quickley",
+    "Jamal Shead",
+    "Ja'Kobe Walter"
+   ],
+   "twoWay": [
+    "Nate Bittle",
+    "Kevin McCullar Jr.",
+    "Malachi Smith"
+   ]
+  },
+  "UTA": {
+   "name": "Utah Jazz",
+   "standard": [
+    "Ace Bailey",
+    "Mo Bamba",
+    "Tony Bradley",
+    "Isaiah Collier",
+    "Kyle Filipowski",
+    "Keyonte George",
+    "Josh Green",
+    "Jaxson Hayes",
+    "Jaren Jackson Jr.",
+    "Lauri Markkanen",
+    "Svi Mykhailiuk",
+    "Jusuf Nurkic",
+    "Josh Okogie",
+    "Darryn Peterson",
+    "Brice Sensabaugh"
+   ],
+   "twoWay": [
+    "Jonas Aidoo",
+    "Kobe Bufkin",
+    "Harrison Ingram"
+   ]
+  },
+  "WAS": {
+   "name": "Washington Wizards",
+   "standard": [
+    "Deandre Ayton",
+    "Bub Carrington",
+    "Justin Champagnie",
+    "Bilal Coulibaly",
+    "Anthony Davis",
+    "AJ Dybantsa",
+    "Kyshawn George",
+    "Anthony Gill",
+    "Tre Johnson",
+    "Tre Mann",
+    "Khris Middleton",
+    "Will Riley",
+    "Alex Sarr",
+    "Tristan Vukcevic",
+    "Trae Young"
+   ],
+   "twoWay": [
+    "Reece Beekman",
+    "Felix Okpara",
+    "Jamir Watkins"
+   ]
+  }
+ },
+ "dropped": [
+  "CHI: Orlando Robinson (waived 2026-11-24)",
+  "CLE: Riley Minix (waived 2026-11-18)",
+  "LAC: Blake Wesley (waived 2026-10-17)",
+  "LAL: AK Okereke (waived 2026-10-28)"
+ ],
+ "tenDay": [
+  "MEM: Lawson Lovering (10-day, 2026-11-27)"
+ ]
+}
