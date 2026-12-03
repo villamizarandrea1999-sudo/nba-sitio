@@ -139,6 +139,7 @@ ${H2('More Basketball Games')}
 <li>${int('/nba-quiz/#play', 'NBA Quiz')}: 10 NBA-only trivia questions a day on MVPs, champions, the draft and records.</li>
 <li>${int('/nba-connections/#play', 'NBA Connections')}: sort 16 NBA names into four groups of four.</li>
 <li>${int('/blog/nba-immaculate-grid/#play', 'NBA 3x3 Grid (Immaculate Grid basketball)')}: name a player for every team, award and stat square.</li>
+<li>${int('/nba-puzzles/', 'All NBA puzzles')}: every NBA GRID game in one place.</li>
 </ul>`;
 
 // ---------- assemble from the luka weight page ----------

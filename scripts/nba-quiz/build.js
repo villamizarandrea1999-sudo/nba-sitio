@@ -129,6 +129,7 @@ ${H2('More NBA Games')}
 <ul class="list-disc pl-lg space-y-2 text-on-surface-variant">
 <li>${int('/nba-connections/#play', 'NBA Connections')}: sort 16 NBA names into four groups of four. New puzzle daily.</li>
 <li>${int('/blog/nba-immaculate-grid/#play', 'NBA 3x3 Grid (Immaculate Grid basketball)')}: name a player for every team, award and stat square.</li>
+<li>${int('/nba-puzzles/', 'All NBA puzzles')}: every NBA GRID game in one place.</li>
 <li>${int('/basketball-quiz/#play', 'Basketball Quiz')}: general basketball questions on rules, the court, history, college hoops and the Olympics.</li>
 </ul>`;
 
