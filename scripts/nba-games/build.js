@@ -29,13 +29,13 @@ async function day(key) {
   const html = [
     '<p class="font-label-caps text-xs"><a href="#today" class="text-primary underline">TODAY</a><span class="mx-2">·</span><a href="#tomorrow" class="text-primary underline">TOMORROW</a><span class="mx-2">·</span><a href="#scores" class="text-primary underline">LAST NIGHT\'S SCORES</a><span class="mx-2">·</span><a href="#schedule" class="text-primary underline">NEXT 7 DAYS</a></p>',
     h2('today', `NBA Games Today: <span id="games-today-date">${G.longDate(today)}</span>`),
-    `<div id="games-today-table" data-date="${today}">${G.todayTable(tod)}</div>`,
+    `<div id="games-today-table" data-date="${today}">${G.todayTable(tod, today)}</div>`,
     h2('tomorrow', `NBA Games Tomorrow: ${G.longDate(keys[2])}`),
-    G.scheduleTable(tom, 'No NBA games are scheduled tomorrow.'),
+    G.scheduleTable(tom, 'No NBA games are scheduled tomorrow.', keys[2]),
     h2('scores', `Last Night's NBA Scores: ${G.longDate(keys[0])}`),
     G.resultsTable(yest),
     h2('schedule', 'NBA Games Schedule: Next 7 Days'),
-    G.weekList(week.map((games, i) => ({ key: keys[3 + i], games }))),
+    G.weekTable(week.map((games, i) => ({ key: keys[3 + i], games }))),
     '<p class="text-on-surface-variant text-body-md mt-sm">Schedule, TV and scores from ESPN\'s scoreboard, refreshed every night; today\'s table updates live in your browser. National TV is listed when a game is on ABC, ESPN, NBC, Peacock, Prime Video or NBA TV; everything else airs on the teams\' local channels and NBA League Pass.</p>'
   ].join('\n');
 

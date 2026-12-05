@@ -53,11 +53,39 @@
     var n = esc(t.name);
     return (bold ? '<strong>' + n + '</strong>' : n) + r + s;
   }
-  function tbd(g) { return g.away.abbr === 'TBD' && g.home.abbr === 'TBD'; }
+  function tbd(g) { return !g.group && g.away.abbr === 'TBD' && g.home.abbr === 'TBD'; }
+  // "NBA Cup - Quarterfinals" -> stage "Quarterfinals"; "... - May be played on Dec. 9" -> alt "Dec 9"
+  function cupStage(g) { var m = /NBA Cup\s*-\s*([A-Za-z ]+?)(?:\s*-|$)/.exec(g.note || ''); return m ? m[1].trim() : ''; }
+  function altDay(g) { var m = /May be played on ([A-Z][a-z]{2})\.? (\d{1,2})/.exec(g.note || ''); return m ? m[1] + ' ' + m[2] : ''; }
+  function badge(g) {
+    var st = cupStage(g);
+    if (!st) return '';
+    var one = st.replace(/finals$/i, 'final').replace(/^Championship$/i, 'Championship');
+    return '<span class="font-label-caps text-[10px] text-primary block">NBA CUP ' + esc(one.toUpperCase()) + '</span>';
+  }
+  function monthDay(key) {
+    return new Date(Date.UTC(+key.slice(0, 4), +key.slice(4, 6) - 1, +key.slice(6, 8), 12)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+  // games whose teams are not set yet (Cup knockouts) collapse into one row per round
+  function collapse(gs, key) {
+    var out = [], groups = {};
+    gs.forEach(function (g) {
+      if (!tbd(g)) { out.push(g); return; }
+      var k = g.note || 'TBD';
+      if (!groups[k]) { groups[k] = { group: true, n: 0, note: g.note, start: g.start, state: 'pre', detail: 'TBD', tv: g.tv, key: key }; out.push(groups[k]); }
+      groups[k].n++;
+    });
+    return out;
+  }
   function matchup(g) {
-    if (tbd(g)) return esc(g.note || 'Matchup TBD') + ' <span class="text-xs">(teams TBD)</span>';
+    if (g.group) {
+      var st = cupStage(g), alt = altDay(g);
+      var title = st ? 'NBA Cup ' + st : (g.note || 'Matchup TBD');
+      return '<strong>' + esc(title) + (alt && g.key ? ' (' + esc(monthDay(g.key)) + ' or ' + esc(alt) + ')' : '') + '</strong>: ' +
+        g.n + ' game' + (g.n === 1 ? '' : 's') + ', teams TBD';
+    }
     var live = g.state !== 'pre';
-    return team(g.away, live, g.completed && g.away.winner) + '<br/><span class="text-xs">at</span> ' +
+    return badge(g) + team(g.away, live, g.completed && g.away.winner) + '<br/><span class="text-xs">at</span> ' +
       team(g.home, live, g.completed && g.home.winner);
   }
   var TH = '<thead><tr class="border-b-2 border-on-surface">';
@@ -72,37 +100,47 @@
   }
   function sortGames(gs) { return gs.slice().sort(function (a, b) { return new Date(a.start) - new Date(b.start); }); }
   // Today: status/time, matchup with live scores, TV
-  function todayTable(gs) {
+  function todayTable(gs, key) {
     if (!gs.length) return '<p>No NBA games are scheduled today.</p>';
     var live = gs.filter(function (g) { return g.state === 'in'; }).length;
     var done = gs.filter(function (g) { return g.state === 'post'; }).length;
     var lead = '<p><strong>' + gs.length + ' NBA game' + (gs.length === 1 ? '' : 's') + ' today.</strong> ' +
       (live ? live + ' in progress now. ' : '') + (done ? done + ' final. ' : '') +
       'All times Eastern; scores update live while this page is open.</p>';
-    return lead + table(['Time / Status', 'Matchup', 'TV'], sortGames(gs).map(function (g) { return row([status(g), matchup(g), esc(g.tv)]); }));
+    return lead + table(['Time / Status', 'Matchup', 'TV'], collapse(sortGames(gs), key).map(function (g) { return row([status(g), matchup(g), esc(g.tv)]); }));
   }
-  function scheduleTable(gs, empty) {
+  function scheduleTable(gs, empty, key) {
     if (!gs.length) return '<p>' + empty + '</p>';
     return '<p>' + gs.length + ' game' + (gs.length === 1 ? '' : 's') + ' on the schedule. All times Eastern.</p>' +
-      table(['Tip-off', 'Matchup', 'TV'], sortGames(gs).map(function (g) { return row([status(g), matchup(g), esc(g.tv)]); }));
+      table(['Tip-off', 'Matchup', 'TV'], collapse(sortGames(gs), key).map(function (g) { return row([status(g), matchup(g), esc(g.tv)]); }));
   }
   function resultsTable(gs) {
     var fin = gs.filter(function (g) { return g.state === 'post'; });
     if (!fin.length) return '<p>No NBA games were played last night.</p>';
     return table(['Final', 'Score'], sortGames(fin).map(function (g) { return row([esc(g.detail || 'Final'), matchup(g)]); }));
   }
-  function weekList(days) {
+  // next days as one table: date, tip-off, full team names, TV
+  function weekTable(days) {
     var any = days.some(function (d) { return d.games.length; });
     if (!any) return '<p>No NBA games are scheduled in the next few days.</p>';
-    return '<ul class="list-disc pl-6 space-y-1">' + days.map(function (d) {
-      var gs = sortGames(d.games);
-      return '<li><strong>' + shortDate(d.key) + '</strong> (' + gs.length + ' game' + (gs.length === 1 ? '' : 's') + '): ' +
-        (gs.length ? gs.map(function (g) { return (tbd(g) ? esc(g.note || 'TBD') : esc(g.away.abbr) + ' at ' + esc(g.home.abbr)) + (g.tv.indexOf('Local') === 0 ? '' : ' (' + esc(g.tv) + ')'); }).join(', ') : 'no games') + '</li>';
-    }).join('') + '</ul>';
+    var alts = {};
+    days.forEach(function (d) { d.games.forEach(function (g) { var a = altDay(g); if (a) alts[a] = cupStage(g) || 'NBA Cup'; }); });
+    var rows = [];
+    days.forEach(function (d) {
+      var date = '<strong>' + esc(shortDate(d.key)) + '</strong>';
+      var items = collapse(sortGames(d.games), d.key);
+      if (!items.length) {
+        var md = monthDay(d.key);
+        rows.push(row([date, '—', 'No games scheduled' + (alts[md] ? ' (the NBA Cup ' + esc(alts[md].toLowerCase()) + ' may be played this day)' : ''), '']));
+        return;
+      }
+      items.forEach(function (g, i) { rows.push(row([i ? '' : date, status(g), matchup(g), esc(g.tv)])); });
+    });
+    return table(['Date', 'Tip-off', 'Matchup', 'TV'], rows);
   }
   var api = {
     SB: SB, etKey: etKey, addDays: addDays, longDate: longDate, shortDate: shortDate, parse: parse,
-    todayTable: todayTable, scheduleTable: scheduleTable, resultsTable: resultsTable, weekList: weekList
+    todayTable: todayTable, scheduleTable: scheduleTable, resultsTable: resultsTable, weekTable: weekTable
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
@@ -115,7 +153,7 @@
     var key = etKey(new Date());
     fetch(SB + key, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       var gs = (j.events || []).map(parse);
-      box.innerHTML = todayTable(gs);
+      box.innerHTML = todayTable(gs, key);
       if (head && box.getAttribute('data-date') !== key) { head.textContent = longDate(key); box.setAttribute('data-date', key); }
       var pending = gs.some(function (g) { return g.state !== 'post'; });
       var live = gs.some(function (g) { return g.state === 'in'; });
