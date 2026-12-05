@@ -31,19 +31,56 @@ ${rows}
 <p class="article-caption">Rosters as of ${S}, from Basketball-Reference team rosters and ESPN team rosters and transactions.${tenDayTeams.size ? ' *Includes a player on a 10-day contract, which counts as a standard roster spot.' : ''} Rosters change with every signing, waiver and trade, so we refresh this table during the season.</p>
 <!-- /AUTO:ROSTER-COUNT -->`;
 
+// every player, by team, with a search box (names stay in the HTML so search engines read them)
+const tenDayNames = new Set(cur.tenDay.map(x => x.replace(/^\w+:\s*/, '').replace(/\s*\(.*$/, '')));
+const escH = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const teamBlock = t => {
+  const li = [...t.standard.slice().sort().map(p => `<li>${escH(p)}${tenDayNames.has(p) ? ' <span class="text-xs">(10-day)</span>' : ''}</li>`),
+    ...t.twoWay.slice().sort().map(p => `<li>${escH(p)} <span class="text-xs">(two-way)</span></li>`)].join('');
+  return `<div class="pl-team" data-team="${escH(t.name.toLowerCase())}"><h3 class="font-headline-md text-[18px] mt-md mb-1">${escH(t.name)} <span class="text-xs text-on-surface-variant">(${t.standard.length} + ${t.twoWay.length} two-way)</span></h3><ul class="pl-list">${li}</ul></div>`;
+};
+const list = `<!-- AUTO:PLAYER-LIST -->
+<h2 id="player-list" class="font-headline-md text-headline-md uppercase italic mt-lg mb-sm">Every NBA Player on a 2026-27 Roster (Searchable)</h2>
+<p>Here are all ${all} players on NBA rosters as of ${S}, team by team. Type a player's name or a team to filter the list. Two-way players are marked, and so are players on 10-day contracts.</p>
+<div class="pl-search"><label for="pl-q" class="sr-only">Search NBA players or teams</label><input id="pl-q" type="search" placeholder="Search a player or team, e.g. Wembanyama or Celtics" autocomplete="off"/><span id="pl-count" class="text-xs text-on-surface-variant">${all} players</span></div>
+<div id="pl-teams">
+${T.map(teamBlock).join('\n')}
+</div>
+<p id="pl-none" class="text-on-surface-variant" hidden>No player or team matches that search.</p>
+<script>
+(function () {
+  var q = document.getElementById('pl-q'), teams = document.querySelectorAll('.pl-team'), count = document.getElementById('pl-count'), none = document.getElementById('pl-none');
+  var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); };
+  q.addEventListener('input', function () {
+    var v = norm(q.value.trim()), shown = 0;
+    teams.forEach(function (t) {
+      var teamHit = !v || norm(t.getAttribute('data-team')).indexOf(v) >= 0, any = false;
+      t.querySelectorAll('li').forEach(function (li) { var hit = teamHit || norm(li.textContent).indexOf(v) >= 0; li.hidden = !hit; if (hit) { any = true; shown++; } });
+      t.hidden = !any;
+    });
+    count.textContent = v ? shown + ' of ${all} players' : '${all} players';
+    none.hidden = shown > 0;
+  });
+})();
+</script>
+<p class="article-caption">Rosters as of ${S}. Same sources as the table above: Basketball-Reference and ESPN team rosters and transactions.</p>
+<!-- /AUTO:PLAYER-LIST -->`;
+
 let h = fs.readFileSync(F, 'utf8');
 const rep = (re, to, label) => { if (!re.test(h)) throw new Error('not found: ' + label); h = h.replace(re, to); };
 if (h.includes('<!-- AUTO:ROSTER-COUNT -->')) rep(/<!-- AUTO:ROSTER-COUNT -->[\s\S]*?<!-- \/AUTO:ROSTER-COUNT -->/, table, 'table');
 else rep(/(<h2 class="font-headline-md text-headline-md uppercase italic mt-lg mb-sm">Roster Size at a Glance<\/h2>)/, table + '\n\n$1', 'glance heading');
+if (h.includes('<!-- AUTO:PLAYER-LIST -->')) rep(/<!-- AUTO:PLAYER-LIST -->[\s\S]*?<!-- \/AUTO:PLAYER-LIST -->/, list, 'player list');
+else rep(/(<!-- \/AUTO:ROSTER-COUNT -->)/, '$1\n\n' + list, 'after table');
 // numbers that follow the table
-rep(/(<span class="callout-label">QUICK ANSWER<\/span>\s*<p>)[\s\S]*?(<\/p>)/, `$1As of ${S}, there are <strong>${all} players on NBA rosters</strong>: ${std} on standard contracts and ${tw} on two-way contracts. The league's limit is 450 standard roster spots (30 teams × 15 players), or 540 counting the three two-way spots each team can add.$2`, 'quick answer');
+rep(/(<span class="callout-label">QUICK ANSWER<\/span>\s*<p>)[\s\S]*?(<\/p>)/, `$1As of ${S}, there are <strong>${all} players on NBA rosters</strong>: ${std} on standard contracts and ${tw} on two-way contracts. The league's limit is 450 standard roster spots (30 teams × 15 players), or 540 counting the three two-way spots each team can add. <a href="#player-list" class="text-primary underline">See every player, team by team</a>.$2`, 'quick answer');
 h = h.replace(/<li><strong>On NBA rosters[^<]*<\/strong>[^<]*<\/li>\n?/g, '');
 rep(/(<li><strong>Max total rostered players \(incl\. two-way\):<\/strong> ~540<\/li>)/, `$1\n<li><strong>On NBA rosters (${S}):</strong> ${all} (${std} standard, ${tw} two-way)</li>`, 'glance list');
 const faq1 = `As of ${S}, ${all} players are on NBA rosters: ${std} on standard contracts and ${tw} on two-way contracts. The maximum is 450 standard roster spots, 15 for each of the 30 teams, plus up to three two-way players per team.`;
 rep(/("name": "How many NBA players are there right now\?", "acceptedAnswer": \{ "@type": "Answer", "text": ")[^"]*/, `$1${faq1}`, 'faq1 ld');
 rep(/(How many NBA players are there right now\?<\/h3><p class="text-on-surface-variant">)[^<]*/, `$1${faq1}`, 'faq1 html');
 rep(/"dateModified": "[^"]*"/, `"dateModified": "${AS_OF}"`, 'dateModified');
-h = h.replace(/\n<span>•<\/span>\n<span class="byline-updated">Updated <time datetime="[^"]*">[^<]*<\/time><\/span>/, '');
+h = h.replace(/\r?\n<span>•<\/span>\r?\n<span class="byline-updated">Updated <time datetime="[^"]*">[^<]*<\/time><\/span>/g, '');
 rep(/(<span class="byline-published">Published <time datetime="2026-08-15">August 15, 2026<\/time><\/span>)/, `$1\n<span>•</span>\n<span class="byline-updated">Updated <time datetime="${AS_OF}">${H}</time></span>`, 'byline');
 fs.writeFileSync(F, h);
 console.log(`as of ${AS_OF}: ${all} players (${std} standard, ${tw} two-way); ${n15} teams at 15, ${n14} at 14`);

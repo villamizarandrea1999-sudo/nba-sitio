@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-29",
+ "asOf": "2026-12-05",
  "teams": {
   "ATL": {
    "name": "Atlanta Hawks",
@@ -449,6 +449,7 @@
    "standard": [
     "Saddiq Bey",
     "Jeremiah Fears",
+    "Jalen Green",
     "AJ Johnson",
     "Herbert Jones",
     "DeAndre Jordan",
@@ -457,7 +458,6 @@
     "Bryce McGowens",
     "Yves Missi",
     "Trey Murphy III",
-    "Dejounte Murray",
     "Jordan Poole",
     "Derik Queen",
     "Trendon Watford",
@@ -578,10 +578,10 @@
     "Rasheer Fleming",
     "Collin Gillespie",
     "Jordan Goodwin",
-    "Jalen Green",
     "Oso Ighodaro",
     "Luke Kennard",
     "Khaman Maluach",
+    "Dejounte Murray",
     "Koa Peat",
     "Mark Williams"
    ],
@@ -693,7 +693,6 @@
    "standard": [
     "Ace Bailey",
     "Mo Bamba",
-    "Tony Bradley",
     "Isaiah Collier",
     "Kyle Filipowski",
     "Keyonte George",
@@ -705,7 +704,8 @@
     "Jusuf Nurkic",
     "Josh Okogie",
     "Darryn Peterson",
-    "Brice Sensabaugh"
+    "Brice Sensabaugh",
+    "Cam Thomas"
    ],
    "twoWay": [
     "Jonas Aidoo",

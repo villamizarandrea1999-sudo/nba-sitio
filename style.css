@@ -1006,3 +1006,9 @@ body {
 .cup-champ { margin-top: 8px; font-weight: 700; text-align: center; }
 @media (min-width: 640px) { .cup-east .cup-qf { order: 2; } }
 @media (max-width: 639px) { .cup-conf { grid-template-columns: 1fr; } }
+
+/* searchable player list (/blog/how-many-nba-players-are-there/) */
+.pl-search { position: sticky; top: 64px; z-index: 5; background: #f9f9f8; padding: 10px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pl-search input { flex: 1; min-width: 220px; border: 2px solid #1c1b1b; border-radius: 8px; padding: 10px 12px; font-size: 16px; background: #fff; }
+.pl-list { columns: 2; column-gap: 24px; font-size: 15px; line-height: 1.6; padding-left: 0; list-style: none; }
+@media (min-width: 768px) { .pl-list { columns: 3; } }
