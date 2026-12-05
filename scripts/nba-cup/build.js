@@ -32,6 +32,7 @@ const title = 'NBA Cup Bracket 2026: Standings, Schedule, Results & Prize Money'
 const h1 = 'NBA Cup Bracket 2026: Standings, Schedule, Results & Prize Money';
 const desc = 'The 2026 NBA Cup bracket with every knockout result, the semifinal and final schedule, final group standings, wild cards and prize money per player. Updated after every game.';
 const faqs = [
+  ['What is the NBA Cup?', 'The Emirates NBA Cup is the NBA\'s in-season tournament. It began in 2023 as the In-Season Tournament and was renamed the Emirates NBA Cup in 2024. Teams play four group games, and eight teams advance to a single-elimination knockout round that ends with the championship game in December.'],
   ['Who is in the 2026 NBA Cup bracket?', 'Eight teams made the knockout round. In the West: the Dallas Mavericks (1), Portland Trail Blazers (2), Memphis Grizzlies (3) and San Antonio Spurs (4, wild card). In the East: the Detroit Pistons (1), Atlanta Hawks (2), Philadelphia 76ers (3) and Boston Celtics (4, wild card).'],
   ['When are the 2026 NBA Cup semifinals?', 'The semifinals are on December 8 and/or December 9, 2026, at the home arena of the higher-seeded team in each conference. Both are on Prime Video.'],
   ['When and where is the 2026 NBA Cup final?', 'The championship game is Friday, December 11, 2026, at 8:00 PM ET at Hinkle Fieldhouse in Indianapolis, on Prime Video. It is the first NBA Cup final away from Las Vegas.'],
@@ -122,19 +123,29 @@ async function image() {
   const live = `<!-- CUP_LIVE_START -->\n<div class="article-callout">\n<span class="callout-label">WHERE THE BRACKET STANDS</span>\n<p id="cup-summary">${summary}</p>\n</div>\n${H2('2026 NBA Cup Bracket', 'bracket')}\n<div id="cup-bracket">${bracket}</div>\n<p class="article-caption">Seeds from NBA.com; No. 4 in each conference is the wild card. Results and times from ESPN's scoreboard. The bracket refreshes while this page is open.</p>\n${H2('NBA Cup Knockout Schedule & Results', 'schedule')}\n${table(['Round', 'Date', 'Matchup / result', 'Time (ET)', 'Arena'], sched)}\n<p class="article-caption">All knockout games are on Prime Video.</p>\n<!-- CUP_LIVE_END -->`;
 
   // keep the publish date; move dateModified only when the live block changes
-  let UPDATED = PUB;
+  // dateModified is a full Eastern-time timestamp, shown in the byline as "Updated Dec. 5, 2026, 11:30 AM ET"
+  const nowET = () => {
+    const d = new Date();
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'shortOffset' }).formatToParts(d).map(x => [x.type, x.value]));
+    const off = (p.timeZoneName.match(/GMT([+-]\d+)/) || [, '-5'])[1];
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00${off[0]}${off.slice(1).padStart(2, '0')}:00`;
+  };
+  let UPDATED = nowET();
   if (fs.existsSync(OUT)) {
     const old = fs.readFileSync(OUT, 'utf8');
     const oldLive = (old.match(/<!-- CUP_LIVE_START -->[\s\S]*?<!-- CUP_LIVE_END -->/) || [''])[0];
-    const oldMod = (old.match(/"dateModified": "([^"]+)"/) || [])[1] || PUB;
-    UPDATED = oldLive === live ? oldMod : G.etKey(new Date()).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
-    if (UPDATED < PUB) UPDATED = PUB;
+    const oldMod = (old.match(/"dateModified": "([^"]+)"/) || [])[1];
+    if (oldLive === live && oldMod && oldMod.includes('T')) UPDATED = oldMod;
   }
-  const UPDATED_H = new Date(UPDATED + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const upD = new Date(UPDATED);
+  const UPDATED_H = upD.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric' }) + ', ' +
+    upD.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET';
 
   const body = `
 ${live}
-<p>The ${int('#bracket', 'NBA Cup bracket')} is down to eight teams. The group stage ended on November 27, and the six group winners plus one wild card from each conference moved into a single-elimination knockout round: quarterfinals on December 4 and 5, semifinals on December 8 and 9, and the championship game on <strong>December 11 at Hinkle Fieldhouse in Indianapolis</strong>. Below are the full bracket, the knockout schedule, the final group standings, how the seeds were set and how much money the players are playing for.</p>
+${H2('What Is the NBA Cup?', 'what-is-the-nba-cup')}
+<p>The <strong>Emirates NBA Cup</strong> is the NBA's in-season tournament. It started in 2023 as the In-Season Tournament and took its current name, with Emirates as title sponsor, in 2024. All 30 teams play four group games between late October and the end of November, and the best eight move on to a single-elimination knockout round in December. Every game except the final also counts in the regular-season standings, and the players on the eight knockout teams compete for prize money.</p>
+<p>The 2026 ${int('#bracket', 'NBA Cup bracket')} is down to eight teams. The group stage ended on November 27, and the six group winners plus one wild card from each conference moved into a single-elimination knockout round: quarterfinals on December 4 and 5, semifinals on December 8 and 9, and the championship game on <strong>December 11 at Hinkle Fieldhouse in Indianapolis</strong>. Below are the full bracket, the knockout schedule, the final group standings, how the seeds were set and how much money the players are playing for.</p>
 
 ${H2('NBA Cup Standings 2026: Final Group Tables', 'standings')}
 <p>Thirty teams played four group games each between October 30 and November 27, in three groups of five per conference. The winner of each group advanced, along with the second-place team with the best record in each conference. Both wild cards went 3-1: the <strong>Boston Celtics</strong> (+67 point differential) in the East and the <strong>San Antonio Spurs</strong> (+51) in the West.</p>
@@ -146,7 +157,7 @@ ${H2('How the 2026 NBA Cup Bracket Works', 'format')}
 <ul class="list-disc pl-lg space-y-2">
 <li><strong>Seeding:</strong> the three group winners in each conference are seeded 1 to 3 by group record and tiebreakers. The wild card is always the No. 4 seed, even with a better record than a group winner.</li>
 <li><strong>Quarterfinals:</strong> No. 1 hosts No. 4, and No. 2 hosts No. 3.</li>
-<li><strong>Semifinals:</strong> new this season, they are played at the higher seed's home arena instead of a neutral site, on December 8 or 9.</li>
+<li><strong>Semifinals:</strong> new this season, they are played at the higher seed's home arena instead of a neutral site, on December 8 and/or 9.</li>
 <li><strong>Final:</strong> a neutral-site game on December 11 at Hinkle Fieldhouse, the historic Butler University arena in Indianapolis. The first three NBA Cup finals were played in Las Vegas.</li>
 <li><strong>Group tiebreakers:</strong> head-to-head result, then group point differential, then total group points, then the previous season's record. Wild-card ties skip head-to-head, so point differential decides them.</li>
 </ul>
@@ -177,6 +188,8 @@ ${H2('Sources')}
 <ul class="list-disc pl-lg space-y-2">
 <li>${ext('https://www.nba.com/nba-cup/2026/standings', 'NBA.com — Emirates NBA Cup 2026 standings and tiebreaker rules')}</li>
 <li>${ext('https://www.nba.com/nba-cup/2026/bracket', 'NBA.com — Emirates NBA Cup 2026 bracket')}</li>
+<li>${ext('https://www.nba.com/news/nba-cup-semifinals-home-arenas-2026-27', 'NBA.com — NBA Cup semifinals move to the higher seeds\' home arenas')}</li>
+<li>${ext('https://pr.nba.com/hinkle-fieldhouse-emirates-nba-cup-2026-championship/', 'NBA Communications — Hinkle Fieldhouse to host the Emirates NBA Cup 2026 Championship')}</li>
 <li>${ext('https://www.espn.com/nba/schedule', 'ESPN — NBA schedule and scoreboard (dates, arenas, TV, results)')}</li>
 <li>${ext('https://sports.yahoo.com/articles/nba-cup-explained-format-rules-000933916.html', 'Yahoo Sports — NBA Cup explained: format, tiebreakers and prize money (AP figures)')}</li>
 <li>${ext('https://www.dazn.com/en-US/news/basketball/nba-cup-format-prize-money-schedule-how-to-watch/wvedlgc55xil1rxnvfuvucr6h', 'DAZN — NBA Cup format, prize money and how to watch')}</li>
@@ -204,7 +217,7 @@ ${H2('Sources')}
   const authorBox = tpl.slice(tpl.indexOf('<div class="article-author-box">'), tpl.indexOf('<h2 class="font-headline-md text-headline-md uppercase italic mt-lg mb-md">More From NBA GRID'));
   const footer = tpl.slice(tpl.indexOf('</article>')).replace('</body>', '<script src="/assets/nba-games.js" defer></script>\n<script src="/assets/nba-cup.js" defer></script>\n</body>');
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-  const updatedSpan = UPDATED !== PUB ? `\n<span>•</span>\n<span class="byline-updated">Updated <time datetime="${UPDATED}">${UPDATED_H}</time></span>` : '';
+  const updatedSpan = `\n<span>•</span>\n<span class="byline-updated">Updated <time datetime="${UPDATED}">${UPDATED_H}</time></span>`;
   const related = [['/nba-games/', 'NBA Games Today: Schedule, Scores & TV', '/assets/images/nba-games-arena-crowd.jpg', 1024, 678], ['/nba-standings/', 'NBA Standings 2026-27', '/assets/images/nba-standings-2026-27.jpg', 1280, 720], ['/blog/how-to-watch-nba-games-live/', 'How to Watch NBA Games Live', '/assets/images/how-to-watch-nba-games-live.jpg', 640, 427]];
   const main = `<main class="max-w-container-max mx-auto px-grid-margin py-md">
 <div class="mb-md font-label-caps text-xs text-on-surface-variant">
@@ -214,7 +227,7 @@ ${H2('Sources')}
 <header class="mb-lg">
 <span class="article-tag">NBA Cup</span>
 <h1>${h1}</h1>
-<p class="article-dek">Eight teams, three rounds, one trophy in Indianapolis. The full 2026 NBA Cup bracket with every result, the semifinal and final schedule, the final group standings and the prize money.</p>
+<p class="article-dek">Eight teams, three rounds, one trophy in Indianapolis. The full 2026 Emirates NBA Cup bracket with every result, the semifinal and final schedule, the final group standings and the prize money.</p>
 <div class="article-meta">
 <span>By <a href="/author/davis-vance/" rel="author" class="hover:text-primary underline">Davis Vance</a></span>
 <span>•</span>
