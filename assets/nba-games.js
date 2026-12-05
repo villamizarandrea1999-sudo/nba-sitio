@@ -38,7 +38,7 @@
     var nat = [];
     (c.broadcasts || []).forEach(function (b) { if (b.market === 'national') nat = nat.concat(b.names || []); });
     return {
-      id: ev.id, note: ((c.notes || [])[0] || {}).headline || '', start: ev.date, state: st.state, completed: !!st.completed, detail: st.shortDetail || '',
+      id: ev.id, venue: (c.venue || {}).fullName || '', city: ((c.venue || {}).address || {}).city || '', note: ((c.notes || [])[0] || {}).headline || '', start: ev.date, state: st.state, completed: !!st.completed, detail: st.shortDetail || '',
       home: side(home), away: side(away), tv: nat.length ? nat.join(' / ') : 'Local TV / League Pass'
     };
   }
@@ -61,7 +61,7 @@
     var st = cupStage(g);
     if (!st) return '';
     var one = st.replace(/finals$/i, 'final').replace(/^Championship$/i, 'Championship');
-    return '<span class="font-label-caps text-[10px] text-primary block">NBA CUP ' + esc(one.toUpperCase()) + '</span>';
+    return '<a href="/blog/nba-cup-bracket-2026/" class="font-label-caps text-[10px] text-primary block hover:underline">NBA CUP ' + esc(one.toUpperCase()) + '</a>';
   }
   function monthDay(key) {
     return new Date(Date.UTC(+key.slice(0, 4), +key.slice(4, 6) - 1, +key.slice(6, 8), 12)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -140,9 +140,10 @@
   }
   var api = {
     SB: SB, etKey: etKey, addDays: addDays, longDate: longDate, shortDate: shortDate, parse: parse,
-    todayTable: todayTable, scheduleTable: scheduleTable, resultsTable: resultsTable, weekTable: weekTable
+    cupStage: cupStage, tipTime: tipTime, todayTable: todayTable, scheduleTable: scheduleTable, resultsTable: resultsTable, weekTable: weekTable
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  window.NBAGames = api;
 
   // ---- browser: keep today's table live ----
   var box = document.getElementById('games-today-table');
