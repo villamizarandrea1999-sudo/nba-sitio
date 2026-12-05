@@ -29,15 +29,17 @@ if (cupFinal.length > 1) throw new Error(`expected at most 1 game on the Cup fin
 const counted = finals.filter(g => (g.date || '').slice(0, 10) !== CUP_FINAL_DATE)
   .sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.id - b.id);
 
-for (const g of counted) {
+function build(list) {
+const by = {};
+for (const k in byAbbr) by[k] = { ...byAbbr[k], results: [] };
+for (const g of list) {
   const h = idToAbbr[g.home_team.id], v = idToAbbr[g.visitor_team.id];
-  if (!byAbbr[h] || !byAbbr[v]) continue;
+  if (!by[h] || !by[v]) continue;
   const homeWon = g.home_team_score > g.visitor_team_score;
-  byAbbr[h].results.push({ w: homeWon, home: true });
-  byAbbr[v].results.push({ w: !homeWon, home: false });
+  by[h].results.push({ w: homeWon, home: true });
+  by[v].results.push({ w: !homeWon, home: false });
 }
-
-const rows = Object.values(byAbbr).map(t => {
+return Object.values(by).map(t => {
   const r = t.results, W = r.filter(x => x.w).length, L = r.length - W;
   const hw = r.filter(x => x.home && x.w).length, hl = r.filter(x => x.home && !x.w).length;
   const last10 = r.slice(-10), l10w = last10.filter(x => x.w).length;
@@ -45,11 +47,14 @@ const rows = Object.values(byAbbr).map(t => {
   if (r.length) { const last = r[r.length - 1].w; let n = 0; for (let i = r.length - 1; i >= 0 && r[i].w === last; i--) n++; streak = (last ? 'W' : 'L') + n; }
   return { ...t, W, L, pct: W + L ? W / (W + L) : 0, home: `${hw}-${hl}`, road: `${W - hw}-${L - hl}`, l10: `${l10w}-${last10.length - l10w}`, streak };
 });
+}
+const rows = build(counted);
+const order = (rs, conf) => rs.filter(r => r.conf === conf).sort((a, b) => b.pct - a.pct || b.W - a.W || a.name.localeCompare(b.name));
 
 const fmtPct = p => p.toFixed(3).replace(/^0/, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function confTable(conf, label) {
-  const list = rows.filter(r => r.conf === conf).sort((a, b) => b.pct - a.pct || b.W - a.W || a.name.localeCompare(b.name));
+  const list = order(rows, conf);
   if (list.length !== 15) throw new Error(`${conf}: expected 15 teams, got ${list.length}`);
   const lead = list[0];
   const body = list.map((t, i) => {
@@ -58,7 +63,7 @@ function confTable(conf, label) {
     const line = i === 5 || i === 9 ? ' st-cut' : '';
     return `<tr class="${zone}${line}"><td class="st-rank">${i + 1}</td><th scope="row">${esc(t.name)}</th><td>${t.W}</td><td>${t.L}</td><td>${fmtPct(t.pct)}</td><td>${gb === 0 ? '—' : gb.toFixed(1).replace('.0', '')}</td><td>${t.home}</td><td>${t.road}</td><td>${t.l10}</td><td>${t.streak}</td></tr>`;
   }).join('\n');
-  return `<h2 class="font-headline-md text-headline-md uppercase italic mt-lg mb-sm">${label} Standings</h2>
+  return `<h2 class="font-headline-md text-headline-md uppercase italic ${conf === 'East' ? 'mt-sm' : 'mt-lg'} mb-sm">${label} Standings</h2>
 <div class="overflow-x-auto mt-md">
 <table class="st-table">
 <caption class="sr-only">${label} standings, 2026-27 NBA season</caption>
@@ -75,10 +80,33 @@ const lastGame = counted.length ? counted[counted.length - 1].date.slice(0, 10) 
 const asOf = lastGame || new Date().toISOString().slice(0, 10);
 const asOfH = new Date(asOf + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+// "What changed last night": the last game day's results and the seed moves they caused
+const nick = n => (/Trail Blazers$/.test(n) ? 'Trail Blazers' : n.split(' ').slice(-1)[0]);
+const ord = n => n + (['st', 'nd', 'rd'][n - 1] || 'th');
+const lastDay = counted.filter(g => (g.date || '').slice(0, 10) === lastGame);
+const prior = build(counted.filter(g => (g.date || '').slice(0, 10) !== lastGame));
+let night = '';
+if (lastDay.length) {
+  const res = lastDay.map(g => {
+    const h = byAbbr[idToAbbr[g.home_team.id]], v = byAbbr[idToAbbr[g.visitor_team.id]];
+    const hw = g.home_team_score > g.visitor_team_score;
+    const [w, l, ws, ls] = hw ? [h, v, g.home_team_score, g.visitor_team_score] : [v, h, g.visitor_team_score, g.home_team_score];
+    return `${esc(nick(w.name))} beat ${esc(nick(l.name))} ${ws}-${ls}`;
+  });
+  const moves = [];
+  for (const conf of ['East', 'West']) {
+    const now = order(rows, conf), was = order(prior, conf);
+    now.forEach((t, i) => { const j = was.findIndex(x => x.abbr === t.abbr); if (j > i) moves.push(`${esc(nick(t.name))} to ${ord(i + 1)} in the ${conf} (from ${ord(j + 1)})`); });
+  }
+  const shown = res.length > 6 ? res.slice(0, 6).join('; ') + `; plus ${res.length - 6} more` : res.join('; ');
+  night = `<strong>Last night (${asOfH.replace(/, \d{4}$/, '')}):</strong> ${shown}.` + (moves.length ? ` <strong>Moving up:</strong> ${moves.slice(0, 5).join('; ')}.` : ' No seed changes.');
+}
+
 let page = fs.readFileSync(TARGET, 'utf8');
 const before = page;
 page = page.replace(/(<!-- STANDINGS_START -->)[\s\S]*?(<!-- STANDINGS_END -->)/, `$1\n${html}\n$2`);
 page = page.replace(/(<span class="st-asof">)[^<]*(<\/span>)/g, `$1${asOfH}$2`);
+if (night) page = page.replace(/(<p class="st-night">)[\s\S]*?(<\/p>)/, `$1${night}$2`);
 if (page !== before) {
   // "Updated" = the day this ran (never earlier than the publish date), not the last game's date
   const today = new Date().toISOString().slice(0, 10);

@@ -931,6 +931,14 @@ body {
 .st-table tr.st-playin td.st-rank { background: #ffe0c2; color: #1a1c1c; }
 .st-table tr.st-out { color: #6b7280; }
 .st-table tr.st-cut { border-bottom: 2px dashed #964900; }
+.st-top { border-left: 4px solid #964900; padding: 4px 0 4px 12px; margin-bottom: 8px; }
+.st-top p { margin: 0; }
+.st-night { font-size: 15px; line-height: 1.45; margin-top: 4px !important; }
+@media (max-width: 767px) {
+  .st-page .article-tag, .st-page .article-dek { display: none; }
+  .st-page > header { margin-bottom: 12px; }
+  .st-page .st-night { font-size: 14px; }
+}
 .st-legend { font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .st-key { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; }
 .st-key-playoff { background: #f28c28; } .st-key-playin { background: #ffe0c2; border: 1px solid #f28c28; } .st-key-out { background: #e5e7eb; }
