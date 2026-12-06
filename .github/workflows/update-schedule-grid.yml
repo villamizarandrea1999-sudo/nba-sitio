@@ -26,6 +26,9 @@ jobs:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: node scripts/generate-schedule-grid.js
 
+      - name: This week / next week table on the schedule grid
+        run: node scripts/schedule-week/build.js
+
       - name: Generate standings
         run: node scripts/generate-standings.js
 

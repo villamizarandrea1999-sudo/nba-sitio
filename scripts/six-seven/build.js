@@ -1,15 +1,33 @@
-// Builds /blog/6-7-nba-players/ and its chart from roster-6-7.txt (Basketball-Reference, pulled 2026-11-04).
+// Builds /blog/6-7-nba-players/ and its chart from roster-all.json (every current player with B-Ref listed height).
+// Refresh: node scripts/player-count/fetch-rosters.js && node scripts/player-count/current-rosters.js && node scripts/six-seven/fetch.js && node scripts/six-seven/build.js
+// (delete the chart image first so it is redrawn with the new counts)
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
-const PUB = '2026-11-05', PUB_H = 'November 5, 2026', ASOF = new Date('2026-11-05T12:00:00');
+const PUB = '2026-11-05', PUB_H = 'November 5, 2026';
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'roster-all.json'), 'utf8'));
+const UPDATED = DATA.asOf, ASOF = new Date(UPDATED + 'T12:00:00');
+const UPDATED_H = ASOF.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+// players on current rosters that Basketball-Reference does not list yet: height from ESPN's roster
+const FALLBACK = [{ name: 'Dylan Cardwell', team: 'SAC', inches: 82 }];
 const SLUG = '6-7-nba-players', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/6-7-nba-players-height-chart.jpg';
 const TEAMS = {ATL:'Atlanta Hawks',BOS:'Boston Celtics',BRK:'Brooklyn Nets',CHO:'Charlotte Hornets',CHI:'Chicago Bulls',CLE:'Cleveland Cavaliers',DAL:'Dallas Mavericks',DEN:'Denver Nuggets',DET:'Detroit Pistons',GSW:'Golden State Warriors',HOU:'Houston Rockets',IND:'Indiana Pacers',LAC:'LA Clippers',LAL:'Los Angeles Lakers',MEM:'Memphis Grizzlies',MIA:'Miami Heat',MIL:'Milwaukee Bucks',MIN:'Minnesota Timberwolves',NOP:'New Orleans Pelicans',NYK:'New York Knicks',OKC:'Oklahoma City Thunder',ORL:'Orlando Magic',PHI:'Philadelphia 76ers',PHO:'Phoenix Suns',POR:'Portland Trail Blazers',SAC:'Sacramento Kings',SAS:'San Antonio Spurs',TOR:'Toronto Raptors',UTA:'Utah Jazz',WAS:'Washington Wizards'};
-const lines = fs.readFileSync(path.join(__dirname, 'roster-6-7.txt'), 'utf8').split(/\r?\n/).filter(l => l && !l.startsWith('#'));
+const list = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
 const age = b => { const d = new Date(b); let a = ASOF.getFullYear() - d.getFullYear(); if (ASOF < new Date(ASOF.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
-const P = lines.map(l => { const [name, team, pos, wt, birth, exp, id] = l.split('|'); return { name: name.replace('*', ''), tw: name.endsWith('*'), team, pos, wt, birth, exp, id, age: age(birth) }; });
-if (P.length !== 61) throw new Error('expected 61 players, got ' + P.length);
-const N = P.length, TOTAL = 526, TW = P.filter(p => p.tw).length;
+const P = DATA.players.filter(p => p.ht === '6-7').map(p => ({ ...p, exp: p.exp === '0' ? 'R' : p.exp, age: age(p.birth) }));
+const ALL = [...DATA.players.map(p => p.inches), ...FALLBACK.filter(x => !DATA.players.some(p => p.name === x.name)).map(x => x.inches)];
+const N = P.length, TOTAL = ALL.length, TW = P.filter(p => p.tw).length;
+const dist = {}; for (let k = Math.min(...ALL); k <= Math.max(...ALL); k++) dist[k] = ALL.filter(x => x === k).length;
+const MODE = Math.max(...Object.values(dist)), MODES = Object.keys(dist).filter(k => dist[k] === MODE).map(Number);
+const ft = k => `${Math.floor(k / 12)}'${k % 12}"`;
+const BELOW = ALL.filter(x => x < 79).length, ABOVE = ALL.filter(x => x > 79).length;
+const AVG = ALL.reduce((a, b) => a + b, 0) / TOTAL, AVG_TXT = `${Math.floor(AVG / 12)}'${(AVG % 12).toFixed(1)}"`;
+const sortedH = [...ALL].sort((a, b) => a - b), MEDIAN = sortedH[Math.floor(TOTAL / 2)];
+const others = Object.keys(dist).map(Number).filter(k => k !== 79).sort((a, b) => dist[b] - dist[a]);
+const TIED = MODES.length > 1 && MODES.includes(79), TOP = MODES.length === 1 && MODES[0] === 79;
+if (!TOP && !TIED) throw new Error('6-7 is no longer the most common height: rewrite the headline claims');
+const modeClaim = TOP ? `the NBA's most common height` : `tied with ${list(MODES.filter(k => k !== 79).map(ft))} as the NBA's most common height`;
+const UPD = new Date(UPDATED + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const byTeam = {}; P.forEach(p => (byTeam[p.team] ||= []).push(p));
 const zero = Object.keys(TEAMS).filter(t => !byTeam[t]).map(t => TEAMS[t]);
 const maxTeam = Math.max(...Object.values(byTeam).map(a => a.length));
@@ -19,33 +37,32 @@ const youngest = [...P].sort((a, b) => new Date(b.birth) - new Date(a.birth))[0]
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const int = (href, txt) => `<a href="${href}" class="text-primary underline">${txt}</a>`;
 const bref = (id, txt) => `<a href="https://www.basketball-reference.com/players/${id[0]}/${id}.html" class="text-primary underline" rel="noopener" target="_blank">${txt}</a>`;
-const list = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
 const nameOf = n => { const p = P.find(x => x.name === n); if (!p) throw new Error('missing ' + n); return p; };
 const pgs = P.filter(p => p.pos === 'PG'), sgs = P.filter(p => p.pos === 'SG');
 console.log({ N, TW, maxTeam, topTeams, zero, oldest: oldest.name + ' ' + oldest.age, youngest: youngest.name + ' ' + youngest.age, pg: pgs.map(g => g.name), sg: sgs.map(g => g.name) });
 
 // ---------- chart ----------
-const dist = {71:2,72:9,73:16,74:28,75:26,76:52,77:57,78:56,79:61,80:53,81:52,82:35,83:37,84:22,85:12,86:4,87:2,88:1,89:0,90:1};
-if (Object.values(dist).reduce((a, b) => a + b, 0) !== TOTAL || dist[79] !== N) throw new Error('distribution mismatch');
+if (dist[79] !== N) throw new Error('distribution mismatch');
 async function chart() {
+  if (fs.existsSync(path.join(ROOT, IMG.slice(1)))) return;
   const sharp = require('sharp');
   const W = 1280, H = 720, L = 90, R = 40, T = 170, B = 110, cw = W - L - R, ch = H - T - B;
   const ks = Object.keys(dist).map(Number), bw = cw / ks.length, ymax = 70;
   const y = v => T + ch - (v / ymax) * ch;
-  const ft = k => `${Math.floor(k / 12)}'${k % 12}&quot;`;
+  const ftq = k => `${Math.floor(k / 12)}'${k % 12}&quot;`;
   const F = 'font-family="Arial, Helvetica, sans-serif"';
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#1c1b1b"/>`;
-  s += `<text x="${L}" y="78" ${F} font-size="46" font-weight="700" fill="#fcfcfb">6'7&quot; is the NBA's most common height</text>`;
+  s += `<text x="${L}" y="78" ${F} font-size="46" font-weight="700" fill="#fcfcfb">6'7&quot; is the NBA's ${TOP ? 'most common height' : 'median and most common height'}</text>`;
   s += `<text x="${L}" y="122" ${F} font-size="24" fill="#c9c4bf">Players by listed height on 2026-27 rosters (${TOTAL} players) · NBA GRID</text>`;
   for (const g of [20, 40, 60]) s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="#3a3836" stroke-width="1"/><text x="${L - 14}" y="${y(g) + 7}" text-anchor="end" ${F} font-size="20" fill="#8a847e">${g}</text>`;
   ks.forEach((k, i) => {
     const v = dist[k], x = L + i * bw + 2, w = bw - 4, top = y(v), hl = k === 79, r = Math.min(4, (T + ch - top) / 2);
     if (v > 0) s += `<path d="M${x},${T + ch} V${top + r} Q${x},${top} ${x + r},${top} H${x + w - r} Q${x + w},${top} ${x + w},${top + r} V${T + ch} Z" fill="${hl ? '#f28c28' : '#8a847e'}"/>`;
-    if (hl) s += `<text x="${x + w / 2}" y="${top - 14}" text-anchor="middle" ${F} font-size="30" font-weight="700" fill="#fcfcfb">61</text>`;
-    if (i % 2 === 0 || hl) s += `<text x="${x + w / 2}" y="${T + ch + 34}" text-anchor="middle" ${F} font-size="${hl ? 24 : 19}" font-weight="${hl ? 700 : 400}" fill="${hl ? '#fcfcfb' : '#8a847e'}">${ft(k)}</text>`;
+    if (hl) s += `<text x="${x + w / 2}" y="${top - 14}" text-anchor="middle" ${F} font-size="30" font-weight="700" fill="#fcfcfb">${N}</text>`;
+    if (i % 2 === 0 || hl) s += `<text x="${x + w / 2}" y="${T + ch + 34}" text-anchor="middle" ${F} font-size="${hl ? 24 : 19}" font-weight="${hl ? 700 : 400}" fill="${hl ? '#fcfcfb' : '#8a847e'}">${ftq(k)}</text>`;
   });
   s += `<line x1="${L}" x2="${W - R}" y1="${T + ch}" y2="${T + ch}" stroke="#8a847e" stroke-width="1.5"/>`;
-  s += `<text x="${L}" y="${H - 28}" ${F} font-size="18" fill="#8a847e">Source: team rosters via Basketball-Reference, November 4, 2026. Includes two-way contracts.</text></svg>`;
+  s += `<text x="${L}" y="${H - 28}" ${F} font-size="18" fill="#8a847e">Source: team rosters via Basketball-Reference, ${UPD}. Includes two-way contracts.${TIED ? ` 6'7&quot; is tied for the most players.` : ''}</text></svg>`;
   await sharp(Buffer.from(s)).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(ROOT, IMG.slice(1)));
 }
 
@@ -53,8 +70,8 @@ async function chart() {
 const title = "6'7 NBA Players: Full 2026-27 List by Team + Best 6-7s Ever";
 const desc = `Every NBA player listed at 6'7" this season, team by team, plus the best 6'7" players right now and of all time, and where the "6-7" meme comes from.`;
 const faqs = [
-  [`Which NBA players are 6'7"?`, `${N} players on 2026-27 NBA rosters are listed at 6'7", including LaMelo Ball, OG Anunoby, Khris Middleton, Amen and Ausar Thompson, Dyson Daniels and Brandon Miller. ${TW} of the ${N} are on two-way contracts.`],
-  [`Is 6'7" tall for an NBA player?`, `Not by NBA standards. 6'7" is right in the middle: it's the league's median height and its most common one this season. Of ${TOTAL} rostered players, 246 are shorter and 219 are taller, and the average listing is about 6'6.8".`],
+  [`Which NBA players are 6'7"?`, `${N} players on 2026-27 NBA rosters are listed at 6'7" as of ${UPD}, including LaMelo Ball, OG Anunoby, Khris Middleton, Amen and Ausar Thompson, Dyson Daniels and Brandon Miller. ${TW} of the ${N} are on two-way contracts.`],
+  [`Is 6'7" tall for an NBA player?`, `Not by NBA standards. 6'7" is right in the middle: it's the league's median height and ${TOP ? 'its most common one' : 'tied for its most common one'} this season. Of ${TOTAL} rostered players, ${BELOW} are shorter and ${ABOVE} are taller, and the average listing is about ${AVG_TXT}.`],
   [`Who is the best 6'7" NBA player of all time?`, `Julius Erving has the best case. Dr. J made 11 NBA All-Star teams, won the 1981 NBA MVP plus three ABA MVPs, and took home three titles (two ABA, one NBA). Rick Barry, Clyde Drexler and Paul Pierce are 6'7" Hall of Famers too.`],
   [`Are Kawhi Leonard and Jimmy Butler 6'7"?`, `Not on paper right now. Both get called 6'7" a lot, but their 2026-27 roster listings say 6'6" (Leonard with Toronto, Butler with Golden State). That's why you won't find them on our list.`],
   [`What does "6-7" mean, and what does LaMelo Ball have to do with it?`, `"6-7" comes from the song "Doot Doot (6 7)" by Philadelphia rapper Skrilla. TikTok edits paired the song with highlights of LaMelo Ball, who is listed at 6'7", and the phrase spread from there. Dictionary.com named "67" its 2025 Word of the Year.`],
@@ -96,19 +113,19 @@ const zeroSentence = zero.length ? ` ${list(zero)} ${zero.length === 1 ? 'is the
 const body = `
 <div class="article-callout">
 <span class="callout-label">QUICK ANSWER</span>
-<p><strong>${N} players</strong> on 2026-27 NBA rosters are listed at <strong>6'7"</strong>, more than at any other height. The best known include <strong>LaMelo Ball</strong>, <strong>OG Anunoby</strong>, <strong>Khris Middleton</strong> and the <strong>Thompson twins</strong>. The greatest 6'7" player ever is <strong>Julius Erving</strong>.</p>
+<p><strong>${N} players</strong> on 2026-27 NBA rosters are listed at <strong>6'7"</strong>${TOP ? ', more than at any other height' : `, ${modeClaim}`}. The best known include <strong>LaMelo Ball</strong>, <strong>OG Anunoby</strong>, <strong>Khris Middleton</strong> and the <strong>Thompson twins</strong>. The greatest 6'7" player ever is <strong>Julius Erving</strong>.</p>
 </div>
-<img class="hero-image" src="${IMG}" width="1280" height="720" alt="Bar chart of NBA players by listed height in 2026-27, with 6 foot 7 the tallest bar at 61 players" loading="eager" fetchpriority="high"/>
-<p class="article-caption">6'7" is the peak of the league's height curve: ${N} of ${TOTAL} rostered players. Chart by NBA GRID from team rosters on Basketball-Reference.</p>
+<img class="hero-image" src="${IMG}" width="1280" height="720" alt="Bar chart of NBA players by listed height in 2026-27, with 6 foot 7 at ${N} players${TIED ? ', tied for the tallest bar' : ', the tallest bar'}" loading="eager" fetchpriority="high"/>
+<p class="article-caption">6'7" is ${TOP ? 'the peak of' : 'tied for the peak of'} the league's height curve: ${N} of ${TOTAL} rostered players. Chart by NBA GRID from team rosters on Basketball-Reference.</p>
 
-${H2(`6'7" Is the NBA's Most Common Height`)}
-<p>I counted every listed height on all 30 team rosters for 2026-27. That's ${TOTAL} players, two-way deals included. No number came up more than 6'7": ${N} players, or about ${Math.round(N / TOTAL * 100)}% of the league. 6'5" was next with 57, then 6'6" with 56.</p>
-<p>It's the median, too. Put every player in a line from shortest to tallest and the guy in the middle is 6'7", with 246 players below him and 219 above. The average lands around 6'6.8". So is 6'7" tall for the NBA? Not really. In this league it's about as normal as it gets. For the extremes, see our guides to the <a href="/blog/tallest-nba-player-right-now/" class="text-primary underline">tallest NBA player right now</a> and the <a href="/blog/shortest-nba-player/" class="text-primary underline">shortest NBA player</a>, or find out <a href="/blog/how-many-nba-players-are-there/" class="text-primary underline">how many NBA players there are</a> in total.</p>
+${H2(TOP ? `6'7" Is the NBA's Most Common Height` : `6'7" Is the NBA's Median (and Most Common) Height`)}
+<p>I counted every listed height on all 30 team rosters for 2026-27. That's ${TOTAL} players, two-way deals included. ${TOP ? `No number came up more than 6'7": ${N} players, or about ${Math.round(N / TOTAL * 100)}% of the league. ${ft(others[0])} was next with ${dist[others[0]]}, then ${ft(others[1])} with ${dist[others[1]]}.` : `6'7" and ${list(MODES.filter(k => k !== 79).map(ft))} came up the most, with ${N} players each, or about ${Math.round(N / TOTAL * 100)}% of the league apiece. When I first counted in early November, 6'7" led on its own; trades, waivers and signings since then have evened it out.`}</p>
+<p>It's the median, too. Put every player in a line from shortest to tallest and the guy in the middle is ${ft(MEDIAN)}, with ${BELOW} players below 6'7" and ${ABOVE} above. The average lands around ${AVG_TXT}. So is 6'7" tall for the NBA? Not really. In this league it's about as normal as it gets. For the extremes, see our guides to the <a href="/blog/tallest-nba-player-right-now/" class="text-primary underline">tallest NBA player right now</a> and the <a href="/blog/shortest-nba-player/" class="text-primary underline">shortest NBA player</a>, or find out <a href="/blog/how-many-nba-players-are-there/" class="text-primary underline">how many NBA players there are</a> in total.</p>
 
 ${H2(`Every 6'7" NBA Player in 2026-27`)}
 <p>Here's the full list, sorted by team. ${TW} of the ${N} are on two-way contracts, so they split time between the big club and its G League affiliate. ${teamSentence}${zeroSentence} The oldest is ${oldest.name} (${oldest.age}); the youngest is ${youngest.name} (${youngest.age}).</p>
 ${table(['Player', 'Team', 'Pos.', 'Age', 'NBA Seasons'], rows)}
-<p class="article-caption">Heights as listed on 2026-27 team rosters via Basketball-Reference, checked November 4, 2026. Ages as of ${PUB_H}. "NBA Seasons" counts prior seasons of experience. Rosters move with every trade and signing, so I'll keep this list updated through the season.</p>
+<p class="article-caption">Heights as listed on 2026-27 team rosters via Basketball-Reference, checked ${UPD}. Only players on a roster that day are included. Ages as of ${UPD}. "NBA Seasons" counts prior seasons of experience. Rosters move with every trade and signing, so I'll keep this list updated through the season.</p>
 
 ${H2(`The Best 6'7" Players in the NBA Right Now`)}
 <p>Any ranking is partly a matter of taste, so I stuck to the record books for this one. Players are ordered by All-Star selections, then titles and major awards. Each honor comes from the player's career page on Basketball-Reference or Wikipedia.</p>
@@ -159,7 +176,7 @@ let head = tpl.slice(0, tpl.indexOf('<script type="application/ld+json">'))
   .replace(/<meta property="og:image" content="[^"]*"\/>/, `<meta property="og:image" content="https://nba-grid.com${IMG}"/>\n<meta property="og:image:width" content="1280"/>\n<meta property="og:image:height" content="720"/>`);
 if (head.includes('shortest')) throw new Error('template leftovers in head');
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Article', inLanguage: 'en-US', headline: `Every 6'7" NBA Player in 2026-27`, description: desc, image: [`https://nba-grid.com${IMG}`], datePublished: PUB, dateModified: PUB, mainEntityOfPage: URL, author: { '@type': 'Person', name: 'Davis Vance', url: 'https://nba-grid.com/author/davis-vance/', jobTitle: 'Sports Journalist' }, publisher: { '@type': 'Organization', name: 'NBA GRID', url: 'https://nba-grid.com', logo: { '@type': 'ImageObject', url: 'https://nba-grid.com/assets/nba-grid-logo.png', width: 512, height: 512 }, sameAs: ['https://www.facebook.com/nbagrid/', 'https://www.youtube.com/@nbagrid'] } },
+  { '@context': 'https://schema.org', '@type': 'Article', inLanguage: 'en-US', headline: `Every 6'7" NBA Player in 2026-27`, description: desc, image: [`https://nba-grid.com${IMG}`], datePublished: PUB, dateModified: UPDATED, mainEntityOfPage: URL, author: { '@type': 'Person', name: 'Davis Vance', url: 'https://nba-grid.com/author/davis-vance/', jobTitle: 'Sports Journalist' }, publisher: { '@type': 'Organization', name: 'NBA GRID', url: 'https://nba-grid.com', logo: { '@type': 'ImageObject', url: 'https://nba-grid.com/assets/nba-grid-logo.png', width: 512, height: 512 }, sameAs: ['https://www.facebook.com/nbagrid/', 'https://www.youtube.com/@nbagrid'] } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([qq, a]) => ({ '@type': 'Question', name: qq, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'NBA GRID', item: 'https://nba-grid.com' }, { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://nba-grid.com/nba-games/' }, { '@type': 'ListItem', position: 3, name: `6'7" NBA Players`, item: URL }] },
 ].map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`).join('\n');
@@ -175,11 +192,13 @@ const main = `<main class="max-w-container-max mx-auto px-grid-margin py-md">
 <header class="mb-lg">
 <span class="article-tag">Explainer</span>
 <h1>Every 6'7" NBA Player in 2026-27</h1>
-<p class="article-dek">6'7" is the most common height in the NBA this season. Here are all ${N} players listed at 6'7", the best of them now and ever, and how LaMelo Ball turned the number into a meme.</p>
+<p class="article-dek">6'7" is ${TOP ? 'the most common height in the NBA' : 'the NBA\'s median height and tied for its most common'} this season. Here are all ${N} players listed at 6'7" on current rosters, the best of them now and ever, and how LaMelo Ball turned the number into a meme.</p>
 <div class="article-meta">
 <span>By <a href="/author/davis-vance/" rel="author" class="hover:text-primary underline">Davis Vance</a></span>
 <span>•</span>
 <span class="byline-published">Published <time datetime="${PUB}">${PUB_H}</time></span>
+<span>•</span>
+<span class="byline-updated">Updated <time datetime="${UPDATED}">${UPDATED_H}</time></span>
 <span>•</span>
 <span>${Math.max(1, Math.round(words / 230))} min read</span>
 </div>
