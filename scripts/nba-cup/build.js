@@ -33,8 +33,8 @@ const h1 = 'NBA Cup Bracket 2026: Standings, Schedule, Results & Prize Money';
 const desc = 'The 2026 NBA Cup bracket with every knockout result, the semifinal and final schedule, final group standings, wild cards and prize money per player. Updated after every game.';
 const faqs = [
   ['What is the NBA Cup?', 'The Emirates NBA Cup is the NBA\'s in-season tournament. It began in 2023 as the In-Season Tournament and was renamed the Emirates NBA Cup in 2024. Teams play four group games, and eight teams advance to a single-elimination knockout round that ends with the championship game in December.'],
-  ['Who is in the 2026 NBA Cup bracket?', 'Eight teams made the knockout round. In the West: the Dallas Mavericks (1), Portland Trail Blazers (2), Memphis Grizzlies (3) and San Antonio Spurs (4, wild card). In the East: the Detroit Pistons (1), Atlanta Hawks (2), Philadelphia 76ers (3) and Boston Celtics (4, wild card).'],
-  ['When are the 2026 NBA Cup semifinals?', 'The semifinals are on December 8 and/or December 9, 2026, at the home arena of the higher-seeded team in each conference. Both are on Prime Video.'],
+  ['Who is in the 2026 NBA Cup bracket?', 'Eight teams made the knockout round. In the West: the Dallas Mavericks (1), Portland Trail Blazers (2), Memphis Grizzlies (3) and San Antonio Spurs (4, wild card). In the East: the Detroit Pistons (1), Atlanta Hawks (2), Philadelphia 76ers (3) and Boston Celtics (4, wild card). The Spurs, Grizzlies, Celtics and Hawks won their quarterfinals.'],
+  ['When are the 2026 NBA Cup semifinals?', 'Both semifinals are on Tuesday, December 8, 2026, at the higher seed\'s arena: the Boston Celtics at the Atlanta Hawks at 7:00 PM ET in the East, and the San Antonio Spurs at the Memphis Grizzlies at 9:30 PM ET in the West. Both games are on Prime Video.'],
   ['When and where is the 2026 NBA Cup final?', 'The championship game is Friday, December 11, 2026, at 8:00 PM ET at Hinkle Fieldhouse in Indianapolis, on Prime Video. It is the first NBA Cup final away from Las Vegas.'],
   ['How much money do NBA Cup winners get?', 'According to the Associated Press, each player on a standard contract with the 2026 champion gets $604,985. Runners-up get $241,994, semifinal losers $120,997 and quarterfinal losers $60,499. Players on two-way contracts get half.'],
   ['Do NBA Cup games count in the standings?', 'Yes, except the final. Group games, quarterfinals and semifinals count as regular-season games. The championship game does not count in the standings or in player stats.'],
@@ -68,8 +68,10 @@ function scheduleRows(games) {
   };
   const day = g => g ? new Date(g.start).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }) : '';
   const time = g => g ? (g.completed ? 'Final' + (/OT/.test(g.detail) ? '/OT' : '') : g.state === 'in' ? 'Live' : (/TBD/i.test(g.detail) ? 'TBD' : G.tipTime(g.start))) : '';
-  const rows = [];
-  for (const c of ['West', 'East']) for (const g of [m[c].q1, m[c].q2]) if (g) { const [mt, v] = fmt(g); rows.push([`${c} quarterfinal`, day(g), mt, time(g), v]); }
+  const rows = [], qf = [];
+  for (const c of ['West', 'East']) for (const g of [m[c].q1, m[c].q2]) if (g) qf.push([c, g]);
+  qf.sort((a, b) => new Date(a[1].start) - new Date(b[1].start));
+  for (const [c, g] of qf) { const [mt, v] = fmt(g); rows.push([`${c} quarterfinal`, day(g), mt, time(g), v]); }
   for (const c of ['West', 'East']) {
     const x = m[c];
     if (x.semi) { const [mt, v] = fmt(x.semi); rows.push([`${c} semifinal`, day(x.semi), mt, time(x.semi), v]); }
@@ -145,7 +147,7 @@ async function image() {
 ${live}
 ${H2('What Is the NBA Cup?', 'what-is-the-nba-cup')}
 <p>The <strong>Emirates NBA Cup</strong> is the NBA's in-season tournament. It started in 2023 as the In-Season Tournament and took its current name, with Emirates as title sponsor, in 2024. All 30 teams play four group games between late October and the end of November, and the best eight move on to a single-elimination knockout round in December. Every game except the final also counts in the regular-season standings, and the players on the eight knockout teams compete for prize money.</p>
-<p>The 2026 ${int('#bracket', 'NBA Cup bracket')} is down to eight teams. The group stage ended on November 27, and the six group winners plus one wild card from each conference moved into a single-elimination knockout round: quarterfinals on December 4 and 5, semifinals on December 8 and 9, and the championship game on <strong>December 11 at Hinkle Fieldhouse in Indianapolis</strong>. Below are the full bracket, the knockout schedule, the final group standings, how the seeds were set and how much money the players are playing for.</p>
+<p>The 2026 ${int('#bracket', 'NBA Cup bracket')} is down to eight teams. The group stage ended on November 27, and the six group winners plus one wild card from each conference moved into a single-elimination knockout round: quarterfinals on December 4 and 5, both semifinals on December 8, and the championship game on <strong>December 11 at Hinkle Fieldhouse in Indianapolis</strong>. Below are the full bracket, the knockout schedule, the final group standings, how the seeds were set and how much money the players are playing for.</p>
 
 ${H2('NBA Cup Standings 2026: Final Group Tables', 'standings')}
 <p>Thirty teams played four group games each between October 30 and November 27, in three groups of five per conference. The winner of each group advanced, along with the second-place team with the best record in each conference. Both wild cards went 3-1: the <strong>Boston Celtics</strong> (+67 point differential) in the East and the <strong>San Antonio Spurs</strong> (+51) in the West.</p>

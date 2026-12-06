@@ -28,7 +28,8 @@
   function side(t) {
     return {
       name: t.team.displayName, abbr: t.team.abbreviation, score: t.score,
-      rec: ((t.records || [])[0] || {}).summary || '', winner: !!t.winner
+      rec: ((t.records || [])[0] || {}).summary || '', winner: !!t.winner,
+      top: (function () { var l = (t.leaders || []).filter(function (x) { return x.name === 'points'; })[0]; l = l && l.leaders && l.leaders[0]; return l ? { name: l.athlete.displayName, pts: l.displayValue } : null; })()
     };
   }
   function parse(ev) {
