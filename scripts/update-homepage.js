@@ -3,6 +3,7 @@
 //   <!-- AUTO:HERO-SIDE --> two cards beside the hero       — 2 newest
 //   <!-- AUTO:RECENT -->   "Just published" list         — 3rd-5th newest
 //   <!-- AUTO:LATEST -->   "Latest News" grid               — 12 newest
+//   <!-- AUTO:MORE-NEWS --> compact list of every older article, so each one keeps a homepage link
 // Data comes from each page in sitemap.xml: JSON-LD datePublished + headline, og:image, .article-tag.
 // Runs automatically before every commit (.githooks/pre-commit). Manual: node scripts/update-homepage.js [--list]
 const fs = require('fs'), path = require('path');
@@ -60,6 +61,8 @@ ${a.img ? `<img src="${a.img}" alt="${esc(a.alt)}" class="w-full h-32 object-cov
 <h3 class="font-headline-md text-[16px] uppercase leading-tight">${esc(a.title)}</h3>
 </a>
 `).join('');
+const moreNews = arts.slice(12).map(a => `<li><a href="${a.href}">${esc(a.title)}</a> <span class="more-news-date">${fmt(a.date)}</span></li>
+`).join('');
 
 const p = path.join(ROOT, 'index.html');
 const raw = fs.readFileSync(p, 'utf8');
@@ -75,6 +78,7 @@ fill('TICKER', ticker, 2);
 fill('HERO-SIDE', side, 1);
 fill('RECENT', recent, 1);
 fill('LATEST', latest, 1);
+fill('MORE-NEWS', moreNews, 1);
 if (crlf) s = s.replace(/\n/g, '\r\n');
 if (s !== raw) { fs.writeFileSync(p, s); console.log('Homepage updated: newest is', arts[0].u, `(${arts[0].date})`); }
 else console.log('Homepage already up to date: newest is', arts[0].u);

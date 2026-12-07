@@ -1012,3 +1012,13 @@ body {
 .pl-search input { flex: 1; min-width: 220px; border: 2px solid #1c1b1b; border-radius: 8px; padding: 10px 12px; font-size: 16px; background: #fff; }
 .pl-list { columns: 2; column-gap: 24px; font-size: 15px; line-height: 1.6; padding-left: 0; list-style: none; }
 @media (min-width: 768px) { .pl-list { columns: 3; } }
+
+/* Homepage: compact list of older stories under Latest News */
+.more-news{margin-top:28px;border-top:1px solid rgba(0,0,0,.12);padding-top:16px}
+.more-news-list{list-style:none;margin:0;padding:0;columns:1;column-gap:32px}
+@media (min-width:768px){.more-news-list{columns:2}}
+@media (min-width:1024px){.more-news-list{columns:3}}
+.more-news-list li{break-inside:avoid;padding:6px 0;font-size:14px;line-height:1.35}
+.more-news-list a{font-weight:600;color:inherit}
+.more-news-list a:hover{color:#c2410c;text-decoration:underline}
+.more-news-date{display:block;font-size:11px;opacity:.6;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
