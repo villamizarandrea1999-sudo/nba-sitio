@@ -36,7 +36,13 @@
     return shuffled(p, Math.random).slice(0, 10).sort((a, b) => order[QUIZ_BANK[a][1]] - order[QUIZ_BANK[b][1]]);
   }
 
-  const streak = () => JSON.parse(localStorage.getItem(CFG.key + '-streak') || '{}');
+  const streak = () => {
+    const s = JSON.parse(localStorage.getItem(CFG.key + '-streak') || '{}');
+    // a streak whose last day is older than yesterday is already broken: show 0, not the old number
+    const y = key(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+    if (s.lastPlayed && s.lastPlayed !== todayKey && s.lastPlayed !== y) s.current = 0;
+    return s;
+  };
   function saveStreak() {
     const s = streak();
     if (s.lastPlayed === todayKey) return s.current || 0;
