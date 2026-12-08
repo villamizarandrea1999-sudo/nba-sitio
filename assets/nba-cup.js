@@ -70,7 +70,7 @@
         box('No. 1 vs. No. 4 (wild card)', [s[0][0]], [s[3][0]], x.q1, '') +
         box('No. 2 vs. No. 3', [s[1][0]], [s[2][0]], x.q2, '') + '</div>' +
         '<div class="cup-round cup-sf"><div class="cup-round-name">' + c + ' Semifinal</div>' +
-        box('Higher seed hosts', [x.w1, 'Winner ' + short(s[0][0]) + '/' + short(s[3][0])], [x.w2, 'Winner ' + short(s[1][0]) + '/' + short(s[2][0])], x.semi, 'Dec. 8 or 9 · Prime Video') + '</div></div>';
+        box('Higher seed hosts', [x.w1, 'Winner ' + short(s[0][0]) + '/' + short(s[3][0])], [x.w2, 'Winner ' + short(s[1][0]) + '/' + short(s[2][0])], x.semi, 'Dec. 8 · Prime Video') + '</div></div>';
     }
     out += '<div class="cup-bracket">' + conf('West') +
       '<div class="cup-final"><div class="cup-round-name">Championship</div>' +
@@ -81,20 +81,22 @@
   }
   // one-paragraph status for the top of the article
   function summary(games) {
-    var m = model(games), done = [], next = [];
-    if (m.champion) return 'The <strong>' + esc(m.champion) + '</strong> won the 2026 NBA Cup, beating the ' + esc(m.champion === m.West.champ ? m.East.champ : m.West.champ) + ' in the championship game at Hinkle Fieldhouse in Indianapolis.';
+    var m = model(games), done = [], semis = [], next = [];
+    function beat(g) { var w = g.home.winner ? g.home : g.away, l = g.home.winner ? g.away : g.home; return 'the ' + short(w.name) + ' beat the ' + short(l.name) + ' ' + w.score + '-' + l.score + (/OT/.test(g.detail) ? ' in overtime' : '') + (w.top ? ' (' + w.top.name + ' ' + w.top.pts + ' points)' : ''); }
+    if (m.champion) return 'The <strong>' + esc(m.champion) + '</strong> won the 2026 NBA Cup: ' + esc(beat(m.final)) + ' in the championship game at Hinkle Fieldhouse in Indianapolis.';
     ['West', 'East'].forEach(function (c) {
       var x = m[c];
       [x.q1, x.q2].forEach(function (g) {
         if (!g) return;
-        if (g.completed) { var w = g.home.winner ? g.home : g.away, l = g.home.winner ? g.away : g.home; done.push('the ' + short(w.name) + ' beat the ' + short(l.name) + ' ' + w.score + '-' + l.score + (w.top ? ' (' + w.top.name + ' ' + w.top.pts + ' points)' : '')); }
+        if (g.completed) done.push(beat(g));
         else next.push([g.start, short(g.away.name) + ' at ' + short(g.home.name) + ' (' + when(g) + ')']);
       });
-      if (x.semi && !x.semi.completed) next.push([x.semi.start, c + ' semifinal: ' + short(x.semi.away.name) + ' at ' + short(x.semi.home.name) + ' (' + when(x.semi) + ')']);
-      if (x.champ) done.push('the ' + short(x.champ) + ' won the ' + c + ' semifinal');
+      if (x.semi && !x.semi.completed) next.push([x.semi.start, c + ' semifinal: ' + short(x.semi.away.name) + ' at ' + short(x.semi.home.name) + (x.semi.state === 'in' ? ' (live now)' : ' (' + when(x.semi) + ')')]);
+      if (x.semi && x.semi.completed) semis.push('in the ' + c + ', ' + beat(x.semi));
     });
     var s = '';
-    if (done.length) s += 'So far in the knockout round, ' + done.join('; ') + '. ';
+    if (semis.length) s += 'Semifinal result' + (semis.length > 1 ? 's' : '') + ': ' + semis.join('; ') + '. ' + (done.length ? 'Quarterfinals: ' + done.join('; ') + '. ' : '');
+    else if (done.length) s += 'So far in the knockout round, ' + done.join('; ') + '. ';
     if (next.length) s += 'Next: ' + next.sort(function (a, b) { return new Date(a[0]) - new Date(b[0]); }).map(function (n) { return n[1]; }).join('; ') + '. ';
     if (m.West.champ && m.East.champ && !m.champion) s += 'The final is ' + esc(FINAL_INFO.replace(/ · /g, ', ')) + '.';
     return esc(s).replace(/&amp;/g, '&');

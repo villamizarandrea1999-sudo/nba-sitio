@@ -122,6 +122,28 @@ async function image() {
     throw e;
   }
   const bracket = C.render(games), summary = C.summary(games), sched = scheduleRows(games);
+  // text that follows the bracket, so the page never says "eight teams" once the field is smaller
+  const m = C.model(games), W = m.West, E = m.East;
+  const nm = t => 'the ' + esc(t);
+  const listN = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const res = g => { const w = g.home.winner ? g.home : g.away, l = g.home.winner ? g.away : g.home; return `${nm(w.name)} beat ${nm(l.name)} ${w.score}-${l.score}`; };
+  const alive = m.champion ? [m.champion] : [W, E].flatMap(x => x.champ ? [x.champ] : [x.w1, x.w2].filter(Boolean));
+  const WORD = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' };
+  const stageLine = m.champion
+    ? `The 2026 ${int('#bracket', 'NBA Cup')} is over: <strong>${nm(m.champion)}</strong> won it, beating ${nm(m.champion === W.champ ? E.champ : W.champ)} in the final.`
+    : W.champ && E.champ
+      ? `The 2026 ${int('#bracket', 'NBA Cup bracket')} is down to two teams: <strong>${nm(W.champ)}</strong> (West) and <strong>${nm(E.champ)}</strong> (East) meet in the final.`
+      : `The 2026 ${int('#bracket', 'NBA Cup bracket')} is down to ${WORD[alive.length] || alive.length} teams: ${listN(alive.map(nm))}.`;
+  const semisDone = [E, W].filter(x => x.semi && x.semi.completed);
+  if (semisDone.length) {
+    const parts = [E, W].map(x => x.semi && x.semi.completed ? res(x.semi) + ' in the ' + (x === E ? 'East' : 'West') : null).filter(Boolean);
+    faqs[1][1] = faqs[1][1].replace(/ The Spurs, Grizzlies, Celtics and Hawks won their quarterfinals\.[\s\S]*$/, ' The Spurs, Grizzlies, Celtics and Hawks won their quarterfinals.') +
+      (W.champ && E.champ ? ` The ${esc(W.champ)} and ${esc(E.champ)} won the semifinals and ${m.champion ? 'met' : 'meet'} in the final.` : ` The ${esc((W.champ || E.champ))} won ${W.champ ? 'the West' : 'the East'} semifinal.`);
+    faqs[2][1] = `Both semifinals were played on Tuesday, December 8, 2026, at the higher seed's arena${semisDone.length === 2 ? '' : ' (one result is in)'}: ${parts.join(', and ').replace(/<[^>]+>/g, '')}.`;
+  }
+  if (W.champ && E.champ) faqs[3][1] = m.champion
+    ? `The championship game was played on Friday, December 11, 2026, at Hinkle Fieldhouse in Indianapolis. The ${esc(m.champion)} beat the ${esc(m.champion === W.champ ? E.champ : W.champ)} ${(m.final.home.winner ? m.final.home : m.final.away).score}-${(m.final.home.winner ? m.final.away : m.final.home).score}. It was the first NBA Cup final away from Las Vegas.`
+    : `The ${esc(W.champ)} and the ${esc(E.champ)} play for the title on Friday, December 11, 2026, at 8:00 PM ET at Hinkle Fieldhouse in Indianapolis, on Prime Video. It is the first NBA Cup final away from Las Vegas.`;
   const live = `<!-- CUP_LIVE_START -->\n<div class="article-callout">\n<span class="callout-label">WHERE THE BRACKET STANDS</span>\n<p id="cup-summary">${summary}</p>\n</div>\n${H2('2026 NBA Cup Bracket', 'bracket')}\n<div id="cup-bracket">${bracket}</div>\n<p class="article-caption">Seeds from NBA.com; No. 4 in each conference is the wild card. Results and times from ESPN's scoreboard. The bracket refreshes while this page is open.</p>\n${H2('NBA Cup Knockout Schedule & Results', 'schedule')}\n${table(['Round', 'Date', 'Matchup / result', 'Time (ET)', 'Arena'], sched)}\n<p class="article-caption">All knockout games are on Prime Video.</p>\n<!-- CUP_LIVE_END -->`;
 
   // keep the publish date; move dateModified only when the live block changes
@@ -147,7 +169,7 @@ async function image() {
 ${live}
 ${H2('What Is the NBA Cup?', 'what-is-the-nba-cup')}
 <p>The <strong>Emirates NBA Cup</strong> is the NBA's in-season tournament. It started in 2023 as the In-Season Tournament and took its current name, with Emirates as title sponsor, in 2024. All 30 teams play four group games between late October and the end of November, and the best eight move on to a single-elimination knockout round in December. Every game except the final also counts in the regular-season standings, and the players on the eight knockout teams compete for prize money.</p>
-<p>The 2026 ${int('#bracket', 'NBA Cup bracket')} is down to eight teams. The group stage ended on November 27, and the six group winners plus one wild card from each conference moved into a single-elimination knockout round: quarterfinals on December 4 and 5, both semifinals on December 8, and the championship game on <strong>December 11 at Hinkle Fieldhouse in Indianapolis</strong>. Below are the full bracket, the knockout schedule, the final group standings, how the seeds were set and how much money the players are playing for.</p>
+<p>${stageLine} The group stage ended on November 27, and the six group winners plus one wild card from each conference moved into a single-elimination knockout round: quarterfinals on December 4 and 5, both semifinals on December 8, and the championship game on <strong>December 11 at Hinkle Fieldhouse in Indianapolis</strong>. Below are the full bracket, the knockout schedule, the final group standings, how the seeds were set and how much money the players are playing for.</p>
 
 ${H2('NBA Cup Standings 2026: Final Group Tables', 'standings')}
 <p>Thirty teams played four group games each between October 30 and November 27, in three groups of five per conference. The winner of each group advanced, along with the second-place team with the best record in each conference. Both wild cards went 3-1: the <strong>Boston Celtics</strong> (+67 point differential) in the East and the <strong>San Antonio Spurs</strong> (+51) in the West.</p>

@@ -1,0 +1,52 @@
+name: NBA Cup results (game nights)
+
+# Extra runs right after each NBA Cup knockout game ends, so the bracket page has the result in its HTML
+# the same night instead of waiting for the nightly run. Touches only the Cup page and sitemap.xml.
+# Times are UTC: semifinals Tue. Dec. 8 (7:00 and 9:30 PM ET), final Fri. Dec. 11 (8:00 PM ET).
+# GitHub can start scheduled runs late, hence several tries per night. Remove after the 2026 Cup.
+on:
+  schedule:
+    - cron: '50 2 9 12 *'    # Dec. 8, 9:50 PM ET: East semifinal over
+    - cron: '25 5 9 12 *'    # Dec. 9, 12:25 AM ET: West semifinal over
+    - cron: '10 6 9 12 *'    # Dec. 9, 1:10 AM ET: retry (overtime / late start)
+    - cron: '50 3 12 12 *'   # Dec. 11, 10:50 PM ET: final over
+    - cron: '35 4 12 12 *'   # Dec. 11, 11:35 PM ET: retry
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-cup-live
+  cancel-in-progress: false
+
+jobs:
+  cup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Update NBA Cup bracket (ESPN scoreboard)
+        run: node scripts/nba-cup/build.js
+
+      - name: Sync sitemap lastmod
+        run: node scripts/sync-sitemap-lastmod.js
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "nba-grid-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- blog/nba-cup-bracket-2026/index.html sitemap.xml; then
+            echo "No Cup changes."
+          else
+            git add blog/nba-cup-bracket-2026/index.html sitemap.xml
+            git commit -m "chore: NBA Cup bracket result update"
+            git pull --rebase
+            git push
+          fi
