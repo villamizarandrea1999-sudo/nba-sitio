@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-10",
  "teams": {
   "ATL": {
    "name": "Atlanta Hawks",
@@ -24,7 +24,27 @@
     "Rafael Castro",
     "RayJ Dennis",
     "Jalen Wilson"
-   ]
+   ],
+   "pos": {
+    "Nickeil Alexander-Walker": "G",
+    "Dyson Daniels": "G",
+    "Luguentz Dort": "G",
+    "Zuby Ejiofor": "F",
+    "Dorian Finney-Smith": "F",
+    "Kingston Flemings": "G",
+    "Mouhamed Gueye": "F",
+    "Jalen Johnson": "F",
+    "Corey Kispert": "F",
+    "Jock Landale": "C",
+    "CJ McCollum": "G",
+    "Asa Newell": "F",
+    "Onyeka Okongwu": "F",
+    "Henri Veesaar": "C",
+    "Aaron Wiggins": "G",
+    "Rafael Castro": "F",
+    "RayJ Dennis": "G",
+    "Jalen Wilson": "F"
+   }
   },
   "BOS": {
    "name": "Boston Celtics",
@@ -48,7 +68,26 @@
     "Devin Carter",
     "Dillon Mitchell",
     "Amari Williams"
-   ]
+   ],
+   "pos": {
+    "Chris Cenac Jr.": "F",
+    "Mike Conley": "G",
+    "Luka Garza": "C",
+    "Paul George": "F",
+    "Hugo Gonzalez": "G",
+    "Ron Harper Jr.": "G",
+    "Sam Hauser": "F",
+    "Payton Pritchard": "G",
+    "Neemias Queta": "C",
+    "Mitchell Robinson": "C",
+    "Baylor Scheierman": "G",
+    "Jayson Tatum": "F",
+    "Jordan Walsh": "G",
+    "Derrick White": "G",
+    "Devin Carter": "G",
+    "Dillon Mitchell": "F",
+    "Amari Williams": "F"
+   }
   },
   "BRK": {
    "name": "Brooklyn Nets",
@@ -73,7 +112,27 @@
     "Tyler Bilodeau",
     "Chaney Johnson",
     "Grant Nelson"
-   ]
+   ],
+   "pos": {
+    "Mikel Brown Jr.": "G",
+    "Noah Clowney": "F",
+    "Egor Demin": "G",
+    "Keon Ellis": "G",
+    "Joshua Jefferson": "F",
+    "Terance Mann": "G",
+    "Josh Minott": "F",
+    "Michael Porter Jr.": "F",
+    "Drake Powell": "G",
+    "Julius Randle": "F",
+    "Ben Saraf": "G",
+    "Day'Ron Sharpe": "C",
+    "Nolan Traore": "G",
+    "Moritz Wagner": "C",
+    "Danny Wolf": "F",
+    "Tyler Bilodeau": "F",
+    "Chaney Johnson": "F",
+    "Grant Nelson": "F"
+   }
   },
   "CHO": {
    "name": "Charlotte Hornets",
@@ -98,7 +157,27 @@
     "Michael Ajayi",
     "Kylan Boswell",
     "PJ Hall"
-   ]
+   ],
+   "pos": {
+    "Grayson Allen": "G",
+    "Christian Anderson": "G",
+    "Moussa Diabate": "F",
+    "Sion James": "G",
+    "Ryan Kalkbrenner": "C",
+    "Kon Knueppel": "G",
+    "Liam McNeeley": "G",
+    "Brandon Miller": "F",
+    "Royce O'Neale": "F",
+    "Naz Reid": "C",
+    "Tidjane Salaun": "F",
+    "Dennis Schroder": "G",
+    "Hannes Steinbach": "F",
+    "Coby White": "G",
+    "Grant Williams": "F",
+    "Michael Ajayi": "F",
+    "Kylan Boswell": "G",
+    "PJ Hall": "C"
+   }
   },
   "CHI": {
    "name": "Chicago Bulls",
@@ -122,7 +201,26 @@
     "Tobe Awaka",
     "Jordan Hawkins",
     "Jaylin Sellers"
-   ]
+   ],
+   "pos": {
+    "Matas Buzelis": "F",
+    "Nic Claxton": "C",
+    "Zach Collins": "F",
+    "Noa Essengue": "F",
+    "Josh Giddey": "G",
+    "Buddy Hield": "G",
+    "Tre Jones": "G",
+    "Leonard Miller": "F",
+    "Isaac Okoro": "F",
+    "Norman Powell": "G",
+    "Jalen Smith": "F",
+    "Dailyn Swain": "G",
+    "Patrick Williams": "F",
+    "Caleb Wilson": "F",
+    "Tobe Awaka": "F",
+    "Jordan Hawkins": "G",
+    "Jaylin Sellers": "G"
+   }
   },
   "CLE": {
    "name": "Cleveland Cavaliers",
@@ -146,7 +244,26 @@
     "Zack Austin",
     "Norchad Omier",
     "Ernest Udeh Jr."
-   ]
+   ],
+   "pos": {
+    "Jarrett Allen": "C",
+    "Thomas Bryant": "C",
+    "Khalifa Diop": "C",
+    "James Harden": "G",
+    "Mario Hezonja": "F",
+    "Sam Merrill": "G",
+    "Donovan Mitchell": "G",
+    "Evan Mobley": "C",
+    "Craig Porter Jr.": "G",
+    "Tyrese Proctor": "G",
+    "Meleek Thomas": "G",
+    "Nae'Qwan Tomlin": "F",
+    "Jaylon Tyson": "G",
+    "Peyton Watson": "G",
+    "Zack Austin": "G",
+    "Norchad Omier": "C",
+    "Ernest Udeh Jr.": "C"
+   }
   },
   "DAL": {
    "name": "Dallas Mavericks",
@@ -171,7 +288,27 @@
     "Walter Clayton Jr.",
     "Jett Howard",
     "Tobi Lawal"
-   ]
+   ],
+   "pos": {
+    "Santi Aldama": "F",
+    "Tarik Biberovic": "F",
+    "Max Christie": "G",
+    "Moussa Cisse": "C",
+    "Sergio de Larrea": "F",
+    "Cooper Flagg": "F",
+    "Daniel Gafford": "F",
+    "Kyrie Irving": "G",
+    "Morez Johnson Jr.": "F",
+    "Dereck Lively II": "C",
+    "Naji Marshall": "F",
+    "Caleb Martin": "F",
+    "Zaccharie Risacher": "F",
+    "Marcus Sasser": "G",
+    "P.J. Washington": "F",
+    "Walter Clayton Jr.": "G",
+    "Jett Howard": "G",
+    "Tobi Lawal": "F"
+   }
   },
   "DEN": {
    "name": "Denver Nuggets",
@@ -195,7 +332,26 @@
     "Bryce Hopkins",
     "Ryan Nembhard",
     "Cam Whitmore"
-   ]
+   ],
+   "pos": {
+    "Marvin Bagley III": "F",
+    "Christian Braun": "G",
+    "Trevon Brazile": "F",
+    "DeMar DeRozan": "G",
+    "Alpha Diallo": "F",
+    "Aaron Gordon": "F",
+    "DaRon Holmes II": "F",
+    "Cameron Johnson": "F",
+    "Nikola Jokic": "C",
+    "Spencer Jones": "F",
+    "Tyus Jones": "G",
+    "Jamal Murray": "G",
+    "Zeke Nnaji": "F",
+    "Julian Strawther": "G",
+    "Bryce Hopkins": "F",
+    "Ryan Nembhard": "G",
+    "Cam Whitmore": "F"
+   }
   },
   "DET": {
    "name": "Detroit Pistons",
@@ -220,7 +376,27 @@
     "Elijah Harkless",
     "Isaac Jones",
     "Ugonna Onyenso"
-   ]
+   ],
+   "pos": {
+    "John Collins": "F",
+    "Cade Cunningham": "G",
+    "Jalen Duren": "C",
+    "Javonte Green": "G",
+    "Ronald Holland II": "F",
+    "Kevin Huerter": "G",
+    "Daniss Jenkins": "G",
+    "Isaiah Joe": "G",
+    "Chaz Lanier": "G",
+    "Ebuka Okorie": "G",
+    "Taurean Prince": "F",
+    "Paul Reed": "F",
+    "Duncan Robinson": "F",
+    "Tolu Smith": "F",
+    "Ausar Thompson": "G",
+    "Elijah Harkless": "G",
+    "Isaac Jones": "C",
+    "Ugonna Onyenso": "C"
+   }
   },
   "GSW": {
    "name": "Golden State Warriors",
@@ -245,7 +421,27 @@
     "LJ Cryer",
     "Graham Ike",
     "Malevy Leons"
-   ]
+   ],
+   "pos": {
+    "Charles Bassey": "C",
+    "Jimmy Butler III": "F",
+    "Stephen Curry": "G",
+    "Draymond Green": "F",
+    "Al Horford": "C",
+    "Yaxel Lendeborg": "F",
+    "De'Anthony Melton": "G",
+    "Moses Moody": "G",
+    "Georges Niang": "F",
+    "Gary Payton II": "G",
+    "Brandin Podziemski": "G",
+    "Kristaps Porzingis": "C",
+    "Will Richard": "G",
+    "Gui Santos": "F",
+    "Brandon Williams": "G",
+    "LJ Cryer": "G",
+    "Graham Ike": "F",
+    "Malevy Leons": "F"
+   }
   },
   "HOU": {
    "name": "Houston Rockets",
@@ -269,7 +465,26 @@
     "Quadir Copeland",
     "Julian Phillips",
     "Oscar Tshiebwe"
-   ]
+   ],
+   "pos": {
+    "Steven Adams": "C",
+    "Bogdan Bogdanovic": "G",
+    "Clint Capela": "C",
+    "Isaiah Crawford": "F",
+    "Kevin Durant": "F",
+    "Tari Eason": "F",
+    "Alperen Sengun": "C",
+    "Reed Sheppard": "G",
+    "Marcus Smart": "G",
+    "Jabari Smith Jr.": "F",
+    "Jae'Sean Tate": "F",
+    "Amen Thompson": "G",
+    "Bruce Thornton": "G",
+    "Fred VanVleet": "G",
+    "Quadir Copeland": "G",
+    "Julian Phillips": "F",
+    "Oscar Tshiebwe": "C"
+   }
   },
   "IND": {
    "name": "Indiana Pacers",
@@ -293,7 +508,26 @@
     "Kobe Brown",
     "Jalen Slawson",
     "Braden Smith"
-   ]
+   ],
+   "pos": {
+    "Johnny Furphy": "G",
+    "Tyrese Haliburton": "G",
+    "Jay Huff": "C",
+    "Quenton Jackson": "G",
+    "T.J. McConnell": "G",
+    "Larry Nance Jr.": "F",
+    "Andrew Nembhard": "G",
+    "Aaron Nesmith": "G",
+    "Kelly Oubre Jr.": "G",
+    "Ben Sheppard": "G",
+    "Pascal Siakam": "F",
+    "Obi Toppin": "F",
+    "Jarace Walker": "F",
+    "Ivica Zubac": "C",
+    "Kobe Brown": "G",
+    "Jalen Slawson": "F",
+    "Braden Smith": "G"
+   }
   },
   "LAC": {
    "name": "LA Clippers",
@@ -318,7 +552,27 @@
     "Cam Christie",
     "Nick Martinelli",
     "Jalen Pickett"
-   ]
+   ],
+   "pos": {
+    "Bradley Beal": "G",
+    "Gradey Dick": "G",
+    "Kris Dunn": "G",
+    "Darius Garland": "G",
+    "Rui Hachimura": "F",
+    "Brandon Ingram": "F",
+    "Isaiah Jackson": "F",
+    "Derrick Jones Jr.": "F",
+    "Brook Lopez": "C",
+    "Baba Miller": "F",
+    "Jordan Miller": "G",
+    "Yanic Konan Niederhauser": "C",
+    "Kobe Sanders": "G",
+    "Max Strus": "G",
+    "Keaton Wagler": "G",
+    "Cam Christie": "G",
+    "Nick Martinelli": "F",
+    "Jalen Pickett": "G"
+   }
   },
   "LAL": {
    "name": "Los Angeles Lakers",
@@ -343,7 +597,27 @@
     "Carson Cooper",
     "Arthur Kaluma",
     "Chris Manon"
-   ]
+   ],
+   "pos": {
+    "Cameron Carr": "G",
+    "Luka Doncic": "G",
+    "Quentin Grimes": "G",
+    "Jaden Hardy": "G",
+    "Bronny James": "G",
+    "Walker Kessler": "C",
+    "Jake LaRavia": "F",
+    "Kevon Looney": "F",
+    "Sandro Mamukelashvili": "F",
+    "Austin Reaves": "G",
+    "Collin Sexton": "G",
+    "Adou Thiero": "F",
+    "Matisse Thybulle": "G",
+    "Jarred Vanderbilt": "F",
+    "Ziaire Williams": "F",
+    "Carson Cooper": "C",
+    "Arthur Kaluma": "F",
+    "Chris Manon": "G"
+   }
   },
   "MEM": {
    "name": "Memphis Grizzlies",
@@ -356,7 +630,6 @@
     "GG Jackson",
     "Ty Jerome",
     "Karim Lopez",
-    "Lawson Lovering",
     "Kris Murray",
     "Scotty Pippen Jr.",
     "Quinten Post",
@@ -369,7 +642,27 @@
     "Jahmai Mashack",
     "Richie Saunders",
     "Javon Small"
-   ]
+   ],
+   "pos": {
+    "Cameron Boozer": "F",
+    "Cedric Coward": "F",
+    "Zach Edey": "C",
+    "Jerami Grant": "F",
+    "Taylor Hendricks": "F",
+    "GG Jackson": "F",
+    "Ty Jerome": "G",
+    "Karim Lopez": "F",
+    "Kris Murray": "F",
+    "Scotty Pippen Jr.": "G",
+    "Quinten Post": "C",
+    "Olivier-Maxence Prosper": "F",
+    "Cam Spencer": "G",
+    "Isaiah Stewart": "C",
+    "Jaylen Wells": "F",
+    "Jahmai Mashack": "G",
+    "Richie Saunders": "G",
+    "Javon Small": "G"
+   }
   },
   "MIA": {
    "name": "Miami Heat",
@@ -393,7 +686,26 @@
     "Tre Donaldson",
     "Vladislav Goldin",
     "Keshad Johnson"
-   ]
+   ],
+   "pos": {
+    "Bam Adebayo": "C",
+    "Giannis Antetokounmpo": "F",
+    "Ryan Conwell": "G",
+    "Simone Fontecchio": "F",
+    "Myron Gardner": "F",
+    "Tim Hardaway Jr.": "G",
+    "Nikola Jovic": "F",
+    "Pelle Larsson": "G",
+    "Davion Mitchell": "G",
+    "Bobby Portis": "F",
+    "Nick Richards": "C",
+    "Dru Smith": "G",
+    "Klay Thompson": "G",
+    "Andrew Wiggins": "F",
+    "Tre Donaldson": "G",
+    "Vladislav Goldin": "C",
+    "Keshad Johnson": "F"
+   }
   },
   "MIL": {
    "name": "Milwaukee Bucks",
@@ -418,7 +730,27 @@
     "Kam Jones",
     "Pete Nance",
     "Cormac Ryan"
-   ]
+   ],
+   "pos": {
+    "Nate Ament": "F",
+    "Brayden Burries": "G",
+    "Ousmane Dieng": "F",
+    "AJ Green": "G",
+    "Tyler Herro": "G",
+    "Kasparas Jakucionis": "G",
+    "Jaime Jaquez Jr.": "F",
+    "Kyle Kuzma": "F",
+    "Caris LeVert": "G",
+    "Bogoljub Markovic": "F",
+    "Ryan Rollins": "G",
+    "Jericho Sims": "C",
+    "Gary Trent Jr.": "G",
+    "Myles Turner": "C",
+    "Kel'el Ware": "C",
+    "Kam Jones": "G",
+    "Pete Nance": "F",
+    "Cormac Ryan": "G"
+   }
   },
   "MIN": {
    "name": "Minnesota Timberwolves",
@@ -442,7 +774,26 @@
     "Johni Broome",
     "Zyon Pullin",
     "Rocco Zikarsky"
-   ]
+   ],
+   "pos": {
+    "LaMelo Ball": "G",
+    "Joan Beringer": "F",
+    "Jaylen Clark": "G",
+    "Donte DiVincenzo": "G",
+    "Ayo Dosunmu": "G",
+    "Anthony Edwards": "G",
+    "Isaiah Evans": "F",
+    "Rudy Gobert": "C",
+    "Bones Hyland": "G",
+    "Jonathan Kuminga": "F",
+    "Trey Lyles": "F",
+    "Jaden McDaniels": "F",
+    "Terrence Shannon Jr.": "G",
+    "Cody Williams": "F",
+    "Johni Broome": "F",
+    "Zyon Pullin": "G",
+    "Rocco Zikarsky": "C"
+   }
   },
   "NOP": {
    "name": "New Orleans Pelicans",
@@ -467,7 +818,27 @@
     "Malik Dia",
     "Jaron Pierre Jr.",
     "Julian Reese"
-   ]
+   ],
+   "pos": {
+    "Saddiq Bey": "F",
+    "Jeremiah Fears": "G",
+    "Jalen Green": "G",
+    "AJ Johnson": "G",
+    "Herbert Jones": "F",
+    "DeAndre Jordan": "C",
+    "Bennedict Mathurin": "G",
+    "Karlo Matkovic": "F",
+    "Bryce McGowens": "G",
+    "Yves Missi": "C",
+    "Trey Murphy III": "F",
+    "Jordan Poole": "G",
+    "Derik Queen": "C",
+    "Trendon Watford": "F",
+    "Zion Williamson": "F",
+    "Malik Dia": "F",
+    "Jaron Pierre Jr.": "G",
+    "Julian Reese": "F"
+   }
   },
   "NYK": {
    "name": "New York Knicks",
@@ -491,7 +862,26 @@
     "Jaden Akins",
     "Dalton Knecht",
     "Tyler Nickel"
-   ]
+   ],
+   "pos": {
+    "Jose Alvarado": "G",
+    "OG Anunoby": "F",
+    "Mikal Bridges": "G",
+    "Jalen Brunson": "G",
+    "Jordan Clarkson": "G",
+    "Pacome Dadiet": "F",
+    "Mohamed Diawara": "F",
+    "Andre Drummond": "C",
+    "Josh Hart": "G",
+    "Tyler Kolek": "G",
+    "Miles McBride": "G",
+    "Landry Shamet": "G",
+    "Karl-Anthony Towns": "C",
+    "James Wiseman": "C",
+    "Jaden Akins": "G",
+    "Dalton Knecht": "F",
+    "Tyler Nickel": "F"
+   }
   },
   "OKC": {
    "name": "Oklahoma City Thunder",
@@ -516,7 +906,27 @@
     "Brooks Barnhizer",
     "Josh Dix",
     "Micah Peavy"
-   ]
+   ],
+   "pos": {
+    "Alex Caruso": "G",
+    "Nique Clifford": "G",
+    "Shai Gilgeous-Alexander": "G",
+    "Isaiah Hartenstein": "C",
+    "Chet Holmgren": "C",
+    "Aday Mara": "C",
+    "Jared McCain": "G",
+    "Ajay Mitchell": "G",
+    "Thomas Sorber": "C",
+    "Bennett Stirtz": "G",
+    "Nikola Topic": "G",
+    "Cason Wallace": "G",
+    "Jalen Williams": "G",
+    "Jaylin Williams": "F",
+    "Kenrich Williams": "G",
+    "Brooks Barnhizer": "F",
+    "Josh Dix": "G",
+    "Micah Peavy": "G"
+   }
   },
   "ORL": {
    "name": "Orlando Magic",
@@ -541,7 +951,27 @@
     "Colin Castleton",
     "Alex Morales",
     "Izaiyah Nelson"
-   ]
+   ],
+   "pos": {
+    "Paolo Banchero": "F",
+    "Desmond Bane": "G",
+    "Goga Bitadze": "C",
+    "Anthony Black": "G",
+    "Jamal Cain": "F",
+    "Jevon Carter": "G",
+    "Wendell Carter Jr.": "C",
+    "Tristan da Silva": "F",
+    "Jonathan Isaac": "F",
+    "Noah Penda": "F",
+    "Kevin Porter Jr.": "G",
+    "Jase Richardson": "G",
+    "Jalen Suggs": "G",
+    "Nikola Vucevic": "C",
+    "Franz Wagner": "F",
+    "Colin Castleton": "C",
+    "Alex Morales": "G",
+    "Izaiyah Nelson": "F"
+   }
   },
   "PHI": {
    "name": "Philadelphia 76ers",
@@ -565,7 +995,26 @@
     "Tacko Fall",
     "Caleb Love",
     "Rayan Rupert"
-   ]
+   ],
+   "pos": {
+    "Dominick Barlow": "F",
+    "Adem Bona": "C",
+    "Jaylen Brown": "G",
+    "Kentavious Caldwell-Pope": "G",
+    "VJ Edgecombe": "G",
+    "Justin Edwards": "F",
+    "Joel Embiid": "C",
+    "Ariel Hukporti": "C",
+    "LeBron James": "F",
+    "Tyrese Maxey": "G",
+    "Labaron Philon Jr.": "G",
+    "Anfernee Simons": "G",
+    "Dean Wade": "F",
+    "Jabari Walker": "F",
+    "Tacko Fall": "C",
+    "Caleb Love": "G",
+    "Rayan Rupert": "G"
+   }
   },
   "PHO": {
    "name": "Phoenix Suns",
@@ -589,7 +1038,26 @@
     "Duop Reath",
     "Pat Spencer",
     "Drew Timme"
-   ]
+   ],
+   "pos": {
+    "Devin Booker": "G",
+    "Jamaree Bouyea": "G",
+    "Miles Bridges": "F",
+    "Dillon Brooks": "F",
+    "Ryan Dunn": "F",
+    "Rasheer Fleming": "F",
+    "Collin Gillespie": "G",
+    "Jordan Goodwin": "G",
+    "Oso Ighodaro": "F",
+    "Luke Kennard": "G",
+    "Khaman Maluach": "C",
+    "Dejounte Murray": "G",
+    "Koa Peat": "F",
+    "Mark Williams": "C",
+    "Duop Reath": "C",
+    "Pat Spencer": "G",
+    "Drew Timme": "F"
+   }
   },
   "POR": {
    "name": "Portland Trail Blazers",
@@ -613,7 +1081,26 @@
     "Jayson Kent",
     "John Tonje",
     "Chris Youngblood"
-   ]
+   ],
+   "pos": {
+    "Deni Avdija": "F",
+    "Toumani Camara": "F",
+    "Branden Carlson": "C",
+    "Sidy Cissoko": "G",
+    "Donovan Clingan": "C",
+    "Yang Hansen": "C",
+    "Scoot Henderson": "G",
+    "Jrue Holiday": "G",
+    "Vit Krejci": "G",
+    "Damian Lillard": "G",
+    "Ja Morant": "G",
+    "Micah Potter": "C",
+    "Shaedon Sharpe": "G",
+    "Robert Williams III": "C",
+    "Jayson Kent": "G",
+    "John Tonje": "F",
+    "Chris Youngblood": "G"
+   }
   },
   "SAC": {
    "name": "Sacramento Kings",
@@ -627,7 +1114,6 @@
     "Malik Monk",
     "Keegan Murray",
     "Daeqwon Plowden",
-    "Mason Plumlee",
     "Maxime Raynaud",
     "Domantas Sabonis",
     "Emanuel Sharp",
@@ -638,7 +1124,26 @@
     "Leaky Black",
     "Jonathan Mogbo",
     "Sean Pedulla"
-   ]
+   ],
+   "pos": {
+    "Precious Achiuwa": "F",
+    "Darius Acuff Jr.": "G",
+    "Dylan Cardwell": "C",
+    "De'Andre Hunter": "F",
+    "Alex Karaban": "F",
+    "Zach LaVine": "G",
+    "Malik Monk": "G",
+    "Keegan Murray": "F",
+    "Daeqwon Plowden": "G",
+    "Maxime Raynaud": "C",
+    "Domantas Sabonis": "F",
+    "Emanuel Sharp": "G",
+    "Ben Simmons": "G",
+    "Gabe Vincent": "G",
+    "Leaky Black": "F",
+    "Jonathan Mogbo": "F",
+    "Sean Pedulla": "G"
+   }
   },
   "SAS": {
    "name": "San Antonio Spurs",
@@ -662,7 +1167,26 @@
     "Maliq Brown",
     "Ja'Kobi Gillespie",
     "David Jones Garcia"
-   ]
+   ],
+   "pos": {
+    "Harrison Barnes": "F",
+    "Carter Bryant": "F",
+    "Stephon Castle": "G",
+    "Julian Champagnie": "F",
+    "De'Aaron Fox": "G",
+    "Dylan Harper": "G",
+    "Tobias Harris": "F",
+    "Keldon Johnson": "F",
+    "Luke Kornet": "C",
+    "Jordan McLaughlin": "G",
+    "Jayden Quaintance": "F",
+    "Tarris Reed Jr.": "C",
+    "Devin Vassell": "G",
+    "Victor Wembanyama": "F",
+    "Maliq Brown": "F",
+    "Ja'Kobi Gillespie": "G",
+    "David Jones Garcia": "F"
+   }
   },
   "TOR": {
    "name": "Toronto Raptors",
@@ -686,7 +1210,26 @@
     "Nate Bittle",
     "Kevin McCullar Jr.",
     "Malachi Smith"
-   ]
+   ],
+   "pos": {
+    "Kyle Anderson": "F",
+    "Scottie Barnes": "F",
+    "RJ Barrett": "F",
+    "Jamison Battle": "F",
+    "Jaden Bradley": "G",
+    "Allen Graves": "F",
+    "Trayce Jackson-Davis": "F",
+    "Kawhi Leonard": "F",
+    "Alijah Martin": "G",
+    "Collin Murray-Boyles": "F",
+    "Jakob Poeltl": "C",
+    "Immanuel Quickley": "G",
+    "Jamal Shead": "G",
+    "Ja'Kobe Walter": "G",
+    "Nate Bittle": "C",
+    "Kevin McCullar Jr.": "G",
+    "Malachi Smith": "G"
+   }
   },
   "UTA": {
    "name": "Utah Jazz",
@@ -711,7 +1254,27 @@
     "Jonas Aidoo",
     "Kobe Bufkin",
     "Harrison Ingram"
-   ]
+   ],
+   "pos": {
+    "Ace Bailey": "G",
+    "Mo Bamba": "C",
+    "Isaiah Collier": "G",
+    "Kyle Filipowski": "F",
+    "Keyonte George": "G",
+    "Josh Green": "G",
+    "Jaxson Hayes": "C",
+    "Jaren Jackson Jr.": "F",
+    "Lauri Markkanen": "F",
+    "Svi Mykhailiuk": "G",
+    "Jusuf Nurkic": "C",
+    "Josh Okogie": "G",
+    "Darryn Peterson": "G",
+    "Brice Sensabaugh": "F",
+    "Cam Thomas": "G",
+    "Jonas Aidoo": "C",
+    "Kobe Bufkin": "G",
+    "Harrison Ingram": "F"
+   }
   },
   "WAS": {
    "name": "Washington Wizards",
@@ -733,19 +1296,37 @@
     "Trae Young"
    ],
    "twoWay": [
-    "Reece Beekman",
     "Felix Okpara",
+    "John Ukomadu",
     "Jamir Watkins"
-   ]
+   ],
+   "pos": {
+    "Deandre Ayton": "C",
+    "Bub Carrington": "G",
+    "Justin Champagnie": "F",
+    "Bilal Coulibaly": "G",
+    "Anthony Davis": "F",
+    "AJ Dybantsa": "F",
+    "Kyshawn George": "F",
+    "Anthony Gill": "F",
+    "Tre Johnson": "G",
+    "Tre Mann": "G",
+    "Khris Middleton": "F",
+    "Will Riley": "G",
+    "Alex Sarr": "C",
+    "Tristan Vukcevic": "F",
+    "Trae Young": "G",
+    "Felix Okpara": "F",
+    "John Ukomadu": "F",
+    "Jamir Watkins": "G"
+   }
   }
  },
  "dropped": [
   "CHI: Orlando Robinson (waived 2026-11-24)",
-  "CLE: Riley Minix (waived 2026-11-18)",
   "LAC: Blake Wesley (waived 2026-10-17)",
-  "LAL: AK Okereke (waived 2026-10-28)"
+  "LAL: AK Okereke (waived 2026-10-28)",
+  "MEM: Lawson Lovering (10-day from 2026-11-27 expired)"
  ],
- "tenDay": [
-  "MEM: Lawson Lovering (10-day, 2026-11-27)"
- ]
+ "tenDay": []
 }

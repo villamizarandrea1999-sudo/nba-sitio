@@ -1022,3 +1022,18 @@ body {
 .more-news-list a{font-weight:600;color:inherit}
 .more-news-list a:hover{color:#c2410c;text-decoration:underline}
 .more-news-date{display:block;font-size:11px;opacity:.6;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+/* Player list table (/blog/how-many-nba-players-are-there/) */
+.pl-search select { border: 2px solid #1c1b1b; border-radius: 8px; padding: 10px 12px; font-size: 16px; background: #fff; max-width: 100%; }
+.pl-table { font-size: 15px; }
+.pl-table th { position: sticky; top: 0; padding: 8px 10px 8px 0; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border-bottom: 2px solid #1c1b1b; }
+.pl-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid rgba(0,0,0,.08); vertical-align: top; }
+.pl-table td:first-child { font-weight: 600; }
+.pl-table abbr { text-decoration: none; }
+.pl-nick { display: none; }
+@media (max-width: 640px) {
+  .pl-full { display: none; }
+  .pl-nick { display: inline; }
+  .pl-table { font-size: 14px; }
+  .pl-search input { min-width: 0; flex-basis: 100%; }
+  .pl-search select { flex: 1; }
+}

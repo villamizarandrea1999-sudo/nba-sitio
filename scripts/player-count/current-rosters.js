@@ -20,23 +20,26 @@ const ESPN_TO_BREF = { ATL: 'ATL', BOS: 'BOS', BKN: 'BRK', CHA: 'CHO', CHI: 'CHI
     }
     return null;
   };
-  const out = { asOf: new Date().toISOString().slice(0, 10), teams: {}, dropped: [], tenDay: [] }, unmatched = [];
+  const out = { asOf: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()), teams: {}, dropped: [], tenDay: [] }, unmatched = [];
   for (const t of teams) {
     const ab = ESPN_TO_BREF[t.abbreviation];
     if (!ab) throw new Error('unknown ESPN abbreviation ' + t.abbreviation);
     const r = await get(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/${t.id}/roster`);
     const names = r.athletes.map(a => a.displayName);
+    const pos = Object.fromEntries(r.athletes.map(a => [a.displayName, (a.position && a.position.abbreviation) || '']));
     const b = bref.teams[ab], tw = new Set(b.twoWay.map(norm)), std = new Set(b.standard.map(norm));
     const twoWay = [], standard = [];
     for (const n of names) {
       const m = lastMove(t.abbreviation, n);
       // ESPN's feed can miss a re-signing (e.g. waived, then signed to a two-way days later): B-Ref's (TW) flag wins
       if (m && m.kind === 'waived' && !tw.has(norm(n))) { out.dropped.push(`${ab}: ${n} (waived ${m.date})`); continue; }
+      // a 10-day deal runs out after 10 days unless re-signed (a new signing would be the latest move); ESPN's roster can keep the player for days
+      if (m && m.tenDay && (Date.now() - new Date(m.date + 'T12:00:00Z')) / 864e5 > 11) { out.dropped.push(`${ab}: ${n} (10-day from ${m.date} expired)`); continue; }
       if (m && m.tenDay) out.tenDay.push(`${ab}: ${n} (10-day, ${m.date})`);
       if (tw.has(norm(n)) || (m && m.twoWay)) twoWay.push(n);
       else { if (!std.has(norm(n)) && !(m && m.kind === 'signed')) unmatched.push(`${ab}: ${n}`); standard.push(n); }
     }
-    out.teams[ab] = { name: b.name, standard, twoWay };
+    out.teams[ab] = { name: b.name, standard, twoWay, pos: Object.fromEntries([...standard, ...twoWay].map(n => [n, pos[n]])) };
   }
   fs.writeFileSync(path.join(__dirname, 'current.json'), JSON.stringify(out, null, 1));
   const T = Object.values(out.teams);

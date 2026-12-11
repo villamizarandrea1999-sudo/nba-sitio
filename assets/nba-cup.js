@@ -98,7 +98,7 @@
     if (semis.length) s += 'Semifinal result' + (semis.length > 1 ? 's' : '') + ': ' + semis.join('; ') + '. ' + (done.length ? 'Quarterfinals: ' + done.join('; ') + '. ' : '');
     else if (done.length) s += 'So far in the knockout round, ' + done.join('; ') + '. ';
     if (next.length) s += 'Next: ' + next.sort(function (a, b) { return new Date(a[0]) - new Date(b[0]); }).map(function (n) { return n[1]; }).join('; ') + '. ';
-    if (m.West.champ && m.East.champ && !m.champion) s += 'The final is ' + esc(FINAL_INFO.replace(/ · /g, ', ')) + '.';
+    if (m.West.champ && m.East.champ && !m.champion) s += 'Next: the final, ' + short(m.West.champ) + ' vs. ' + short(m.East.champ) + (m.final && m.final.state === 'in' ? ' (live now)' : '') + ', ' + esc(FINAL_INFO.replace(/ · /g, ', ')) + '.';
     return esc(s).replace(/&amp;/g, '&');
   }
   function fetchAll() {

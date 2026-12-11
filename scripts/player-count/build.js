@@ -34,36 +34,47 @@ ${rows}
 // every player, by team, with a search box (names stay in the HTML so search engines read them)
 const tenDayNames = new Set(cur.tenDay.map(x => x.replace(/^\w+:\s*/, '').replace(/\s*\(.*$/, '')));
 const escH = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const teamBlock = t => {
-  const li = [...t.standard.slice().sort().map(p => `<li>${escH(p)}${tenDayNames.has(p) ? ' <span class="text-xs">(10-day)</span>' : ''}</li>`),
-    ...t.twoWay.slice().sort().map(p => `<li>${escH(p)} <span class="text-xs">(two-way)</span></li>`)].join('');
-  return `<div class="pl-team" data-team="${escH(t.name.toLowerCase())}"><h3 class="font-headline-md text-[18px] mt-md mb-1">${escH(t.name)} <span class="text-xs text-on-surface-variant">(${t.standard.length} + ${t.twoWay.length} two-way)</span></h3><ul class="pl-list">${li}</ul></div>`;
-};
+// one table: player, team, position, contract; rows grouped by team, filtered in the browser (rows stay in the HTML)
+const POS = { PG: 'Point guard', SG: 'Shooting guard', SF: 'Small forward', PF: 'Power forward', C: 'Center', G: 'Guard', F: 'Forward' };
+const nick = n => /Trail Blazers$/.test(n) ? 'Trail Blazers' : n.split(' ').slice(-1)[0];
+const missingPos = [];
+const plRows = T.flatMap(t => {
+  const ab = abOf(t.name), pos = (cur.teams[ab].pos || {});
+  const row = (p, kind) => {
+    const ps = pos[p] || '';
+    if (!ps) missingPos.push(`${ab}: ${p}`);
+    return `<tr data-team="${ab}"><td>${escH(p)}</td><td><span class="pl-full">${escH(t.name)}</span><span class="pl-nick">${escH(nick(t.name))}</span></td><td>${ps ? `<abbr title="${POS[ps] || ps}">${ps}</abbr>` : '–'}</td><td>${kind}</td></tr>`;
+  };
+  return [...t.standard.slice().sort().map(p => row(p, tenDayNames.has(p) ? 'Standard (10-day)' : 'Standard')),
+    ...t.twoWay.slice().sort().map(p => row(p, 'Two-way'))];
+});
+if (plRows.length !== all) throw new Error(`player list has ${plRows.length} rows, count says ${all}`);
+if (missingPos.length > 5) throw new Error('positions missing (rerun current-rosters.js): ' + missingPos.slice(0, 5).join(', '));
 const list = `<!-- AUTO:PLAYER-LIST -->
 <h2 id="player-list" class="font-headline-md text-headline-md uppercase italic mt-lg mb-sm">Every NBA Player on a 2026-27 Roster (Searchable)</h2>
-<p>Here are all ${all} players on NBA rosters as of ${S}, team by team. Type a player's name or a team to filter the list. Two-way players are marked, and so are players on 10-day contracts.</p>
-<div class="pl-search"><label for="pl-q" class="sr-only">Search NBA players or teams</label><input id="pl-q" type="search" placeholder="Search a player or team, e.g. Wembanyama or Celtics" autocomplete="off"/><span id="pl-count" class="text-xs text-on-surface-variant">${all} players</span></div>
-<div id="pl-teams">
-${T.map(teamBlock).join('\n')}
-</div>
-<p id="pl-none" class="text-on-surface-variant" hidden>No player or team matches that search.</p>
+<p>Here are all ${all} players on NBA rosters as of ${S}, with their team, position and contract type. Search by name or pick a team to filter the list. Players on 10-day contracts are marked; they count as standard roster spots.</p>
+<div class="pl-search"><label for="pl-q" class="sr-only">Search NBA players by name</label><input id="pl-q" type="search" placeholder="Search a player, e.g. Wembanyama" autocomplete="off"/><label for="pl-t" class="sr-only">Filter by team</label><select id="pl-t"><option value="">All 30 teams</option>${T.map(t => `<option value="${abOf(t.name)}">${escH(t.name)}</option>`).join('')}</select><span id="pl-count" class="text-xs text-on-surface-variant">${all} players</span></div>
+<div class="overflow-x-auto"><table class="pl-table w-full text-left border-collapse">
+<thead><tr><th scope="col">Player</th><th scope="col">Team</th><th scope="col">Pos.</th><th scope="col">Contract</th></tr></thead>
+<tbody>
+${plRows.join('\n')}
+</tbody></table></div>
+<p id="pl-none" class="text-on-surface-variant" hidden>No player matches that search.</p>
 <script>
 (function () {
-  var q = document.getElementById('pl-q'), teams = document.querySelectorAll('.pl-team'), count = document.getElementById('pl-count'), none = document.getElementById('pl-none');
+  var q = document.getElementById('pl-q'), sel = document.getElementById('pl-t'), rows = document.querySelectorAll('.pl-table tbody tr'), count = document.getElementById('pl-count'), none = document.getElementById('pl-none');
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); };
-  q.addEventListener('input', function () {
-    var v = norm(q.value.trim()), shown = 0;
-    teams.forEach(function (t) {
-      var teamHit = !v || norm(t.getAttribute('data-team')).indexOf(v) >= 0, any = false;
-      t.querySelectorAll('li').forEach(function (li) { var hit = teamHit || norm(li.textContent).indexOf(v) >= 0; li.hidden = !hit; if (hit) { any = true; shown++; } });
-      t.hidden = !any;
-    });
-    count.textContent = v ? shown + ' of ${all} players' : '${all} players';
+  var names = Array.prototype.map.call(rows, function (r) { return norm(r.cells[0].textContent); });
+  function run() {
+    var v = norm(q.value.trim()), t = sel.value, shown = 0;
+    rows.forEach(function (r, i) { var hit = (!t || r.getAttribute('data-team') === t) && (!v || names[i].indexOf(v) >= 0); r.hidden = !hit; if (hit) shown++; });
+    count.textContent = v || t ? shown + ' of ${all} players' : '${all} players';
     none.hidden = shown > 0;
-  });
+  }
+  q.addEventListener('input', run); sel.addEventListener('change', run);
 })();
 </script>
-<p class="article-caption">Rosters as of ${S}. Same sources as the table above: Basketball-Reference and ESPN team rosters and transactions.</p>
+<p class="article-caption">Rosters as of ${S}. Players and positions from ESPN's team rosters; two-way and 10-day contracts from Basketball-Reference team rosters and ESPN's transactions feed.</p>
 <!-- /AUTO:PLAYER-LIST -->`;
 
 let h = fs.readFileSync(F, 'utf8');
@@ -82,5 +93,6 @@ rep(/(How many NBA players are there right now\?<\/h3><p class="text-on-surface-
 rep(/"dateModified": "[^"]*"/, `"dateModified": "${AS_OF}"`, 'dateModified');
 h = h.replace(/\r?\n<span>•<\/span>\r?\n<span class="byline-updated">Updated <time datetime="[^"]*">[^<]*<\/time><\/span>/g, '');
 rep(/(<span class="byline-published">Published <time datetime="2026-08-15">August 15, 2026<\/time><\/span>)/, `$1\n<span>•</span>\n<span class="byline-updated">Updated <time datetime="${AS_OF}">${H}</time></span>`, 'byline');
+h = h.replace('>ESPN — NBA team rosters and transactions</a>', '>ESPN — NBA team rosters (players and positions) and transactions</a>');
 fs.writeFileSync(F, h);
 console.log(`as of ${AS_OF}: ${all} players (${std} standard, ${tw} two-way); ${n15} teams at 15, ${n14} at 14`);

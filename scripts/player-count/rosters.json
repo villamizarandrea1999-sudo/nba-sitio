@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-11",
  "source": "Basketball-Reference team roster pages (2026-27)",
  "teams": {
   "ATL": {
@@ -8,8 +8,8 @@
     "Nickeil Alexander-Walker",
     "Aaron Wiggins",
     "Onyeka Okongwu",
-    "Luguentz Dort",
     "Dyson Daniels",
+    "Luguentz Dort",
     "Jalen Johnson",
     "Kingston Flemings",
     "Zuby Ejiofor",
@@ -33,10 +33,10 @@
     "Payton Pritchard",
     "Sam Hauser",
     "Baylor Scheierman",
-    "Luka Garza",
     "Hugo González",
     "Derrick White",
     "Neemias Queta",
+    "Luka Garza",
     "Jayson Tatum",
     "Jordan Walsh",
     "Paul George",
@@ -60,8 +60,8 @@
     "Michael Porter Jr.",
     "Keon Ellis",
     "Mikel Brown Jr.",
-    "Moritz Wagner",
     "Danny Wolf",
+    "Moritz Wagner",
     "Egor Dëmin",
     "Nolan Traoré",
     "Josh Minott",
@@ -84,21 +84,21 @@
     "Christian Anderson Jr.",
     "Ryan Kalkbrenner",
     "Brandon Miller",
-    "Royce O'Neale",
     "Tidjane Salaün",
     "Moussa Diabaté",
+    "Royce O'Neale",
     "Grayson Allen",
     "Coby White",
-    "Liam McNeeley",
     "Dennis Schröder",
-    "Hannes Steinbach",
+    "Liam McNeeley",
     "Grant Williams",
+    "Hannes Steinbach",
     "Kon Knueppel"
    ],
    "twoWay": [
     "PJ Hall",
-    "Michael Ajayi",
-    "Kylan Boswell"
+    "Kylan Boswell",
+    "Michael Ajayi"
    ]
   },
   "CHI": {
@@ -107,14 +107,14 @@
     "Matas Buzelis",
     "Tre Jones",
     "Isaac Okoro",
-    "Josh Giddey",
     "Noa Essengue",
     "Buddy Hield",
+    "Josh Giddey",
     "Jalen Smith",
     "Patrick Williams",
-    "Norman Powell",
     "Leonard Miller",
     "Zach Collins",
+    "Norman Powell",
     "Nic Claxton",
     "Caleb Wilson",
     "Dailyn Swain"
@@ -189,8 +189,8 @@
     "Spencer Jones",
     "Alpha Diallo",
     "DaRon Holmes",
-    "Zeke Nnaji",
-    "Julian Strawther"
+    "Julian Strawther",
+    "Zeke Nnaji"
    ],
    "twoWay": [
     "Bryce Hopkins",
@@ -232,10 +232,10 @@
     "Will Richard",
     "Brandin Podziemski",
     "Charles Bassey",
-    "Gary Payton II",
     "Gui Santos",
-    "Al Horford",
+    "Gary Payton II",
     "Draymond Green",
+    "Al Horford",
     "Brandon Williams",
     "Stephen Curry",
     "Kristaps Porziņģis",
@@ -255,16 +255,16 @@
     "Jabari Smith Jr.",
     "Tari Eason",
     "Amen Thompson",
-    "Bogdan Bogdanović",
     "Alperen Şengün",
+    "Bogdan Bogdanović",
     "Reed Sheppard",
     "Fred VanVleet",
     "Marcus Smart",
     "Isaiah Crawford",
     "Bruce Thornton",
     "Jae'Sean Tate",
-    "Clint Capela",
-    "Steven Adams"
+    "Steven Adams",
+    "Clint Capela"
    ],
    "twoWay": [
     "Oscar Tshiebwe",
@@ -276,11 +276,11 @@
    "name": "Indiana Pacers",
    "standard": [
     "Pascal Siakam",
-    "Quenton Jackson",
     "Larry Nance Jr.",
     "Kelly Oubre Jr.",
-    "Obi Toppin",
+    "Quenton Jackson",
     "Aaron Nesmith",
+    "Obi Toppin",
     "Jarace Walker",
     "Andrew Nembhard",
     "Ivica Zubac",
@@ -337,8 +337,8 @@
     "Austin Reaves",
     "Cameron Carr",
     "Jaden Hardy",
-    "Kevon Looney",
     "Adou Thiero",
+    "Kevon Looney",
     "Bronny James",
     "Nick Smith Jr."
    ],
@@ -355,18 +355,17 @@
     "Jaylen Wells",
     "Cedric Coward",
     "Kris Murray",
-    "Ty Jerome",
     "Taylor Hendricks",
+    "Ty Jerome",
     "Isaiah Stewart",
     "Zach Edey",
-    "Cameron Boozer",
     "Olivier-Maxence Prosper",
-    "Jerami Grant",
+    "Cameron Boozer",
     "Quinten Post",
+    "Jerami Grant",
     "GG Jackson II",
     "Karim López",
-    "Scotty Pippen Jr.",
-    "Lawson Lovering"
+    "Scotty Pippen Jr."
    ],
    "twoWay": [
     "Javon Small",
@@ -381,8 +380,8 @@
     "Davion Mitchell",
     "Andrew Wiggins",
     "Bobby Portis",
-    "Giannis Antetokounmpo",
     "Klay Thompson",
+    "Giannis Antetokounmpo",
     "Ryan Conwell",
     "Pelle Larsson",
     "Myron Gardner",
@@ -410,8 +409,8 @@
     "Kyle Kuzma",
     "Ryan Rollins",
     "Nate Ament",
-    "Myles Turner",
     "Kasparas Jakučionis",
+    "Myles Turner",
     "Ousmane Dieng",
     "Jericho Sims",
     "Gary Trent Jr.",
@@ -428,16 +427,16 @@
    "name": "Minnesota Timberwolves",
    "standard": [
     "Ayo Dosunmu",
-    "Jaden McDaniels",
     "Bones Hyland",
     "Trey Lyles",
     "Joan Beringer",
+    "Jaden McDaniels",
     "Jonathan Kuminga",
     "Rudy Gobert",
     "Terrence Shannon Jr.",
     "LaMelo Ball",
-    "Jaylen Clark",
     "Cody Williams",
+    "Jaylen Clark",
     "Isaiah Evans",
     "Anthony Edwards",
     "Donte DiVincenzo"
@@ -481,14 +480,14 @@
     "Mikal Bridges",
     "Karl-Anthony Towns",
     "Miles McBride",
+    "Andre Drummond",
     "Tyler Kolek",
     "OG Anunoby",
-    "Andre Drummond",
     "Josh Hart",
     "Jose Alvarado",
     "Jordan Clarkson",
-    "James Wiseman",
     "Mohamed Diawara",
+    "James Wiseman",
     "Pacôme Dadiet"
    ],
    "twoWay": [
@@ -598,11 +597,11 @@
   "POR": {
    "name": "Portland Trail Blazers",
    "standard": [
-    "Jrue Holiday",
     "Toumani Camara",
     "Scoot Henderson",
     "Donovan Clingan",
     "Sidy Cissoko",
+    "Jrue Holiday",
     "Deni Avdija",
     "Damian Lillard",
     "Robert Williams",
@@ -633,10 +632,9 @@
     "Daeqwon Plowden",
     "Alex Karaban",
     "Gabe Vincent",
-    "Mason Plumlee",
     "Maxime Raynaud",
-    "Killian Hayes",
-    "Ben Simmons"
+    "Ben Simmons",
+    "Killian Hayes"
    ],
    "twoWay": [
     "Leaky Black",
@@ -649,8 +647,8 @@
    "standard": [
     "Julian Champagnie",
     "Keldon Johnson",
-    "Luke Kornet",
     "Stephon Castle",
+    "Luke Kornet",
     "Carter Bryant",
     "Victor Wembanyama",
     "Devin Vassell",
@@ -700,15 +698,15 @@
     "Brice Sensabaugh",
     "Keyonte George",
     "Josh Okogie",
+    "Jaxson Hayes",
     "Svi Mykhailiuk",
     "Josh Green",
-    "Jaxson Hayes",
     "Mo Bamba",
     "Isaiah Collier",
     "Kyle Filipowski",
     "Lauri Markkanen",
-    "Jaren Jackson Jr.",
     "Jusuf Nurkić",
+    "Jaren Jackson Jr.",
     "Cam Thomas"
    ],
    "twoWay": [
@@ -722,14 +720,14 @@
    "standard": [
     "Kyshawn George",
     "Trae Young",
-    "Deandre Ayton",
     "Alex Sarr",
     "Bilal Coulibaly",
+    "Deandre Ayton",
     "Tre Johnson",
     "Anthony Davis",
-    "Bub Carrington",
     "Will Riley",
     "AJ Dybantsa",
+    "Bub Carrington",
     "Khris Middleton",
     "Tre Mann",
     "Anthony Gill",
@@ -738,8 +736,8 @@
    ],
    "twoWay": [
     "Felix Okpara",
-    "Reece Beekman",
-    "Jamir Watkins"
+    "Jamir Watkins",
+    "John Ukomadu"
    ]
   }
  }
