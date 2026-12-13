@@ -98,6 +98,7 @@ ${H2('Spurs vs Knicks Game Info')}
 <p>Christmas Day opens with the Finals rematch everyone wanted. Here's everything you need for both Spurs-Knicks games this season, straight from the NBA's official schedule.</p>
 ${table(['', 'Spurs at Knicks', 'Knicks at Spurs'], gameRows)}
 <p class="article-caption">Times and broadcasters from the NBA's official 2026-27 schedule, checked ${PUB_H}. National TV assignments can change, so we'll recheck them the week of the game.</p>
+<p><strong><a href="/blog/nba-christmas-day-games-2026/" class="text-primary underline">See all 5 Christmas Day games</a></strong>, with start times, TV channels and what to watch for in each one.</p>
 <p>Heads-up if you searched this game on Google: some AI summaries list the Christmas game at 9:00 a.m. ET and the March game at 4:30 p.m. ET. Neither matches the NBA's schedule. It's noon ET on Christmas and 7:30 p.m. ET in March.</p>
 
 ${H2('Spurs vs Knicks Latest: Where Both Teams Stand')}

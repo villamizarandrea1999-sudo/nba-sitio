@@ -6,7 +6,15 @@
     <description>NBA news, injuries, trades, matchup hubs, guides and daily NBA puzzles.</description>
     <language>en-us</language>
     <atom:link href="https://nba-grid.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <item>
+      <title>NBA Christmas Day Games 2026</title>
+      <link>https://nba-grid.com/blog/nba-christmas-day-games-2026/</link>
+      <guid isPermaLink="true">https://nba-grid.com/blog/nba-christmas-day-games-2026/</guid>
+      <pubDate>Sun, 13 Dec 2026 17:00:00 GMT</pubDate>
+      <description>All 5 NBA games on Christmas Day 2026, from Spurs-Knicks at noon to Nuggets-Warriors at night, with start times, TV channels and what to watch for.</description>
+      <enclosure url="https://nba-grid.com/assets/images/nba-christmas-day-games-2026.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>NBA Cup Bracket 2026: Standings, Schedule, Results &amp; Prize Money</title>
       <link>https://nba-grid.com/blog/nba-cup-bracket-2026/</link>
@@ -158,14 +166,6 @@
       <pubDate>Sat, 12 Sep 2026 17:00:00 GMT</pubDate>
       <description>Federal prosecutors in Brooklyn opened a preliminary criminal probe into the Clippers over sponsorship deals allegedly used to pay Kawhi Leonard above the cap.</description>
       <enclosure url="https://nba-grid.com/assets/images/gavel-law.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Mark Williams Undergoes Shoulder Surgery, Suns Left Scrambling at Center</title>
-      <link>https://nba-grid.com/blog/mark-williams-injury-suns/</link>
-      <guid isPermaLink="true">https://nba-grid.com/blog/mark-williams-injury-suns/</guid>
-      <pubDate>Sat, 12 Sep 2026 17:00:00 GMT</pubDate>
-      <description>Suns center Mark Williams had surgery on a torn labrum in his left shoulder and could miss up to five months, leaving Phoenix to lean on Ighodaro and Maluach.</description>
-      <enclosure url="https://nba-grid.com/assets/images/mark-williams-injury-court.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
