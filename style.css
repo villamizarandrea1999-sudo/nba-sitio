@@ -918,6 +918,8 @@ body {
 .g3-rules { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 12px; line-height: 1.5; }
 @media (max-width: 520px) { .g3-shell { padding: 14px; border-radius: 18px; } .g3-grid { gap: 4px; } .g3-head { min-height: 52px; padding: 4px 2px; } .g3-answers-list { columns: 1; } }
 #g3-root .hidden { display: none !important; }
+/* placeholder board shown until the day's grid loads: reserve the usual two-line column headers so the page doesn't jump */
+@media (max-width: 767px) { .g3-ph-top { min-height: 92px; } }
 
 /* NBA standings tables (/nba-standings/, filled by scripts/generate-standings.js) */
 .st-table { width: 100%; border-collapse: collapse; font-size: 15px; }
