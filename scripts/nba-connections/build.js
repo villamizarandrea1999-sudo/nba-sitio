@@ -105,6 +105,7 @@ ${H2('More NBA Games')}
 <li>${int('/basketball-quiz/#play', 'Basketball Quiz')}: 10 questions a day on the rules, the court, history, college hoops and the Olympics.</li>
 <li>${int('/nba-quiz/#play', 'NBA Quiz')}: 10 NBA trivia questions a day, from easy to hard, with every answer explained.</li>
 <li>${int('/blog/nba-immaculate-grid/#play', 'NBA 3x3 Grid (Immaculate Grid basketball)')}: name a player for every team, award and stat square.</li>
+<li>${int('/blog/nba-immaculate-grid/#how-to-play', 'How to play NBA Immaculate Grid')}: step-by-step rules for the daily 3x3 grid, plus strategy for going immaculate.</li>
 <li>${int('/nba-today/', 'NBA Today')}: tonight's games, last night's scores and the standings.</li>
 <li>${int('/', 'NBA GRID homepage')}: today's puzzle plus the latest NBA news, trades and injury updates.</li>
 <li>${int('/nba-puzzles/', 'All NBA puzzles')}: every NBA GRID game in one place.</li>
