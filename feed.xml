@@ -6,7 +6,15 @@
     <description>NBA news, injuries, trades, matchup hubs, guides and daily NBA puzzles.</description>
     <language>en-us</language>
     <atom:link href="https://nba-grid.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 13 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <item>
+      <title>6'9 NBA Players in 2026-27</title>
+      <link>https://nba-grid.com/blog/6-9-nba-players/</link>
+      <guid isPermaLink="true">https://nba-grid.com/blog/6-9-nba-players/</guid>
+      <pubDate>Thu, 24 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Every NBA player listed at 6'9 this season with real stats, the best 6-foot-9 players of all time, and how tall 6'9 really is in today's NBA.</description>
+      <enclosure url="https://nba-grid.com/assets/images/6-9-nba-players-height-chart.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>NBA Christmas Day Games 2026</title>
       <link>https://nba-grid.com/blog/nba-christmas-day-games-2026/</link>
@@ -158,14 +166,6 @@
       <pubDate>Sun, 27 Sep 2026 17:00:00 GMT</pubDate>
       <description>Stephen Curry agreed to a 2-year, $116 million extension with Golden State, taking a discount off his max to stay through the 2028-29 season.</description>
       <enclosure url="https://nba-grid.com/assets/images/curry-three-point-shot.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>DOJ Opens Criminal Investigation Into Clippers Over Kawhi Leonard Deal</title>
-      <link>https://nba-grid.com/blog/clippers-doj-kawhi-leonard-investigation/</link>
-      <guid isPermaLink="true">https://nba-grid.com/blog/clippers-doj-kawhi-leonard-investigation/</guid>
-      <pubDate>Sat, 12 Sep 2026 17:00:00 GMT</pubDate>
-      <description>Federal prosecutors in Brooklyn opened a preliminary criminal probe into the Clippers over sponsorship deals allegedly used to pay Kawhi Leonard above the cap.</description>
-      <enclosure url="https://nba-grid.com/assets/images/gavel-law.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

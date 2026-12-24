@@ -3,11 +3,13 @@
 // Output: roster-all.json, used by build.js for the 6'7" list and the league height distribution.
 // Run: node scripts/player-count/current-rosters.js first (fresh current.json), then this, then build.js.
 const fs = require('fs'), path = require('path'), https = require('https');
-const get = url => new Promise((res, rej) => https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (nba-grid.com roster heights)' } }, r => {
+const get1 = url => new Promise((res, rej) => https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (nba-grid.com roster heights)' } }, r => {
   if (r.statusCode !== 200) return rej(new Error(url + ' HTTP ' + r.statusCode));
   let d = ''; r.on('data', c => d += c); r.on('end', () => res(d));
 }).on('error', rej));
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// B-Ref sometimes drops the connection mid-run (ECONNRESET): retry a few times before giving up
+const get = async (url, tries = 4) => { for (let i = 1; ; i++) { try { return await get1(url); } catch (e) { if (i >= tries || /HTTP 4\d\d/.test(e.message)) throw e; console.log(`retry ${i} ${url}: ${e.code || e.message}`); await wait(15000 * i); } } };
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+(jr|sr|ii|iii|iv)$/, '').replace(/^ronald /, 'ron ').trim();
 (async () => {
   const cur = JSON.parse(fs.readFileSync(path.join(__dirname, '../player-count/current.json'), 'utf8'));
