@@ -4,11 +4,15 @@
 // (arenas, ABC/ESPN), ESPN scoreboard for Dec. 11 (Celtics 94-84 Spurs in the NBA Cup final), ESPN Timberwolves roster
 // (Anthony Edwards listed Out). Never add a stat or record that isn't in those sources.
 // Records and averages are a snapshot (AS_OF): refresh them, and the injury line, the week of Christmas.
+// Refreshed 2026-12-24: records from ESPN standings (matching Basketball-Reference), Doncic's average from
+// Basketball-Reference, injuries from the NBA's official injury report (INJ_*), each "Out" also listed Out by ESPN.
+// Only players with status "Out" on the official report; a team whose report was "NOT YET SUBMITTED" gets nothing.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-12-13', PUB_H = 'December 13, 2026';
-const UPDATED = PUB, UPDATED_H = PUB_H;
-const AS_OF = 'Dec. 13';
+const UPDATED = '2026-12-24', UPDATED_H = 'December 24, 2026';
+const AS_OF = 'Dec. 24';
+const INJ_AS_OF = '6:15 PM ET, Dec. 24';
 const SLUG = 'nba-christmas-day-games-2026', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/nba-christmas-day-games-2026.jpg';
 const SRC = {
@@ -17,16 +21,25 @@ const SRC = {
   espnXmas: 'https://www.espn.com/nba/schedule/_/date/20261225',
   espnCup: 'https://www.espn.com/nba/scoreboard/_/date/20261211',
   espnMin: 'https://www.espn.com/nba/team/roster/_/name/min/minnesota-timberwolves',
+  nbaInj: 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_06_15PM.pdf',
+  espnInj: 'https://www.espn.com/nba/injuries',
+  bref: 'https://www.basketball-reference.com/leagues/NBA_2027_per_game.html',
 };
 
 // away, home, ET, PT, arena, city, ISO start, records (away, home) as of AS_OF
 const GAMES = [
-  { away: 'San Antonio Spurs', home: 'New York Knicks', et: '12:00 PM', pt: '9:00 AM', arena: 'Madison Square Garden', city: 'New York', region: 'NY', start: '2026-12-25T12:00:00-05:00', rec: ['20-5', '13-12'], id: 'spurs-knicks' },
-  { away: 'Miami Heat', home: 'Boston Celtics', et: '2:30 PM', pt: '11:30 AM', arena: 'TD Garden', city: 'Boston', region: 'MA', start: '2026-12-25T14:30:00-05:00', rec: ['16-8', '16-8'], id: 'heat-celtics' },
-  { away: 'Philadelphia 76ers', home: 'Los Angeles Lakers', et: '5:00 PM', pt: '2:00 PM', arena: 'Crypto.com Arena', city: 'Los Angeles', region: 'CA', start: '2026-12-25T17:00:00-05:00', rec: ['18-8', '18-6'], id: 'sixers-lakers' },
-  { away: 'Oklahoma City Thunder', home: 'Minnesota Timberwolves', et: '8:00 PM', pt: '5:00 PM', arena: 'Target Center', city: 'Minneapolis', region: 'MN', start: '2026-12-25T20:00:00-05:00', rec: ['12-12', '19-7'], id: 'thunder-timberwolves' },
-  { away: 'Denver Nuggets', home: 'Golden State Warriors', et: '10:30 PM', pt: '7:30 PM', arena: 'Chase Center', city: 'San Francisco', region: 'CA', start: '2026-12-25T22:30:00-05:00', rec: ['13-10', '14-10'], id: 'nuggets-warriors' },
+  { away: 'San Antonio Spurs', home: 'New York Knicks', et: '12:00 PM', pt: '9:00 AM', arena: 'Madison Square Garden', city: 'New York', region: 'NY', start: '2026-12-25T12:00:00-05:00', rec: ['26-6', '15-15'], id: 'spurs-knicks' },
+  { away: 'Miami Heat', home: 'Boston Celtics', et: '2:30 PM', pt: '11:30 AM', arena: 'TD Garden', city: 'Boston', region: 'MA', start: '2026-12-25T14:30:00-05:00', rec: ['20-10', '22-8'], id: 'heat-celtics' },
+  { away: 'Philadelphia 76ers', home: 'Los Angeles Lakers', et: '5:00 PM', pt: '2:00 PM', arena: 'Crypto.com Arena', city: 'Los Angeles', region: 'CA', start: '2026-12-25T17:00:00-05:00', rec: ['19-11', '23-7'], id: 'sixers-lakers' },
+  { away: 'Oklahoma City Thunder', home: 'Minnesota Timberwolves', et: '8:00 PM', pt: '5:00 PM', arena: 'Target Center', city: 'Minneapolis', region: 'MN', start: '2026-12-25T20:00:00-05:00', rec: ['16-14', '21-10'], id: 'thunder-timberwolves' },
+  { away: 'Denver Nuggets', home: 'Golden State Warriors', et: '10:30 PM', pt: '7:30 PM', arena: 'Chase Center', city: 'San Francisco', region: 'CA', start: '2026-12-25T22:30:00-05:00', rec: ['16-12', '15-15'], id: 'nuggets-warriors' },
 ];
+// Official injury report, players listed Out (empty list = report submitted, nobody out).
+const INJ = {
+  'spurs-knicks': [['Spurs', ["De'Aaron Fox", 'Keldon Johnson', 'Jayden Quaintance']], ['Knicks', ['Mohamed Diawara', 'Miles McBride', 'Landry Shamet']]],
+  'heat-celtics': [['Heat', []], ['Celtics', ['Amari Williams']]],
+  'thunder-timberwolves': [['Thunder', ['Chet Holmgren', 'Ajay Mitchell', 'Thomas Sorber', 'Cason Wallace', 'Jalen Williams', 'Jaylin Williams']], ['Timberwolves', ['Joan Beringer', 'Anthony Edwards', 'Bones Hyland', 'Terrence Shannon Jr.']]],
+};
 const short = n => /Timberwolves|Warriors|Celtics|Knicks|Lakers|Nuggets|Thunder|Spurs|Heat|76ers/.exec(n)[0];
 
 async function chart() {
@@ -70,6 +83,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const th = c => `<th class="py-2 pr-4 font-label-caps text-xs">${c}</th>`;
 const rows = GAMES.map(g => `<tr class="border-b border-on-surface-variant/20"><td class="py-2 pr-4"><a href="#${g.id}" class="text-primary underline">${esc(g.away)} at ${esc(g.home)}</a></td><td class="py-2 pr-4" style="white-space:nowrap"><strong>${g.et}</strong></td><td class="py-2 pr-4" style="white-space:nowrap">${g.pt}</td><td class="py-2 pr-4" style="white-space:nowrap">ABC/ESPN</td><td class="py-2">${g.arena}, ${g.city}</td></tr>`).join('\n');
 const recLine = g => `<p class="article-caption">${short(g.away)} ${g.rec[0]}, ${short(g.home)} ${g.rec[1]} as of ${AS_OF}. ${g.et} ET / ${g.pt} PT, ${g.arena}, ABC/ESPN.</p>`;
+const andJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const injLine = g => INJ[g.id] ? `<p class="article-caption"><strong>Injury report (as of ${INJ_AS_OF}):</strong> ${INJ[g.id].map(([t, ps]) => ps.length ? `${t}: ${esc(andJoin(ps))} out.` : `${t}: no players listed out.`).join(' ')} Per the ${ext(SRC.nbaInj, "NBA's official injury report")}, checked against ${ext(SRC.espnInj, 'ESPN')}.</p>` : '';
 const G = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const body = `
@@ -95,28 +110,33 @@ ${H2('How to Watch the NBA Christmas Games', 'how-to-watch')}
 
 ${H2(`Spurs vs. Knicks: 12:00 PM ET`, G['spurs-knicks'].id)}
 <p>The day opens with a rematch of the <strong>2026 NBA Finals</strong>, which the Knicks won. The teams also met on Christmas in 2024, when New York won 117-114 despite <strong>Victor Wembanyama</strong>'s 42 points, 18 rebounds, four assists and four blocks.</p>
-<p>This will be the Knicks' <strong>59th Christmas game</strong> and their 51st at home on December 25. San Antonio comes in at 20-5, though it lost the NBA Cup final to Boston 94-84 on December 11. Wembanyama is averaging 31.6 points a game, per NBA.com. For the full preview, odds and head-to-head history, see our ${int('/blog/spurs-vs-knicks/', 'Spurs vs. Knicks preview')}.</p>
+<p>This will be the Knicks' <strong>59th Christmas game</strong> and their 51st at home on December 25. San Antonio comes in at ${G['spurs-knicks'].rec[0]}, though it lost the NBA Cup final to Boston 94-84 on December 11. Wembanyama is averaging 31.6 points a game, per NBA.com. For the full preview, odds and head-to-head history, see our ${int('/blog/spurs-vs-knicks/', 'Spurs vs. Knicks preview')}.</p>
 ${recLine(G['spurs-knicks'])}
+${injLine(G['spurs-knicks'])}
 
 ${H2(`Heat vs. Celtics: 2:30 PM ET`, G['heat-celtics'].id)}
 <p>Miami is back on Christmas for the first time since 2023, and it's <strong>Giannis Antetokounmpo</strong>'s first December 25 game with the Heat. In his six Christmas games, he has scored at least 30 points three times and grabbed at least 12 rebounds five times.</p>
 <p>Christmas has been kind to Miami: the Heat own the best Christmas winning percentage in the league at <strong>.857 (12-2)</strong>, and Erik Spoelstra is 9-0 as a head coach on December 25. Boston, playing its 39th Christmas game (the third-most all-time), comes in as the ${int('/blog/nba-cup-bracket-2026/', '2026 NBA Cup champion')}.</p>
 ${recLine(G['heat-celtics'])}
+${injLine(G['heat-celtics'])}
 
 ${H2(`76ers vs. Lakers: 5:00 PM ET`, G['sixers-lakers'].id)}
 <p><strong>LeBron James</strong> returns to Los Angeles to face his former team, now in a 76ers uniform. He already holds the record for Christmas games played, with 20, and this will be his 21st. He is also No. 1 in Christmas points (525), has the most Christmas wins of any player (11) and needs four assists to pass Oscar Robertson (145) for the Christmas record.</p>
-<p>On the other side is <strong>Luka Dončić</strong>, the only active player with a 50-point Christmas game (50 for Dallas against Phoenix in 2023). He is averaging 35.9 points a game this season, per NBA.com. Philadelphia also brings Joel Embiid, Jaylen Brown and Tyrese Maxey.</p>
+<p>On the other side is <strong>Luka Dončić</strong>, the only active player with a 50-point Christmas game (50 for Dallas against Phoenix in 2023). He is averaging 36.0 points a game this season, per Basketball-Reference. Philadelphia also brings Joel Embiid, Jaylen Brown and Tyrese Maxey.</p>
 ${recLine(G['sixers-lakers'])}
+${injLine(G['sixers-lakers'])}
 
 ${H2(`Thunder vs. Timberwolves: 8:00 PM ET`, G['thunder-timberwolves'].id)}
 <p>Minnesota plays on Christmas for the third straight season and the fifth time in franchise history, and <strong>LaMelo Ball</strong> is set for his Christmas debut in a Timberwolves uniform. Anthony Edwards scored 44 points in last year's Christmas loss to Denver, but ESPN lists him as out after his October knee surgery; follow his status in our ${int('/blog/anthony-edwards-injury/', 'Anthony Edwards injury tracker')}.</p>
 <p>Oklahoma City beat Minnesota in the 2025 Western Conference Finals. Last Christmas, several Thunder players made their December 25 debut, including <strong>Shai Gilgeous-Alexander</strong>, who had 22 points in a 117-102 loss to the Spurs.</p>
 ${recLine(G['thunder-timberwolves'])}
+${injLine(G['thunder-timberwolves'])}
 
 ${H2(`Nuggets vs. Warriors: 10:30 PM ET`, G['nuggets-warriors'].id)}
 <p><strong>Nikola Jokić</strong> has three triple-doubles in six Christmas games, including 56 points, 16 rebounds and 15 assists in an overtime win over Minnesota last season. Teammate Jamal Murray set the Christmas record for 3-pointers in that same season, with nine.</p>
 <p>For Golden State, this is its 16th Christmas game in the past 17 seasons and its 14th in a row. <strong>Stephen Curry</strong> is tied with Klay Thompson for third in Christmas 3-pointers, with 28.</p>
 ${recLine(G['nuggets-warriors'])}
+${injLine(G['nuggets-warriors'])}
 
 ${H2('Frequently Asked Questions')}
 <div class="space-y-md mt-sm">
@@ -130,6 +150,9 @@ ${H2('Sources')}
 <li>${ext(SRC.espnXmas, 'ESPN — NBA schedule for December 25, 2026 (arenas, broadcasts)')}</li>
 <li>${ext(SRC.espnCup, 'ESPN — NBA Cup final, December 11, 2026 (Celtics 94, Spurs 84)')}</li>
 <li>${ext(SRC.espnMin, 'ESPN — Minnesota Timberwolves roster and injury status')}</li>
+<li>${ext(SRC.nbaInj, `NBA — Official injury report, ${INJ_AS_OF}`)}</li>
+<li>${ext(SRC.espnInj, 'ESPN — NBA injuries (cross-check of the official report)')}</li>
+<li>${ext(SRC.bref, 'Basketball-Reference — 2026-27 NBA player per-game stats')}</li>
 </ul>
 
 <div class="article-callout">
