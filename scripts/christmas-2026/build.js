@@ -47,6 +47,11 @@ const INJ_SRC = {
   'sixers-lakers': ['8:30 PM ET, Dec. 24', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_08_30PM.pdf'],
   'nuggets-warriors': ['8:30 PM ET, Dec. 24', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_08_30PM.pdf'],
 };
+// Final scores, added only once a game is final (ESPN scoreboard/box score). One entry per finished game:
+// id: { score: [away, home], ot: '' | 'OT' | '2OT', top: [[awayTopScorers, pts], [homeTopScorers, pts]], src: ESPN game URL }
+// (top scorers: array of names, more than one only on a tie). No entry = game not final, nothing shown.
+const RESULTS = {
+};
 const short = n => /Timberwolves|Warriors|Celtics|Knicks|Lakers|Nuggets|Thunder|Spurs|Heat|76ers/.exec(n)[0];
 
 async function chart() {
@@ -92,6 +97,23 @@ const rows = GAMES.map(g => `<tr class="border-b border-on-surface-variant/20"><
 const recLine = g => `<p class="article-caption">${short(g.away)} ${g.rec[0]}, ${short(g.home)} ${g.rec[1]} as of ${AS_OF}. ${g.et} ET / ${g.pt} PT, ${g.arena}, ABC/ESPN.</p>`;
 const andJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const injLine = g => INJ[g.id] ? `<p class="article-caption"><strong>Injury report (as of ${(INJ_SRC[g.id] || [INJ_AS_OF])[0]}):</strong> ${INJ[g.id].map(([t, ps]) => ps.length ? `${t}: ${esc(andJoin(ps))} out.` : `${t}: no players listed out.`).join(' ')} Per the ${ext((INJ_SRC[g.id] || [0, SRC.nbaInj])[1], "NBA's official injury report")}, checked against ${ext(SRC.espnInj, 'ESPN')}.</p>` : '';
+const resultsSection = () => {
+  const done = GAMES.filter(g => RESULTS[g.id]);
+  if (!done.length) return '';
+  const r = g => { const x = RESULTS[g.id], w = x.score[0] > x.score[1] ? 0 : 1, t = [short(g.away), short(g.home)];
+    return `<tr class="border-b border-on-surface-variant/20"><td class="py-2 pr-4"><a href="#${g.id}" class="text-primary underline">${esc(g.away)} at ${esc(g.home)}</a></td><td class="py-2 pr-4" style="white-space:nowrap"><strong>${t[w]} ${x.score[w]}-${x.score[1 - w]}</strong>${x.ot ? ` (${x.ot})` : ''}</td><td class="py-2 pr-4">${x.top.map((tp, i) => `${t[i]}: ${esc(andJoin(tp[0]))} ${tp[1]}`).join('<br/>')}</td><td class="py-2 pr-4">${ext(x.src, 'ESPN box score')}</td></tr>`; };
+  return `${H2('NBA Christmas Day 2026 Results', 'results')}
+<div class="overflow-x-auto mt-sm">
+<table class="w-full text-left border-collapse">
+<thead><tr class="border-b-2 border-on-surface">${['Game', 'Final', 'Top scorer (points)', 'Source'].map(th).join('')}</tr></thead>
+<tbody class="text-on-surface-variant">
+${done.map(r).join('\n')}
+</tbody>
+</table>
+</div>
+<p class="article-caption">${done.length} of ${GAMES.length} games final. Scores and top scorers from ESPN box scores; games still to finish are added when they end.</p>
+`;
+};
 const G = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const body = `
@@ -100,7 +122,7 @@ const body = `
 <p>There are <strong>5 NBA games on Christmas Day</strong>, Friday, December 25, 2026, all on <strong>ABC and ESPN</strong>. It starts with the Finals rematch, <strong>Spurs at Knicks at 12:00 PM ET</strong>, and ends with <strong>Nuggets at Warriors at 10:30 PM ET</strong>.</p>
 </div>
 
-${H2('NBA Christmas Day 2026 Schedule', 'schedule')}
+${resultsSection()}${H2('NBA Christmas Day 2026 Schedule', 'schedule')}
 <div class="overflow-x-auto mt-sm">
 <table class="w-full text-left border-collapse">
 <thead><tr class="border-b-2 border-on-surface">${['Game', 'Time (ET)', 'Time (PT)', 'TV', 'Arena'].map(th).join('')}</tr></thead>
