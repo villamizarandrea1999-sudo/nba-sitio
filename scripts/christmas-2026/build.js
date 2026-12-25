@@ -38,7 +38,14 @@ const GAMES = [
 const INJ = {
   'spurs-knicks': [['Spurs', ["De'Aaron Fox", 'Keldon Johnson', 'Jayden Quaintance']], ['Knicks', ['Mohamed Diawara', 'Miles McBride', 'Landry Shamet']]],
   'heat-celtics': [['Heat', []], ['Celtics', ['Amari Williams']]],
+  'sixers-lakers': [['76ers', ['Joel Embiid', 'Ariel Hukporti']], ['Lakers', ['Luka Dončić']]],
+  'nuggets-warriors': [['Nuggets', ['Trevon Brazile', 'DeMar DeRozan', 'Spencer Jones']], ['Warriors', ['Jimmy Butler III', "De'Anthony Melton", 'Moses Moody', 'Kristaps Porziņģis']]],
   'thunder-timberwolves': [['Thunder', ['Chet Holmgren', 'Ajay Mitchell', 'Thomas Sorber', 'Cason Wallace', 'Jalen Williams', 'Jaylin Williams']], ['Timberwolves', ['Joan Beringer', 'Anthony Edwards', 'Bones Hyland', 'Terrence Shannon Jr.']]],
+};
+// Games added from a later report keep their own time and PDF (the others stay on INJ_AS_OF / SRC.nbaInj).
+const INJ_SRC = {
+  'sixers-lakers': ['8:30 PM ET, Dec. 24', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_08_30PM.pdf'],
+  'nuggets-warriors': ['8:30 PM ET, Dec. 24', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_08_30PM.pdf'],
 };
 const short = n => /Timberwolves|Warriors|Celtics|Knicks|Lakers|Nuggets|Thunder|Spurs|Heat|76ers/.exec(n)[0];
 
@@ -84,7 +91,7 @@ const th = c => `<th class="py-2 pr-4 font-label-caps text-xs">${c}</th>`;
 const rows = GAMES.map(g => `<tr class="border-b border-on-surface-variant/20"><td class="py-2 pr-4"><a href="#${g.id}" class="text-primary underline">${esc(g.away)} at ${esc(g.home)}</a></td><td class="py-2 pr-4" style="white-space:nowrap"><strong>${g.et}</strong></td><td class="py-2 pr-4" style="white-space:nowrap">${g.pt}</td><td class="py-2 pr-4" style="white-space:nowrap">ABC/ESPN</td><td class="py-2">${g.arena}, ${g.city}</td></tr>`).join('\n');
 const recLine = g => `<p class="article-caption">${short(g.away)} ${g.rec[0]}, ${short(g.home)} ${g.rec[1]} as of ${AS_OF}. ${g.et} ET / ${g.pt} PT, ${g.arena}, ABC/ESPN.</p>`;
 const andJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-const injLine = g => INJ[g.id] ? `<p class="article-caption"><strong>Injury report (as of ${INJ_AS_OF}):</strong> ${INJ[g.id].map(([t, ps]) => ps.length ? `${t}: ${esc(andJoin(ps))} out.` : `${t}: no players listed out.`).join(' ')} Per the ${ext(SRC.nbaInj, "NBA's official injury report")}, checked against ${ext(SRC.espnInj, 'ESPN')}.</p>` : '';
+const injLine = g => INJ[g.id] ? `<p class="article-caption"><strong>Injury report (as of ${(INJ_SRC[g.id] || [INJ_AS_OF])[0]}):</strong> ${INJ[g.id].map(([t, ps]) => ps.length ? `${t}: ${esc(andJoin(ps))} out.` : `${t}: no players listed out.`).join(' ')} Per the ${ext((INJ_SRC[g.id] || [0, SRC.nbaInj])[1], "NBA's official injury report")}, checked against ${ext(SRC.espnInj, 'ESPN')}.</p>` : '';
 const G = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const body = `
