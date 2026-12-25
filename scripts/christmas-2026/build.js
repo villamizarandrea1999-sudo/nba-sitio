@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-12-13', PUB_H = 'December 13, 2026';
-const UPDATED = '2026-12-24', UPDATED_H = 'December 24, 2026';
+const UPDATED = '2026-12-25T17:37:00-05:00', UPDATED_H = 'December 25, 2026, 5:37 PM ET';
 const AS_OF = 'Dec. 24';
 const INJ_AS_OF = '6:15 PM ET, Dec. 24';
 const SLUG = 'nba-christmas-day-games-2026', URL = `https://nba-grid.com/blog/${SLUG}/`;
@@ -51,6 +51,8 @@ const INJ_SRC = {
 // id: { score: [away, home], ot: '' | 'OT' | '2OT', top: [[awayTopScorers, pts], [homeTopScorers, pts]], src: ESPN game URL }
 // (top scorers: array of names, more than one only on a tie). No entry = game not final, nothing shown.
 const RESULTS = {
+  'spurs-knicks': { score: [93, 91], ot: '', top: [[['Victor Wembanyama'], 41], [['Jalen Brunson'], 32]], src: 'https://www.espn.com/nba/game/_/gameId/401909097' },
+  'heat-celtics': { score: [85, 131], ot: '', top: [[['Giannis Antetokounmpo'], 21], [['Jayson Tatum'], 30]], src: 'https://www.espn.com/nba/game/_/gameId/401909098' },
 };
 const short = n => /Timberwolves|Warriors|Celtics|Knicks|Lakers|Nuggets|Thunder|Spurs|Heat|76ers/.exec(n)[0];
 
