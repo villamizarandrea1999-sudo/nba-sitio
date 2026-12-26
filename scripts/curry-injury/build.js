@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-11-16', PUB_H = 'November 16, 2026';
-const UPDATED = '2026-11-16', UPDATED_H = 'November 16, 2026';
+const UPDATED = '2026-12-26', UPDATED_H = 'December 26, 2026';
 const STATUS_AS_OF = 'Nov. 16, 2026, before Warriors at Pelicans';
 const SLUG = 'stephen-curry-update-today-warriors-injury', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/stephen-curry-injury-timeline.jpg';
@@ -52,7 +52,7 @@ async function chart() {
 }
 
 // ---------- content ----------
-const title = 'Stephen Curry Update Today: Warriors Star Out at Least 2 Weeks With Oblique Tear';
+const title = 'Stephen Curry Injury Update: Back for Warriors After Oblique Strain';
 const h1 = 'Stephen Curry Update Today: Warriors Reveal Oblique Tear, Re-Evaluation Timeline';
 const desc = 'Stephen Curry has an oblique abdominal tear and will be re-evaluated in two weeks. Here is the latest Warriors injury update and what it means for Golden State.';
 const faqs = [
@@ -103,6 +103,10 @@ const schedRows = [
 ];
 
 const body = `
+<div class="article-callout">
+<span class="callout-label">LATEST UPDATE (DEC. 26, 2026)</span>
+<p><strong>Stephen Curry is back.</strong> He was listed as <strong>available</strong> on the <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_10_15PM.pdf" class="text-primary underline" rel="noopener" target="_blank">NBA's official injury report (Dec. 25, 10:15 p.m. ET)</a> and played on Christmas Day against the Denver Nuggets: <strong>23 points</strong> in 30 minutes on 6-of-13 shooting (4-of-10 from three, 7-of-7 from the line), with 3 rebounds and 2 assists, per the <a href="https://www.espn.com/nba/boxscore/_/gameId/401909101" class="text-primary underline" rel="noopener" target="_blank">ESPN box score</a>. Golden State lost 116-108. As of Dec. 26, he is not listed on <a href="https://www.espn.com/nba/injuries" class="text-primary underline" rel="noopener" target="_blank">ESPN's NBA injury report</a>. The updates below are kept for the record.</p>
+</div>
 <div class="article-callout">
 <span class="callout-label">LATEST UPDATE · ${STATUS_AS_OF.toUpperCase()}</span>
 <p><strong>Stephen Curry is out with an oblique abdominal tear</strong> he suffered in the first quarter at Houston on Nov. 11. An MRI confirmed the tear, and the Warriors say he will be <strong>re-evaluated in two weeks</strong>, around Nov. 26. There is <strong>no official return date</strong>. ESPN's Shams Charania reports Curry is expected to miss closer to a month.</p>

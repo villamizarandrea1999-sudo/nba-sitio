@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-11-18', PUB_H = 'November 18, 2026';
-const UPDATED = '2026-11-18', UPDATED_H = 'November 18, 2026';
+const UPDATED = '2026-12-26', UPDATED_H = 'December 26, 2026';
 const STATUS_AS_OF = 'Nov. 18, 2026';
 const SLUG = 'dylan-harper-injury', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/dylan-harper-injury-spurs-schedule.jpg';
@@ -94,6 +94,10 @@ const schedRows = [
 ];
 
 const body = `
+<div class="article-callout">
+<span class="callout-label">LATEST UPDATE (DEC. 26, 2026)</span>
+<p><strong>Dylan Harper is healthy and playing.</strong> He was not on the <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_11_45AM.pdf" class="text-primary underline" rel="noopener" target="_blank">NBA's official injury report (Dec. 25, 11:45 a.m. ET)</a> and played 35 minutes in San Antonio's 93-91 Christmas Day win at New York: 4 points, 9 assists and 3 rebounds, per the <a href="https://www.espn.com/nba/boxscore/_/gameId/401909097" class="text-primary underline" rel="noopener" target="_blank">ESPN box score</a>. As of Dec. 26, he is not listed on <a href="https://www.espn.com/nba/injuries" class="text-primary underline" rel="noopener" target="_blank">ESPN's NBA injury report</a>. The updates below are from November and are kept for the record.</p>
+</div>
 <div class="article-callout">
 <span class="callout-label">LATEST UPDATE · ${STATUS_AS_OF.toUpperCase()}</span>
 <p><strong>Dylan Harper is out for Thursday's game against the Clippers</strong> with what the Spurs list as <strong>left hip soreness</strong>. He slipped with 53.6 seconds left in Tuesday's 105-93 loss to Detroit and was helped off the floor. There is <strong>no official diagnosis or return date</strong> yet, and further testing was expected Wednesday.</p>

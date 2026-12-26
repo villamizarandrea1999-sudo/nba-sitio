@@ -66,6 +66,10 @@ const faqs = [
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const body = `
 <div class="article-callout">
+<span class="callout-label">NOTE</span>
+<p>These rankings were last updated Nov. 13, 2026. For the current picture, see our <a href="/nba-standings/" class="text-primary underline">NBA standings</a>.</p>
+</div>
+<div class="article-callout">
 <span class="callout-label">WEEK ${WEEK} · THROUGH ${THROUGH.toUpperCase()}</span>
 <p><strong>San Antonio is No. 1</strong> after 10 straight wins. Houston (best adjusted net rating in the league) and the Lakers (best record) are next. The defending-champion <strong>Knicks fall from No. 1 in the preseason to No. 14</strong>, and Milwaukee is last at 1-11.</p>
 </div>

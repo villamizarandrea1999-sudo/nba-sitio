@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-11-21', PUB_H = 'November 21, 2026';
-const UPDATED = '2026-11-21', UPDATED_H = 'November 21, 2026';
+const UPDATED = '2026-12-26', UPDATED_H = 'December 26, 2026';
 const STATUS_AS_OF = 'Nov. 21, 2026';
 const SLUG = 'luka-doncic-injury', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/luka-doncic-games-played-by-season.jpg';
@@ -93,6 +93,10 @@ const history = [
 const gpRows = seasons.map(d => [d.s, `${d.gp}`, `${d.sched}`, d.note || '']).reverse();
 
 const body = `
+<div class="article-callout">
+<span class="callout-label">LATEST UPDATE (DEC. 26, 2026)</span>
+<p><strong>Luka Doncic missed Christmas Day.</strong> The <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_04_45PM.pdf" class="text-primary underline" rel="noopener" target="_blank">NBA's official injury report (Dec. 25, 4:45 p.m. ET)</a> listed him as <strong>out with a right quadriceps contusion</strong> for the Lakers' 126-104 loss to Philadelphia (<a href="https://www.espn.com/nba/boxscore/_/gameId/401909099" class="text-primary underline" rel="noopener" target="_blank">ESPN box score</a>). As of Dec. 26, <a href="https://www.espn.com/nba/injuries" class="text-primary underline" rel="noopener" target="_blank">ESPN's NBA injury report</a> lists him as <strong>day-to-day</strong>, with an estimated return date of <strong>Dec. 27</strong>. The Lakers' next game is Sunday, Dec. 27, vs. Memphis. The status below is from Nov. 21 and is kept for the record.</p>
+</div>
 <div class="article-callout">
 <span class="callout-label">LATEST UPDATE · ${STATUS_AS_OF.toUpperCase()}</span>
 <p><strong>Luka Doncic is not injured right now.</strong> He is off the Lakers' injury report and has played five straight games since spraining his right ankle at Milwaukee on Nov. 11, including 43 points at Phoenix four days later. He has missed two games this season, both with low back tightness. The Lakers' next game is <strong>Monday, Nov. 23, vs. Utah</strong>.</p>
