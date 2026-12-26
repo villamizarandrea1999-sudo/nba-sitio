@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-12-13', PUB_H = 'December 13, 2026';
-const UPDATED = '2026-12-25T17:37:00-05:00', UPDATED_H = 'December 25, 2026, 5:37 PM ET';
+const UPDATED = '2026-12-26T11:16:00-05:00', UPDATED_H = 'December 26, 2026, 11:16 AM ET';
 const AS_OF = 'Dec. 24';
 const INJ_AS_OF = '6:15 PM ET, Dec. 24';
 const SLUG = 'nba-christmas-day-games-2026', URL = `https://nba-grid.com/blog/${SLUG}/`;
@@ -53,6 +53,9 @@ const INJ_SRC = {
 const RESULTS = {
   'spurs-knicks': { score: [93, 91], ot: '', top: [[['Victor Wembanyama'], 41], [['Jalen Brunson'], 32]], src: 'https://www.espn.com/nba/game/_/gameId/401909097' },
   'heat-celtics': { score: [85, 131], ot: '', top: [[['Giannis Antetokounmpo'], 21], [['Jayson Tatum'], 30]], src: 'https://www.espn.com/nba/game/_/gameId/401909098' },
+  'sixers-lakers': { score: [126, 104], ot: '', top: [[['Tyrese Maxey'], 29], [['Austin Reaves'], 25]], src: 'https://www.espn.com/nba/game/_/gameId/401909099' },
+  'thunder-timberwolves': { score: [114, 107], ot: '', top: [[['Shai Gilgeous-Alexander'], 38], [['Jaden McDaniels'], 22]], src: 'https://www.espn.com/nba/game/_/gameId/401909100' },
+  'nuggets-warriors': { score: [116, 108], ot: '', top: [[['Jamal Murray'], 27], [['Stephen Curry'], 23]], src: 'https://www.espn.com/nba/game/_/gameId/401909101' },
 };
 const short = n => /Timberwolves|Warriors|Celtics|Knicks|Lakers|Nuggets|Thunder|Spurs|Heat|76ers/.exec(n)[0];
 
@@ -113,7 +116,7 @@ ${done.map(r).join('\n')}
 </tbody>
 </table>
 </div>
-<p class="article-caption">${done.length} of ${GAMES.length} games final. Scores and top scorers from ESPN box scores; games still to finish are added when they end.</p>
+<p class="article-caption">${done.length} of ${GAMES.length} games final. Scores and top scorers from ESPN box scores${done.length < GAMES.length ? '; games still to finish are added when they end' : ''}.</p>
 `;
 };
 const G = Object.fromEntries(GAMES.map(g => [g.id, g]));
