@@ -49,7 +49,7 @@ async function chart() {
 }
 
 // ---------- content ----------
-const title = 'Dylan Harper Injury Update: Spurs Guard Out vs. Clippers After Slip';
+const title = 'Dylan Harper Injury Update: Spurs Guard Healthy and Back in Rotation';
 const h1 = 'Dylan Harper Injury Update: Spurs Guard Ruled Out After Slipping vs. Pistons';
 const desc = 'Dylan Harper slipped late in the Spurs\' loss to Detroit and is out Thursday vs. the Clippers with left hip soreness. Latest status, what happened and the timeline.';
 const faqs = [
