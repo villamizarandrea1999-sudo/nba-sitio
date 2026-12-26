@@ -1016,14 +1016,49 @@ body {
 @media (min-width: 768px) { .pl-list { columns: 3; } }
 
 /* Homepage: compact list of older stories under Latest News */
-.more-news{margin-top:28px;border-top:1px solid rgba(0,0,0,.12);padding-top:16px}
-.more-news-list{list-style:none;margin:0;padding:0;columns:1;column-gap:32px}
-@media (min-width:768px){.more-news-list{columns:2}}
-@media (min-width:1024px){.more-news-list{columns:3}}
-.more-news-list li{break-inside:avoid;padding:6px 0;font-size:14px;line-height:1.35}
-.more-news-list a{font-weight:600;color:inherit}
-.more-news-list a:hover{color:#c2410c;text-decoration:underline}
-.more-news-date{display:block;font-size:11px;opacity:.6;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+/* Homepage "News Archive" (built by scripts/update-homepage.js) */
+.more-news{margin-top:32px;border-top:1px solid rgba(0,0,0,.12);padding-top:20px}
+.more-news-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.more-news-heading{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;font-style:italic;letter-spacing:-.02em;margin:0}
+.more-news-count{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;opacity:.6;text-transform:uppercase}
+.more-news-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;column-gap:32px}
+@media (min-width:768px){.more-news-list{grid-template-columns:1fr 1fr}}
+.more-news-list li{border-bottom:1px solid rgba(0,0,0,.08)}
+.more-news-list a{display:grid;grid-template-columns:1fr auto;grid-template-areas:"tag date" "title title";gap:2px 12px;padding:10px 0;color:inherit}
+.more-news-tag{grid-area:tag;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:#964900;text-transform:uppercase}
+.more-news-title{grid-area:title;font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more-news-date{grid-area:date;font-family:"JetBrains Mono",monospace;font-size:10px;opacity:.55;letter-spacing:.04em;white-space:nowrap}
+.more-news-list a:hover .more-news-title{color:#c2410c;text-decoration:underline}
+.more-news-more summary{cursor:pointer;margin-top:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid rgba(150,73,0,.35);border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.04em;color:#964900;list-style:none}
+.more-news-more summary::-webkit-details-marker{display:none}
+.more-news-more summary::after{content:"+";font-size:14px}
+.more-news-more[open] summary::after{content:"\2212"}
+.more-news-more[open] summary{margin-bottom:6px}
+.more-news-more summary:hover{background:rgba(150,73,0,.08)}
+
+/* Homepage Fan Guides: daily-games strip + themed panels */
+.play-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:22px 24px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#4a2508 0%,#16110d 55%,#0d0b0a 100%);color:#fff;margin-bottom:var(--grid-gutter,24px);box-shadow:0 14px 36px -20px rgba(150,73,0,.6)}
+.play-strip-kicker{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:#ff9a3d}
+.play-strip-title{margin:4px 0 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.play-strip-chips{display:flex;flex-wrap:wrap;gap:8px}
+.play-chip{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:14px;color:#fff;transition:background .15s,border-color .15s,transform .15s}
+.play-chip .material-symbols-outlined{font-size:18px;color:#ff9a3d}
+.play-chip:hover{background:#c2410c;border-color:#c2410c;transform:translateY(-2px)}
+.play-chip:hover .material-symbols-outlined{color:#fff}
+.guide-panels{display:grid;grid-template-columns:1fr;gap:var(--grid-gutter,24px)}
+@media (min-width:768px){.guide-panels{grid-template-columns:1fr 1fr}}
+@media (min-width:1200px){.guide-panels{grid-template-columns:repeat(4,1fr)}}
+.guide-panel{background:#fff;border:1px solid rgba(26,28,28,.08);border-radius:20px;padding:20px 20px 10px;box-shadow:0 10px 30px -18px rgba(26,28,28,.25)}
+.guide-panel-head{min-height:64px;display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:4px;border-bottom:2px solid #1a1c1c}
+.guide-panel-icon{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff9a3d,#964900);color:#fff;font-size:22px}
+.guide-panel-label{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:#964900}
+.guide-panel-title{margin:2px 0 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;line-height:1.15}
+.guide-panel-list{list-style:none;margin:0;padding:0}
+.guide-panel-list li+li{border-top:1px solid rgba(0,0,0,.07)}
+.guide-panel-list a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;font-weight:600;font-size:14px;line-height:1.3;color:inherit}
+.guide-panel-list a .material-symbols-outlined{font-size:18px;opacity:.35;transition:transform .15s,opacity .15s}
+.guide-panel-list a:hover{color:#c2410c}
+.guide-panel-list a:hover .material-symbols-outlined{opacity:1;transform:translateX(3px)}
 /* Player list table (/blog/how-many-nba-players-are-there/) */
 .pl-search select { border: 2px solid #1c1b1b; border-radius: 8px; padding: 10px 12px; font-size: 16px; background: #fff; max-width: 100%; }
 .pl-table { font-size: 15px; }
@@ -1042,3 +1077,4 @@ body {
 
 /* buttons with the hidden attribute (e.g. the quiz's NEXT QUESTION before an answer) must stay hidden */
 .daily-grid-btn-primary[hidden], .daily-grid-btn-ghost[hidden] { display: none; }
+@media (max-width:640px){.play-strip{padding:20px 18px}.play-strip-chips{display:grid;grid-template-columns:1fr 1fr;width:100%}.play-chip{justify-content:center;padding:10px 8px;font-size:13px}.play-chip:last-child{grid-column:1/-1}}

@@ -3,7 +3,8 @@
 //   <!-- AUTO:HERO-SIDE --> two cards beside the hero       — 2 newest
 //   <!-- AUTO:RECENT -->   "Just published" list         — 3rd-5th newest
 //   <!-- AUTO:LATEST -->   "Latest News" grid               — 12 newest
-//   <!-- AUTO:MORE-NEWS --> compact list of every older article, so each one keeps a homepage link
+//   <!-- AUTO:MORE-NEWS --> "News archive": older articles not already in the Fan Guides panels, so each one keeps a
+//                          homepage link — 8 shown, the rest in a collapsible <details> (still crawlable)
 // Data comes from each page in sitemap.xml: JSON-LD datePublished + headline, og:image, .article-tag.
 // Runs automatically before every commit (.githooks/pre-commit). Manual: node scripts/update-homepage.js [--list]
 const fs = require('fs'), path = require('path');
@@ -61,11 +62,24 @@ ${a.img ? `<img src="${a.img}" alt="${esc(a.alt)}" class="w-full h-32 object-cov
 <h3 class="font-headline-md text-[16px] uppercase leading-tight">${esc(a.title)}</h3>
 </a>
 `).join('');
-const moreNews = arts.slice(12).map(a => `<li><a href="${a.href}">${esc(a.title)}</a> <span class="more-news-date">${fmt(a.date)}</span></li>
-`).join('');
-
 const p = path.join(ROOT, 'index.html');
 const raw = fs.readFileSync(p, 'utf8');
+const guides = (raw.match(/<section id="fan-guides"[\s\S]*?<\/section>/) || [''])[0];
+const inGuides = new Set([...guides.matchAll(/href="\/?([^"#]+)/g)].map(m => m[1]));
+const older = arts.slice(12).filter(a => !inGuides.has(a.href));
+const row = a => `<li><a href="${a.href}"><span class="more-news-tag">${esc(a.tag)}</span><span class="more-news-title">${esc(a.title)}</span><span class="more-news-date">${fmt(a.date)}</span></a></li>`;
+const SHOW = 8;
+const moreNews = older.length ? `<div class="more-news-head"><h3 class="more-news-heading">News Archive</h3><span class="more-news-count">${older.length} older stories</span></div>
+<ul class="more-news-list">
+${older.slice(0, SHOW).map(row).join('\n')}
+</ul>
+${older.length > SHOW ? `<details class="more-news-more"><summary>Show ${older.length - SHOW} more stories</summary>
+<ul class="more-news-list">
+${older.slice(SHOW).map(row).join('\n')}
+</ul>
+</details>
+` : ''}` : '';
+
 const crlf = raw.includes('\r\n');
 let s = raw.replace(/\r\n/g, '\n');
 const fill = (name, content, expect) => {
