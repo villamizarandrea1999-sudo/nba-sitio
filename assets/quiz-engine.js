@@ -1,10 +1,13 @@
 // Shared quiz engine for /nba-quiz/ and /basketball-quiz/. Load AFTER the page's question bank
-// (QUIZ_BANK, QUIZ_CATS) and after setting window.QUIZ_CFG = { name, url, key, more }.
+// (QUIZ_BANK, QUIZ_CATS) and after setting window.QUIZ_CFG = { name, url, key, more } (optional moreHtml replaces the
+// whole "Want more?" line, e.g. for the /embed/quiz/ iframe).
 (function () {
   const app = typeof document !== 'undefined' && document.getElementById('quiz-app');
   if (!app) return;
   const CFG = Object.assign({ name: 'NBA Quiz', url: '/nba-quiz/', key: 'nbaquiz', more: 'try today\'s <a href="/nba-connections/#play">NBA Connections</a>' }, window.QUIZ_CFG || {});
   const LABEL = CFG.name.toUpperCase();
+  // localStorage can be blocked (e.g. inside a third-party iframe with strict privacy settings): fall back to memory
+  const store = (() => { try { const k = '__nbagrid'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; } })();
   const PER = { E: 3, M: 4, H: 3 }; // daily quiz: 10 questions, easy -> hard
   const now = new Date();
   const todayNo = Math.max(1, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 86400000) + 1);
@@ -37,7 +40,7 @@
   }
 
   const streak = () => {
-    const s = JSON.parse(localStorage.getItem(CFG.key + '-streak') || '{}');
+    const s = JSON.parse(store.getItem(CFG.key + '-streak') || '{}');
     // a streak whose last day is older than yesterday is already broken: show 0, not the old number
     const y = key(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
     if (s.lastPlayed && s.lastPlayed !== todayKey && s.lastPlayed !== y) s.current = 0;
@@ -48,7 +51,7 @@
     if (s.lastPlayed === todayKey) return s.current || 0;
     const y = key(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
     const current = s.lastPlayed === y ? (s.current || 0) + 1 : 1;
-    localStorage.setItem(CFG.key + '-streak', JSON.stringify({ current, best: Math.max(current, s.best || 0), lastPlayed: todayKey }));
+    store.setItem(CFG.key + '-streak', JSON.stringify({ current, best: Math.max(current, s.best || 0), lastPlayed: todayKey }));
     return current;
   }
 
@@ -95,7 +98,7 @@
   function finish(alreadyDone) {
     let st = streak().current || 0;
     if (mode === 'daily' && !isArchive && !alreadyDone) {
-      if (!localStorage.getItem(CFG.key + '-day-' + dayNo)) localStorage.setItem(CFG.key + '-day-' + dayNo, JSON.stringify({ score, log }));
+      if (!store.getItem(CFG.key + '-day-' + dayNo)) store.setItem(CFG.key + '-day-' + dayNo, JSON.stringify({ score, log }));
       st = saveStreak();
     }
     const msg = score === set.length ? 'Perfect score. Hall of Fame stuff.' : score >= 8 ? 'All-NBA level.' : score >= 5 ? 'Solid rotation player.' : 'Rough night. Run it back tomorrow.';
@@ -106,7 +109,7 @@
 <div class="quiz-row"><button type="button" class="daily-grid-btn-primary quiz-share">SHARE RESULT</button>
 <button type="button" class="daily-grid-btn-ghost quiz-again">${mode === 'daily' ? 'PLAY AGAIN' : 'NEW QUESTIONS'}</button></div>
 <p class="quiz-status" aria-live="polite"></p>
-<p class="quiz-more">Want more? Pick a category below, replay a past quiz, or ${CFG.more}.</p>`;
+<p class="quiz-more">${CFG.moreHtml || `Want more? Pick a category below, replay a past quiz, or ${CFG.more}.`}</p>`;
     app.querySelector('.quiz-share').addEventListener('click', () => {
       const t = shareText();
       if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
@@ -129,7 +132,7 @@
     }
     past.innerHTML = items.join('');
   }
-  const done = !isArchive && JSON.parse(localStorage.getItem(CFG.key + '-day-' + dayNo) || 'null');
+  const done = !isArchive && JSON.parse(store.getItem(CFG.key + '-day-' + dayNo) || 'null');
   if (done) { mode = 'daily'; set = dailySet(dayNo); score = done.score; log = done.log; label = `${LABEL} #${pad(dayNo)} · PLAYED TODAY`; finish(true); }
   else start('daily');
 })();

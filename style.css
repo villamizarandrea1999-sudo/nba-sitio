@@ -1039,3 +1039,6 @@ body {
   .pl-search input { min-width: 0; flex-basis: 100%; }
   .pl-search select { flex: 1; }
 }
+
+/* buttons with the hidden attribute (e.g. the quiz's NEXT QUESTION before an answer) must stay hidden */
+.daily-grid-btn-primary[hidden], .daily-grid-btn-ghost[hidden] { display: none; }

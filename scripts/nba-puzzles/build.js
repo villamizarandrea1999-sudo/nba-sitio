@@ -98,6 +98,7 @@ ${H2('More From NBA GRID')}
 <li><a href="/blog/how-many-nba-players-are-there/" class="text-primary underline">How many NBA players are there?</a> The roster count for every team.</li>
 <li><a href="/blog/shortest-nba-player/" class="text-primary underline">Shortest NBA player right now</a> and the <a href="/blog/tallest-nba-player-right-now/" class="text-primary underline">tallest NBA player right now</a>.</li>
 <li><a href="/blog/nba-immaculate-grid/#how-to-play" class="text-primary underline">How to play NBA Immaculate Grid</a>: step-by-step rules for the daily 3x3 grid, plus strategy for going immaculate.</li>
+<li><a href="/embed/" class="text-primary underline">Embed NBA GRID puzzles</a> on your blog, forum or class page for free.</li>
 </ul>`;
 
 // ---------- assemble from the luka weight page ----------

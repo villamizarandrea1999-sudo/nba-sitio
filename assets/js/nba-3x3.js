@@ -3,6 +3,8 @@
   const root = document.getElementById('g3-root');
   if (!root) return;
   const MAX_STRIKES = 3;
+  // localStorage can be blocked (e.g. inside a third-party iframe with strict privacy settings): fall back to memory
+  const store = (() => { try { const k = '__nbagrid'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; } })();
   const $ = (sel, el = document) => el.querySelector(sel);
   // panels live on <body> so ancestor transforms can't push the fixed overlay off-screen
   document.body.append(document.getElementById('g3-search'), document.getElementById('g3-answers'));
@@ -36,7 +38,7 @@
     for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
       answers.push(cats[r].ids.filter(id => sets[3 + c].has(id)).sort((a, b) => D.p[b][3] - D.p[a][3]));
     }
-    const all = JSON.parse(localStorage.getItem('g3-states') || '{}');
+    const all = JSON.parse(store.getItem('g3-states') || '{}');
     state = all[key] || { key, no, cells: Array(9).fill(null), strikes: 0, done: false, gaveUp: false };
     state.isToday = key === keys[keys.length - 1];
     $('#g3-status').textContent = state.isToday ? 'Tap a square to name a player.' : 'Archive grid: this one does not count toward your streak.';
@@ -45,7 +47,7 @@
     updateStreakView();
   }
 
-  function save() { const all = JSON.parse(localStorage.getItem('g3-states') || '{}'); all[state.key] = state; localStorage.setItem('g3-states', JSON.stringify(all)); }
+  function save() { const all = JSON.parse(store.getItem('g3-states') || '{}'); all[state.key] = state; store.setItem('g3-states', JSON.stringify(all)); }
   const filled = () => state.cells.filter(Boolean).length;
   const deepCut = (cell, pid) => { const a = answers[cell]; const rank = a.indexOf(pid); return a.length > 1 ? Math.round(100 * rank / (a.length - 1)) : 100; };
   const score = () => { const s = state.cells.map((pid, i) => pid == null ? null : deepCut(i, pid)).filter(v => v != null); return s.length ? Math.round(s.reduce((x, y) => x + y, 0) / s.length) : 0; };
@@ -136,7 +138,7 @@
 
   function finish() {
     state.done = true;
-    const s = JSON.parse(localStorage.getItem('g3-streak') || '{}');
+    const s = JSON.parse(store.getItem('g3-streak') || '{}');
     if (state.isToday && s.last !== state.key) {
       const y = new Date(state.key + 'T12:00:00'); y.setDate(y.getDate() - 1);
       const yKey = `${y.getFullYear()}-${pad(y.getMonth() + 1)}-${pad(y.getDate())}`;
@@ -144,11 +146,11 @@
       s.current = won ? (s.last === yKey && s.won ? (s.current || 0) + 1 : 1) : 0;
       s.best = Math.max(s.best || 0, s.current);
       s.last = state.key; s.won = won;
-      localStorage.setItem('g3-streak', JSON.stringify(s));
+      store.setItem('g3-streak', JSON.stringify(s));
     }
     updateStreakView();
   }
-  function updateStreakView() { const s = JSON.parse(localStorage.getItem('g3-streak') || '{}'); $('#g3-streak').textContent = s.current || 0; }
+  function updateStreakView() { const s = JSON.parse(store.getItem('g3-streak') || '{}'); $('#g3-streak').textContent = s.current || 0; }
 
   function showAnswers(i) {
     const r = Math.floor(i / 3), c = i % 3, a = answers[i];
@@ -159,7 +161,7 @@
 
   function share() {
     const rows = [0, 1, 2].map(r => [0, 1, 2].map(c => state.cells[r * 3 + c] != null ? '🟧' : '⬛').join('')).join('\n');
-    const text = `NBA GRID 3x3 #${state.no}: ${filled()}/9 · Deep cut ${score()}\n${rows}\n${location.origin}${location.pathname}`;
+    const text = `NBA GRID 3x3 #${state.no}: ${filled()}/9 · Deep cut ${score()}\n${rows}\n${root.dataset.shareUrl || location.origin + location.pathname}`;
     if (navigator.share) navigator.share({ text }).catch(() => {});
     else navigator.clipboard.writeText(text).then(() => flash('Result copied. Paste it anywhere.'));
   }
