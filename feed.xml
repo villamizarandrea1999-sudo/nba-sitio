@@ -6,7 +6,15 @@
     <description>NBA news, injuries, trades, matchup hubs, guides and daily NBA puzzles.</description>
     <language>en-us</language>
     <atom:link href="https://nba-grid.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <item>
+      <title>6'10 NBA Players in 2026-27</title>
+      <link>https://nba-grid.com/blog/6-10-nba-players/</link>
+      <guid isPermaLink="true">https://nba-grid.com/blog/6-10-nba-players/</guid>
+      <pubDate>Sat, 26 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Every NBA player listed at 6'10 this season with real stats, the best 6-foot-10 players of all time, and how 6'10 compares in today's NBA.</description>
+      <enclosure url="https://nba-grid.com/assets/images/6-10-nba-players-height-chart.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>6'9 NBA Players in 2026-27</title>
       <link>https://nba-grid.com/blog/6-9-nba-players/</link>
@@ -158,14 +166,6 @@
       <pubDate>Sun, 27 Sep 2026 17:00:00 GMT</pubDate>
       <description>Chicago acquires sharpshooter Buddy Hield from Charlotte in exchange for Rob Dillingham and cash, reshaping the backcourt for both play-in hopefuls.</description>
       <enclosure url="https://nba-grid.com/assets/images/buddy-hield-trade-hoop.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Stephen Curry Takes Less Than Max, Signs 2-Year, $116M Deal With Warriors</title>
-      <link>https://nba-grid.com/blog/stephen-curry-warriors-extension/</link>
-      <guid isPermaLink="true">https://nba-grid.com/blog/stephen-curry-warriors-extension/</guid>
-      <pubDate>Sun, 27 Sep 2026 17:00:00 GMT</pubDate>
-      <description>Stephen Curry agreed to a 2-year, $116 million extension with Golden State, taking a discount off his max to stay through the 2028-29 season.</description>
-      <enclosure url="https://nba-grid.com/assets/images/curry-three-point-shot.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

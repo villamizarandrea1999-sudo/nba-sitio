@@ -141,6 +141,7 @@ ${table(['Position', 'Players', 'Share'], posRows)}
 ${H2(`Is 6'9" Tall for the NBA?`, 'is-6-9-tall')}
 <p>A bit. I counted every listed height on all 30 team rosters, ${TOTAL} players with two-way deals included. The average comes out to about <strong>${AVG_TXT}</strong> and the median is <strong>${ft(MEDIAN)}</strong>, so a 6'9" player is about two inches taller than the middle of the league. ${BELOW} players (${PCT_BELOW}%) are shorter than 6'9" and ${ABOVE} are taller.</p>
 <p>In other words, 6'9" is big for a forward but on the short side for a center. For the extremes, see the ${int('/blog/tallest-nba-player-right-now/', 'tallest NBA player right now')} and the ${int('/blog/shortest-nba-player/', 'shortest NBA player')}. To see how the rosters add up, check ${int('/blog/how-many-nba-players-are-there/', 'how many NBA players there are')}.</p>
+<p>One inch taller, see <a href="/blog/6-10-nba-players/" class="text-primary underline">every 6'10" NBA player</a> this season, with their points and rebounds.</p>
 
 <div class="article-callout">
 <span class="callout-label">PLAY TODAY'S GRID</span>
