@@ -6,7 +6,15 @@
     <description>NBA news, injuries, trades, matchup hubs, guides and daily NBA puzzles.</description>
     <language>en-us</language>
     <atom:link href="https://nba-grid.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <item>
+      <title>6'11 NBA Players in 2026-27</title>
+      <link>https://nba-grid.com/blog/6-11-nba-players/</link>
+      <guid isPermaLink="true">https://nba-grid.com/blog/6-11-nba-players/</guid>
+      <pubDate>Sun, 27 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Every NBA player listed at 6'11 this season with real stats, the best 6-foot-11 players of all time, and how 6'11 compares in today's NBA.</description>
+      <enclosure url="https://nba-grid.com/assets/images/6-11-nba-players-height-chart.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>6'10 NBA Players in 2026-27</title>
       <link>https://nba-grid.com/blog/6-10-nba-players/</link>
@@ -158,14 +166,6 @@
       <pubDate>Sun, 04 Oct 2026 17:00:00 GMT</pubDate>
       <description>LeBron James debuted with the 76ers in a scrimmage and already connected with Maxey, Embiid and Edgecombe. His official debut is October 20 vs. the Knicks.</description>
       <enclosure url="https://nba-grid.com/assets/images/lebron-embiid-76ers.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Bulls Land Buddy Hield From Hornets, Move On From Rob Dillingham</title>
-      <link>https://nba-grid.com/blog/buddy-hield-bulls-hornets-trade/</link>
-      <guid isPermaLink="true">https://nba-grid.com/blog/buddy-hield-bulls-hornets-trade/</guid>
-      <pubDate>Sun, 27 Sep 2026 17:00:00 GMT</pubDate>
-      <description>Chicago acquires sharpshooter Buddy Hield from Charlotte in exchange for Rob Dillingham and cash, reshaping the backcourt for both play-in hopefuls.</description>
-      <enclosure url="https://nba-grid.com/assets/images/buddy-hield-trade-hoop.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

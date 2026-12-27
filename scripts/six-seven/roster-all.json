@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-27",
  "players": [
   {
    "name": "Nickeil Alexander-Walker",
@@ -1526,18 +1526,6 @@
    "id": "braunch01"
   },
   {
-   "name": "DeMar DeRozan",
-   "team": "DEN",
-   "tw": false,
-   "pos": "SF",
-   "ht": "6-6",
-   "inches": 78,
-   "wt": "220",
-   "birth": "August 7, 1989",
-   "exp": "17",
-   "id": "derozde01"
-  },
-  {
    "name": "Cameron Johnson",
    "team": "DEN",
    "tw": false,
@@ -1548,6 +1536,18 @@
    "birth": "March 3, 1996",
    "exp": "7",
    "id": "johnsca02"
+  },
+  {
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "tw": false,
+   "pos": "SF",
+   "ht": "6-6",
+   "inches": 78,
+   "wt": "220",
+   "birth": "August 7, 1989",
+   "exp": "17",
+   "id": "derozde01"
   },
   {
    "name": "Trevon Brazile",
@@ -1586,18 +1586,6 @@
    "id": "nembhry01"
   },
   {
-   "name": "Spencer Jones",
-   "team": "DEN",
-   "tw": false,
-   "pos": "SF",
-   "ht": "6-7",
-   "inches": 79,
-   "wt": "225",
-   "birth": "June 14, 2001",
-   "exp": "2",
-   "id": "jonessp01"
-  },
-  {
    "name": "Julian Strawther",
    "team": "DEN",
    "tw": false,
@@ -1608,6 +1596,18 @@
    "birth": "April 18, 2002",
    "exp": "3",
    "id": "strawju01"
+  },
+  {
+   "name": "Spencer Jones",
+   "team": "DEN",
+   "tw": false,
+   "pos": "SF",
+   "ht": "6-7",
+   "inches": 79,
+   "wt": "225",
+   "birth": "June 14, 2001",
+   "exp": "2",
+   "id": "jonessp01"
   },
   {
    "name": "Alpha Diallo",
@@ -1646,18 +1646,6 @@
    "id": "holmeda01"
   },
   {
-   "name": "Rui Hachimura",
-   "team": "DEN",
-   "tw": false,
-   "pos": "PF",
-   "ht": "6-8",
-   "inches": 80,
-   "wt": "230",
-   "birth": "February 8, 1998",
-   "exp": "7",
-   "id": "hachiru01"
-  },
-  {
    "name": "Derrick Jones Jr.",
    "team": "DEN",
    "tw": false,
@@ -1680,6 +1668,18 @@
    "birth": "March 18, 1994",
    "exp": "10",
    "id": "dunnkr01"
+  },
+  {
+   "name": "Rui Hachimura",
+   "team": "DEN",
+   "tw": false,
+   "pos": "PF",
+   "ht": "6-8",
+   "inches": 80,
+   "wt": "230",
+   "birth": "February 8, 1998",
+   "exp": "7",
+   "id": "hachiru01"
   },
   {
    "name": "Cam Whitmore",
@@ -2006,18 +2006,6 @@
    "id": "horfoal01"
   },
   {
-   "name": "De'Anthony Melton",
-   "team": "GSW",
-   "tw": false,
-   "pos": "SG",
-   "ht": "6-2",
-   "inches": 74,
-   "wt": "201",
-   "birth": "May 28, 1998",
-   "exp": "8",
-   "id": "meltode01"
-  },
-  {
    "name": "Brandon Williams",
    "team": "GSW",
    "tw": false,
@@ -2028,6 +2016,18 @@
    "birth": "November 22, 1999",
    "exp": "4",
    "id": "willibr03"
+  },
+  {
+   "name": "De'Anthony Melton",
+   "team": "GSW",
+   "tw": false,
+   "pos": "SG",
+   "ht": "6-2",
+   "inches": 74,
+   "wt": "201",
+   "birth": "May 28, 1998",
+   "exp": "8",
+   "id": "meltode01"
   },
   {
    "name": "Draymond Green",
@@ -2042,18 +2042,6 @@
    "id": "greendr01"
   },
   {
-   "name": "LJ Cryer",
-   "team": "GSW",
-   "tw": true,
-   "pos": "PG",
-   "ht": "6-0",
-   "inches": 72,
-   "wt": "202",
-   "birth": "October 9, 2001",
-   "exp": "1",
-   "id": "cryerlj01"
-  },
-  {
    "name": "Stephen Curry",
    "team": "GSW",
    "tw": false,
@@ -2064,6 +2052,18 @@
    "birth": "March 14, 1988",
    "exp": "17",
    "id": "curryst01"
+  },
+  {
+   "name": "LJ Cryer",
+   "team": "GSW",
+   "tw": true,
+   "pos": "PG",
+   "ht": "6-0",
+   "inches": 72,
+   "wt": "202",
+   "birth": "October 9, 2001",
+   "exp": "1",
+   "id": "cryerlj01"
   },
   {
    "name": "Graham Ike",
@@ -2906,18 +2906,6 @@
    "id": "hardyja02"
   },
   {
-   "name": "Kevon Looney",
-   "team": "LAL",
-   "tw": false,
-   "pos": "C",
-   "ht": "6-9",
-   "inches": 81,
-   "wt": "222",
-   "birth": "February 6, 1996",
-   "exp": "11",
-   "id": "looneke01"
-  },
-  {
    "name": "Bronny James",
    "team": "LAL",
    "tw": false,
@@ -2928,6 +2916,18 @@
    "birth": "October 6, 2004",
    "exp": "2",
    "id": "jamesbr02"
+  },
+  {
+   "name": "Kevon Looney",
+   "team": "LAL",
+   "tw": false,
+   "pos": "C",
+   "ht": "6-9",
+   "inches": 81,
+   "wt": "222",
+   "birth": "February 6, 1996",
+   "exp": "11",
+   "id": "looneke01"
   },
   {
    "name": "Carson Cooper",
@@ -3542,18 +3542,6 @@
    "id": "nancepe01"
   },
   {
-   "name": "Gary Trent Jr.",
-   "team": "MIL",
-   "tw": false,
-   "pos": "SG",
-   "ht": "6-5",
-   "inches": 77,
-   "wt": "204",
-   "birth": "January 18, 1999",
-   "exp": "8",
-   "id": "trentga02"
-  },
-  {
    "name": "Caris LeVert",
    "team": "MIL",
    "tw": false,
@@ -3650,18 +3638,6 @@
    "id": "kuminjo01"
   },
   {
-   "name": "Bones Hyland",
-   "team": "MIN",
-   "tw": false,
-   "pos": "PG",
-   "ht": "6-2",
-   "inches": 74,
-   "wt": "169",
-   "birth": "September 14, 2000",
-   "exp": "5",
-   "id": "hylanbo01"
-  },
-  {
    "name": "Rudy Gobert",
    "team": "MIN",
    "tw": false,
@@ -3674,16 +3650,16 @@
    "id": "goberru01"
   },
   {
-   "name": "Joan Beringer",
+   "name": "Bones Hyland",
    "team": "MIN",
    "tw": false,
-   "pos": "C",
-   "ht": "6-11",
-   "inches": 83,
-   "wt": "230",
-   "birth": "November 11, 2006",
-   "exp": "1",
-   "id": "berinjo01"
+   "pos": "PG",
+   "ht": "6-2",
+   "inches": 74,
+   "wt": "169",
+   "birth": "September 14, 2000",
+   "exp": "5",
+   "id": "hylanbo01"
   },
   {
    "name": "LaMelo Ball",
@@ -3696,6 +3672,18 @@
    "birth": "August 22, 2001",
    "exp": "6",
    "id": "ballla01"
+  },
+  {
+   "name": "Joan Beringer",
+   "team": "MIN",
+   "tw": false,
+   "pos": "C",
+   "ht": "6-11",
+   "inches": 83,
+   "wt": "230",
+   "birth": "November 11, 2006",
+   "exp": "1",
+   "id": "berinjo01"
   },
   {
    "name": "Terrence Shannon Jr.",
@@ -4154,18 +4142,6 @@
    "id": "wisemja01"
   },
   {
-   "name": "Mohamed Diawara",
-   "team": "NYK",
-   "tw": false,
-   "pos": "SF",
-   "ht": "6-9",
-   "inches": 81,
-   "wt": "225",
-   "birth": "April 29, 2005",
-   "exp": "1",
-   "id": "diawamo01"
-  },
-  {
    "name": "Pacôme Dadiet",
    "team": "NYK",
    "tw": false,
@@ -4176,6 +4152,18 @@
    "birth": "July 27, 2005",
    "exp": "2",
    "id": "dadiepa01"
+  },
+  {
+   "name": "Mohamed Diawara",
+   "team": "NYK",
+   "tw": false,
+   "pos": "SF",
+   "ht": "6-9",
+   "inches": 81,
+   "wt": "225",
+   "birth": "April 29, 2005",
+   "exp": "1",
+   "id": "diawamo01"
   },
   {
    "name": "Jordan Clarkson",
@@ -4286,18 +4274,6 @@
    "id": "harteis01"
   },
   {
-   "name": "Ajay Mitchell",
-   "team": "OKC",
-   "tw": false,
-   "pos": "SG",
-   "ht": "6-4",
-   "inches": 76,
-   "wt": "190",
-   "birth": "June 25, 2002",
-   "exp": "2",
-   "id": "mitchaj01"
-  },
-  {
    "name": "Aday Mara",
    "team": "OKC",
    "tw": false,
@@ -4308,6 +4284,18 @@
    "birth": "April 7, 2005",
    "exp": "R",
    "id": "maraad01"
+  },
+  {
+   "name": "Ajay Mitchell",
+   "team": "OKC",
+   "tw": false,
+   "pos": "SG",
+   "ht": "6-4",
+   "inches": 76,
+   "wt": "190",
+   "birth": "June 25, 2002",
+   "exp": "2",
+   "id": "mitchaj01"
   },
   {
    "name": "Alex Caruso",
@@ -4742,18 +4730,6 @@
    "id": "bonaad01"
   },
   {
-   "name": "Joel Embiid",
-   "team": "PHI",
-   "tw": false,
-   "pos": "C",
-   "ht": "7-0",
-   "inches": 84,
-   "wt": "270",
-   "birth": "March 16, 1994",
-   "exp": "10",
-   "id": "embiijo01"
-  },
-  {
    "name": "Labaron Philon Jr.",
    "team": "PHI",
    "tw": false,
@@ -4764,6 +4740,18 @@
    "birth": "November 24, 2005",
    "exp": "R",
    "id": "philola01"
+  },
+  {
+   "name": "Joel Embiid",
+   "team": "PHI",
+   "tw": false,
+   "pos": "C",
+   "ht": "7-0",
+   "inches": 84,
+   "wt": "270",
+   "birth": "March 16, 1994",
+   "exp": "10",
+   "id": "embiijo01"
   },
   {
    "name": "Jaylen Brown",

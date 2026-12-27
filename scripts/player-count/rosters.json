@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-27",
  "source": "Basketball-Reference team roster pages (2026-27)",
  "teams": {
   "ATL": {
@@ -182,17 +182,17 @@
     "Marvin Bagley III",
     "Jamal Murray",
     "Christian Braun",
-    "DeMar DeRozan",
     "Cameron Johnson",
+    "DeMar DeRozan",
     "Trevon Brazile",
     "Tyus Jones",
-    "Spencer Jones",
     "Julian Strawther",
+    "Spencer Jones",
     "Alpha Diallo",
     "DaRon Holmes",
-    "Rui Hachimura",
     "Derrick Jones Jr.",
-    "Kris Dunn"
+    "Kris Dunn",
+    "Rui Hachimura"
    ],
    "twoWay": [
     "Ryan Nembhard",
@@ -236,8 +236,8 @@
     "Will Richard",
     "Gary Payton II",
     "Al Horford",
-    "De'Anthony Melton",
     "Brandon Williams",
+    "De'Anthony Melton",
     "Draymond Green",
     "Stephen Curry",
     "Kristaps Porziņģis",
@@ -340,8 +340,8 @@
     "Adou Thiero",
     "Cameron Carr",
     "Jaden Hardy",
-    "Kevon Looney",
     "Bronny James",
+    "Kevon Looney",
     "Nick Smith Jr."
    ],
    "twoWay": [
@@ -432,10 +432,10 @@
     "Trey Lyles",
     "Jaden McDaniels",
     "Jonathan Kuminga",
-    "Bones Hyland",
     "Rudy Gobert",
-    "Joan Beringer",
+    "Bones Hyland",
     "LaMelo Ball",
+    "Joan Beringer",
     "Terrence Shannon Jr.",
     "Jaylen Clark",
     "Cody Williams",
@@ -488,8 +488,8 @@
     "Andre Drummond",
     "Miles McBride",
     "James Wiseman",
-    "Mohamed Diawara",
     "Pacôme Dadiet",
+    "Mohamed Diawara",
     "Jordan Clarkson"
    ],
    "twoWay": [
@@ -506,8 +506,8 @@
     "Bennett Stirtz",
     "Shai Gilgeous-Alexander",
     "Isaiah Hartenstein",
-    "Ajay Mitchell",
     "Aday Mara",
+    "Ajay Mitchell",
     "Alex Caruso",
     "Nique Clifford",
     "Jaylin Williams",
@@ -558,8 +558,8 @@
     "Jabari Walker",
     "LeBron James",
     "Adem Bona",
-    "Joel Embiid",
     "Labaron Philon Jr.",
+    "Joel Embiid",
     "Jaylen Brown",
     "Dean Wade",
     "Justin Edwards",

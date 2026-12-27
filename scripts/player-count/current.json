@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-27",
  "teams": {
   "ATL": {
    "name": "Atlanta Hawks",
@@ -724,7 +724,6 @@
     "Bogoljub Markovic",
     "Ryan Rollins",
     "Jericho Sims",
-    "Gary Trent Jr.",
     "Myles Turner",
     "Kel'el Ware"
    ],
@@ -746,7 +745,6 @@
     "Bogoljub Markovic": "F",
     "Ryan Rollins": "G",
     "Jericho Sims": "C",
-    "Gary Trent Jr.": "G",
     "Myles Turner": "C",
     "Kel'el Ware": "C",
     "Kam Jones": "G",
@@ -1077,6 +1075,7 @@
     "Ja Morant",
     "Micah Potter",
     "Shaedon Sharpe",
+    "Gary Trent Jr.",
     "Robert Williams III"
    ],
    "twoWay": [
@@ -1098,6 +1097,7 @@
     "Ja Morant": "G",
     "Micah Potter": "C",
     "Shaedon Sharpe": "G",
+    "Gary Trent Jr.": "G",
     "Robert Williams III": "C",
     "Jayson Kent": "G",
     "John Tonje": "F",
