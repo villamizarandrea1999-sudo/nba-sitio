@@ -47,6 +47,7 @@ const brLink = p => `https://www.basketball-reference.com/players/${p.id[0]}/${p
 const who = (p, day) => `${esc(p.name)} (${esc(team(p))}, turns ${turns(p, day)})`;
 const list = a => a.length <= 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
+function render(today) {
 const todays = on(today);
 const week = [1, 2, 3, 4, 5, 6, 7].map(n => { const d = addDays(today, n); return { d, ps: on(d) }; });
 const weekCount = week.reduce((s, w) => s + w.ps.length, 0);
@@ -121,6 +122,14 @@ ${h2('Sources')}
 <li><a href="https://www.espn.com/nba/teams" class="text-primary underline" rel="noopener" target="_blank">ESPN — NBA team rosters (birth dates cross-check)</a></li>
 </ul>`;
 
+return { body, faq, N, weekCount };
+}
+
+const plain = s => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&lt;/g, "<");
+const R = render(today);
+const tomorrow = addDays(today, 1), T = render(tomorrow);
+const { body, faq, N, weekCount } = R;
+
 // ---- JSON-LD
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: 'NBA Players Birthday Today', url: URL,
@@ -148,7 +157,18 @@ const oldMod = (page.match(/"dateModified": "([^"]*)"/) || [])[1] || '';
 const strip = s => s.replace(/"dateModified": "[^"]*"/g, '').replace(/<time datetime="[^"]*">[^<]*<\/time>/g, '');
 const before = strip(page);
 put('BDAY-DATE', long(today));
-put('BDAY-BODY', '\n' + body + '\n');
+put('BDAY-BODY', '\n' + body + `\n<template id="bday-next" data-date="${tomorrow}" data-label="${long(tomorrow)}">${T.body}</template>
+<script>
+/* The nightly job can run hours after midnight ET; until it does, show the next day's list
+   (built ahead of time above) as soon as the Eastern-time date matches it. */
+(function () {
+  var t = document.getElementById('bday-next'); if (!t) return;
+  var et = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+  if (et !== t.getAttribute('data-date')) return;
+  var box = t.parentNode; box.innerHTML = t.innerHTML;
+  var d = document.getElementById('birthday-date'); if (d) d.textContent = t.getAttribute('data-label');
+})();
+</script>\n`);
 put('BDAY-LD', '\n' + ldHtml(oldMod || today) + '\n');
 const changed = strip(page) !== before;
 const mod = modified || (changed ? today : oldMod || today);

@@ -1,0 +1,3547 @@
+{
+ "asOf": "2026-12-29",
+ "stats": {
+  "daniedy01": {
+   "team": "ATL",
+   "g": 31,
+   "pts": "9.6",
+   "trb": "8.4",
+   "blk": "0.3"
+  },
+  "alexani01": {
+   "team": "ATL",
+   "g": 31,
+   "pts": "20.1",
+   "trb": "3.4",
+   "blk": "0.5"
+  },
+  "okongon01": {
+   "team": "ATL",
+   "g": 31,
+   "pts": "15.3",
+   "trb": "7.9",
+   "blk": "0.9"
+  },
+  "dortlu01": {
+   "team": "ATL",
+   "g": 29,
+   "pts": "10.4",
+   "trb": "3.4",
+   "blk": "0.2"
+  },
+  "flemiki01": {
+   "team": "ATL",
+   "g": 27,
+   "pts": "9.1",
+   "trb": "2.9",
+   "blk": "0.2"
+  },
+  "johnsja05": {
+   "team": "ATL",
+   "g": 21,
+   "pts": "19.7",
+   "trb": "8.9",
+   "blk": "0.5"
+  },
+  "wiggiaa01": {
+   "team": "ATL",
+   "g": 26,
+   "pts": "13.7",
+   "trb": "3.3",
+   "blk": "0.3"
+  },
+  "ejiofzu01": {
+   "team": "ATL",
+   "g": 25,
+   "pts": "6.3",
+   "trb": "4.0",
+   "blk": "0.4"
+  },
+  "kispeco01": {
+   "team": "ATL",
+   "g": 23,
+   "pts": "9.5",
+   "trb": "2.9",
+   "blk": "0.1"
+  },
+  "mccolcj01": {
+   "team": "ATL",
+   "g": 14,
+   "pts": "14.5",
+   "trb": "3.1",
+   "blk": "0.5"
+  },
+  "landajo01": {
+   "team": "ATL",
+   "g": 18,
+   "pts": "7.2",
+   "trb": "4.6",
+   "blk": "0.4"
+  },
+  "dennira01": {
+   "team": "ATL",
+   "g": 11,
+   "pts": "4.7",
+   "trb": "2.0",
+   "blk": "0.2"
+  },
+  "newelas01": {
+   "team": "ATL",
+   "g": 5,
+   "pts": "3.6",
+   "trb": "2.6",
+   "blk": "0.2"
+  },
+  "finnedo01": {
+   "team": "ATL",
+   "g": 10,
+   "pts": "0.7",
+   "trb": "0.6",
+   "blk": "0.0"
+  },
+  "wilsoja03": {
+   "team": "ATL",
+   "g": 4,
+   "pts": "4.8",
+   "trb": "1.8",
+   "blk": "0.0"
+  },
+  "castrra01": {
+   "team": "ATL",
+   "g": 1,
+   "pts": "3.0",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "tatumja01": {
+   "team": "BOS",
+   "g": 29,
+   "pts": "27.6",
+   "trb": "6.9",
+   "blk": "0.7"
+  },
+  "whitede01": {
+   "team": "BOS",
+   "g": 30,
+   "pts": "13.8",
+   "trb": "3.5",
+   "blk": "0.6"
+  },
+  "pritcpa01": {
+   "team": "BOS",
+   "g": 29,
+   "pts": "14.3",
+   "trb": "2.8",
+   "blk": "0.1"
+  },
+  "georgpa01": {
+   "team": "BOS",
+   "g": 26,
+   "pts": "18.5",
+   "trb": "4.9",
+   "blk": "0.3"
+  },
+  "quetane01": {
+   "team": "BOS",
+   "g": 29,
+   "pts": "11.3",
+   "trb": "7.7",
+   "blk": "1.1"
+  },
+  "hausesa01": {
+   "team": "BOS",
+   "g": 32,
+   "pts": "7.9",
+   "trb": "2.7",
+   "blk": "0.2"
+  },
+  "scheiba01": {
+   "team": "BOS",
+   "g": 31,
+   "pts": "7.1",
+   "trb": "4.3",
+   "blk": "0.0"
+  },
+  "robinmi01": {
+   "team": "BOS",
+   "g": 25,
+   "pts": "5.4",
+   "trb": "6.4",
+   "blk": "1.1"
+  },
+  "walshjo01": {
+   "team": "BOS",
+   "g": 30,
+   "pts": "5.8",
+   "trb": "3.2",
+   "blk": "0.2"
+  },
+  "gonzahu01": {
+   "team": "BOS",
+   "g": 32,
+   "pts": "4.0",
+   "trb": "2.7",
+   "blk": "0.4"
+  },
+  "garzalu01": {
+   "team": "BOS",
+   "g": 29,
+   "pts": "5.8",
+   "trb": "2.7",
+   "blk": "0.4"
+  },
+  "harpero02": {
+   "team": "BOS",
+   "g": 19,
+   "pts": "3.1",
+   "trb": "0.7",
+   "blk": "0.1"
+  },
+  "conlemi01": {
+   "team": "BOS",
+   "g": 13,
+   "pts": "5.3",
+   "trb": "1.4",
+   "blk": "0.1"
+  },
+  "cenacch01": {
+   "team": "BOS",
+   "g": 11,
+   "pts": "2.5",
+   "trb": "2.5",
+   "blk": "0.1"
+  },
+  "cartede02": {
+   "team": "BOS",
+   "g": 4,
+   "pts": "0.0",
+   "trb": "2.0",
+   "blk": "0.0"
+  },
+  "mitchdi01": {
+   "team": "BOS",
+   "g": 3,
+   "pts": "0.7",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "william01": {
+   "team": "BOS",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "randlju01": {
+   "team": "BRK",
+   "g": 32,
+   "pts": "22.5",
+   "trb": "6.7",
+   "blk": "0.1"
+  },
+  "sharpda01": {
+   "team": "BRK",
+   "g": 31,
+   "pts": "9.0",
+   "trb": "7.9",
+   "blk": "1.2"
+  },
+  "portemi01": {
+   "team": "BRK/NOP",
+   "g": 31,
+   "pts": "19.0",
+   "trb": "6.9",
+   "blk": "0.3"
+  },
+  "brownmi02": {
+   "team": "BRK",
+   "g": 27,
+   "pts": "15.0",
+   "trb": "2.4",
+   "blk": "0.1"
+  },
+  "clownno01": {
+   "team": "BRK",
+   "g": 32,
+   "pts": "7.6",
+   "trb": "3.8",
+   "blk": "0.7"
+  },
+  "wolfda01": {
+   "team": "BRK",
+   "g": 27,
+   "pts": "8.7",
+   "trb": "5.6",
+   "blk": "0.4"
+  },
+  "demineg01": {
+   "team": "BRK",
+   "g": 25,
+   "pts": "11.3",
+   "trb": "2.1",
+   "blk": "0.3"
+  },
+  "elliske01": {
+   "team": "BRK",
+   "g": 29,
+   "pts": "4.5",
+   "trb": "1.7",
+   "blk": "0.4"
+  },
+  "wagnemo01": {
+   "team": "BRK",
+   "g": 23,
+   "pts": "8.0",
+   "trb": "3.0",
+   "blk": "0.1"
+  },
+  "traorno01": {
+   "team": "BRK",
+   "g": 14,
+   "pts": "12.9",
+   "trb": "1.6",
+   "blk": "0.4"
+  },
+  "johnsch06": {
+   "team": "BRK",
+   "g": 19,
+   "pts": "3.4",
+   "trb": "2.0",
+   "blk": "0.4"
+  },
+  "nelsogr02": {
+   "team": "BRK",
+   "g": 16,
+   "pts": "2.8",
+   "trb": "3.2",
+   "blk": "0.7"
+  },
+  "murphtr02": {
+   "team": "BRK/NOP",
+   "g": 23,
+   "pts": "17.0",
+   "trb": "4.6",
+   "blk": "0.3"
+  },
+  "mannte01": {
+   "team": "BRK/NOP",
+   "g": 15,
+   "pts": "1.5",
+   "trb": "0.7",
+   "blk": "0.1"
+  },
+  "poolejo01": {
+   "team": "BRK/NOP",
+   "g": 28,
+   "pts": "10.6",
+   "trb": "1.6",
+   "blk": "0.2"
+  },
+  "bilodty01": {
+   "team": "BRK",
+   "g": 7,
+   "pts": "6.4",
+   "trb": "2.9",
+   "blk": "0.3"
+  },
+  "minotjo01": {
+   "team": "BRK",
+   "g": 16,
+   "pts": "2.8",
+   "trb": "1.1",
+   "blk": "0.1"
+  },
+  "jeffejo01": {
+   "team": "BRK",
+   "g": 5,
+   "pts": "2.4",
+   "trb": "2.6",
+   "blk": "0.2"
+  },
+  "poweldr01": {
+   "team": "BRK",
+   "g": 5,
+   "pts": "2.0",
+   "trb": "0.8",
+   "blk": "0.0"
+  },
+  "sarafbe01": {
+   "team": "BRK",
+   "g": 2,
+   "pts": "3.0",
+   "trb": "1.5",
+   "blk": "0.5"
+  },
+  "reidna01": {
+   "team": "CHO",
+   "g": 30,
+   "pts": "17.7",
+   "trb": "8.7",
+   "blk": "0.6"
+  },
+  "millebr02": {
+   "team": "CHO",
+   "g": 29,
+   "pts": "20.0",
+   "trb": "4.7",
+   "blk": "0.6"
+  },
+  "diabamo01": {
+   "team": "CHO",
+   "g": 25,
+   "pts": "9.8",
+   "trb": "10.2",
+   "blk": "0.9"
+  },
+  "allengr01": {
+   "team": "CHO",
+   "g": 26,
+   "pts": "14.4",
+   "trb": "3.3",
+   "blk": "0.2"
+  },
+  "jamessi01": {
+   "team": "CHO",
+   "g": 30,
+   "pts": "4.8",
+   "trb": "3.0",
+   "blk": "0.0"
+  },
+  "kalkbry01": {
+   "team": "CHO",
+   "g": 30,
+   "pts": "5.1",
+   "trb": "5.4",
+   "blk": "1.2"
+  },
+  "whiteco01": {
+   "team": "CHO",
+   "g": 21,
+   "pts": "18.1",
+   "trb": "2.5",
+   "blk": "0.3"
+  },
+  "anderch02": {
+   "team": "CHO",
+   "g": 30,
+   "pts": "7.0",
+   "trb": "1.9",
+   "blk": "0.2"
+  },
+  "schrode01": {
+   "team": "CHO",
+   "g": 20,
+   "pts": "9.5",
+   "trb": "2.7",
+   "blk": "0.1"
+  },
+  "willigr01": {
+   "team": "CHO",
+   "g": 18,
+   "pts": "8.2",
+   "trb": "2.6",
+   "blk": "0.5"
+  },
+  "onealro01": {
+   "team": "CHO",
+   "g": 20,
+   "pts": "4.9",
+   "trb": "2.8",
+   "blk": "0.1"
+  },
+  "salauti01": {
+   "team": "CHO",
+   "g": 27,
+   "pts": "5.6",
+   "trb": "3.1",
+   "blk": "0.4"
+  },
+  "steinha02": {
+   "team": "CHO",
+   "g": 11,
+   "pts": "4.2",
+   "trb": "4.6",
+   "blk": "0.4"
+  },
+  "mcneeli01": {
+   "team": "CHO",
+   "g": 11,
+   "pts": "2.5",
+   "trb": "1.2",
+   "blk": "0.0"
+  },
+  "hallpj01": {
+   "team": "CHO",
+   "g": 2,
+   "pts": "0.0",
+   "trb": "1.0",
+   "blk": "0.5"
+  },
+  "knuepko01": {
+   "team": "CHO",
+   "g": 1,
+   "pts": "3.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "buzelma01": {
+   "team": "CHI",
+   "g": 31,
+   "pts": "15.6",
+   "trb": "4.8",
+   "blk": "1.1"
+  },
+  "giddejo01": {
+   "team": "CHI",
+   "g": 29,
+   "pts": "10.4",
+   "trb": "6.7",
+   "blk": "0.5"
+  },
+  "okorois01": {
+   "team": "CHI",
+   "g": 31,
+   "pts": "7.8",
+   "trb": "2.7",
+   "blk": "0.3"
+  },
+  "jonestr01": {
+   "team": "CHI",
+   "g": 31,
+   "pts": "12.6",
+   "trb": "2.5",
+   "blk": "0.2"
+  },
+  "powelno01": {
+   "team": "CHI",
+   "g": 21,
+   "pts": "21.2",
+   "trb": "2.4",
+   "blk": "0.2"
+  },
+  "smithja04": {
+   "team": "CHI",
+   "g": 24,
+   "pts": "12.8",
+   "trb": "7.5",
+   "blk": "0.9"
+  },
+  "hieldbu01": {
+   "team": "CHI",
+   "g": 29,
+   "pts": "10.6",
+   "trb": "3.2",
+   "blk": "0.2"
+  },
+  "claxtni01": {
+   "team": "CHI",
+   "g": 21,
+   "pts": "9.0",
+   "trb": "5.4",
+   "blk": "0.9"
+  },
+  "willipa01": {
+   "team": "CHI",
+   "g": 22,
+   "pts": "6.6",
+   "trb": "3.0",
+   "blk": "0.5"
+  },
+  "essenno01": {
+   "team": "CHI",
+   "g": 27,
+   "pts": "6.0",
+   "trb": "2.9",
+   "blk": "0.2"
+  },
+  "wilsoca01": {
+   "team": "CHI",
+   "g": 11,
+   "pts": "17.9",
+   "trb": "6.0",
+   "blk": "1.0"
+  },
+  "hawkijo01": {
+   "team": "CHI",
+   "g": 18,
+   "pts": "6.7",
+   "trb": "1.3",
+   "blk": "0.2"
+  },
+  "millele01": {
+   "team": "CHI",
+   "g": 18,
+   "pts": "6.1",
+   "trb": "3.3",
+   "blk": "0.5"
+  },
+  "colliza01": {
+   "team": "CHI",
+   "g": 19,
+   "pts": "3.8",
+   "trb": "2.5",
+   "blk": "0.3"
+  },
+  "selleja01": {
+   "team": "CHI",
+   "g": 9,
+   "pts": "6.6",
+   "trb": "0.9",
+   "blk": "0.1"
+  },
+  "swainda01": {
+   "team": "CHI",
+   "g": 10,
+   "pts": "3.3",
+   "trb": "1.1",
+   "blk": "0.1"
+  },
+  "awakato01": {
+   "team": "CHI",
+   "g": 5,
+   "pts": "2.8",
+   "trb": "4.6",
+   "blk": "0.8"
+  },
+  "peterdr01": {
+   "team": "CHI",
+   "g": 2,
+   "pts": "2.0",
+   "trb": "2.5",
+   "blk": "0.0"
+  },
+  "mitchdo01": {
+   "team": "CLE",
+   "g": 32,
+   "pts": "25.2",
+   "trb": "4.2",
+   "blk": "0.3"
+  },
+  "hardeja01": {
+   "team": "CLE",
+   "g": 31,
+   "pts": "19.7",
+   "trb": "4.5",
+   "blk": "0.5"
+  },
+  "allenja01": {
+   "team": "CLE",
+   "g": 30,
+   "pts": "12.9",
+   "trb": "8.4",
+   "blk": "1.2"
+  },
+  "watsope01": {
+   "team": "CLE",
+   "g": 28,
+   "pts": "11.3",
+   "trb": "4.2",
+   "blk": "1.3"
+  },
+  "mobleev01": {
+   "team": "CLE",
+   "g": 22,
+   "pts": "16.6",
+   "trb": "8.0",
+   "blk": "0.9"
+  },
+  "merrisa01": {
+   "team": "CLE",
+   "g": 27,
+   "pts": "9.1",
+   "trb": "3.0",
+   "blk": "0.3"
+  },
+  "thomame01": {
+   "team": "CLE",
+   "g": 28,
+   "pts": "10.8",
+   "trb": "2.5",
+   "blk": "0.2"
+  },
+  "proctty01": {
+   "team": "CLE",
+   "g": 28,
+   "pts": "6.8",
+   "trb": "2.4",
+   "blk": "0.1"
+  },
+  "hezonma01": {
+   "team": "CLE",
+   "g": 24,
+   "pts": "7.6",
+   "trb": "4.9",
+   "blk": "0.1"
+  },
+  "tysonja01": {
+   "team": "CLE",
+   "g": 17,
+   "pts": "6.6",
+   "trb": "3.1",
+   "blk": "0.3"
+  },
+  "bryanth01": {
+   "team": "CLE",
+   "g": 24,
+   "pts": "7.1",
+   "trb": "3.8",
+   "blk": "0.3"
+  },
+  "portecr01": {
+   "team": "CLE",
+   "g": 23,
+   "pts": "2.6",
+   "trb": "2.7",
+   "blk": "0.4"
+  },
+  "omierno01": {
+   "team": "CLE",
+   "g": 12,
+   "pts": "3.3",
+   "trb": "4.3",
+   "blk": "0.2"
+  },
+  "minixri01": {
+   "team": "CLE",
+   "g": 4,
+   "pts": "3.0",
+   "trb": "2.0",
+   "blk": "0.0"
+  },
+  "enarutr01": {
+   "team": "CLE",
+   "g": 3,
+   "pts": "2.3",
+   "trb": "1.7",
+   "blk": "0.0"
+  },
+  "austiza01": {
+   "team": "CLE",
+   "g": 4,
+   "pts": "2.8",
+   "trb": "0.0",
+   "blk": "0.3"
+  },
+  "diopkh01": {
+   "team": "CLE",
+   "g": 3,
+   "pts": "0.3",
+   "trb": "0.7",
+   "blk": "0.0"
+  },
+  "udehjer01": {
+   "team": "CLE",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "flaggco01": {
+   "team": "DAL",
+   "g": 29,
+   "pts": "27.6",
+   "trb": "6.9",
+   "blk": "1.0"
+  },
+  "gaffoda01": {
+   "team": "DAL",
+   "g": 30,
+   "pts": "10.5",
+   "trb": "6.4",
+   "blk": "1.4"
+  },
+  "risacza01": {
+   "team": "DAL",
+   "g": 30,
+   "pts": "9.6",
+   "trb": "4.3",
+   "blk": "0.9"
+  },
+  "washipj01": {
+   "team": "DAL",
+   "g": 22,
+   "pts": "14.0",
+   "trb": "6.7",
+   "blk": "0.9"
+  },
+  "irvinky01": {
+   "team": "DAL",
+   "g": 20,
+   "pts": "19.4",
+   "trb": "3.7",
+   "blk": "0.5"
+  },
+  "johnsmo01": {
+   "team": "DAL",
+   "g": 29,
+   "pts": "7.4",
+   "trb": "5.4",
+   "blk": "0.3"
+  },
+  "marshna01": {
+   "team": "DAL",
+   "g": 26,
+   "pts": "10.2",
+   "trb": "2.4",
+   "blk": "0.1"
+  },
+  "martica02": {
+   "team": "DAL",
+   "g": 23,
+   "pts": "8.0",
+   "trb": "3.4",
+   "blk": "0.3"
+  },
+  "claytwa01": {
+   "team": "DAL",
+   "g": 29,
+   "pts": "6.9",
+   "trb": "1.9",
+   "blk": "0.1"
+  },
+  "chrisma02": {
+   "team": "DAL",
+   "g": 27,
+   "pts": "6.7",
+   "trb": "2.3",
+   "blk": "0.3"
+  },
+  "aldamsa01": {
+   "team": "DAL",
+   "g": 21,
+   "pts": "7.6",
+   "trb": "3.6",
+   "blk": "0.2"
+  },
+  "sassema01": {
+   "team": "DAL",
+   "g": 17,
+   "pts": "3.6",
+   "trb": "0.8",
+   "blk": "0.1"
+  },
+  "cissemo01": {
+   "team": "DAL",
+   "g": 19,
+   "pts": "1.1",
+   "trb": "1.5",
+   "blk": "0.2"
+  },
+  "delarse01": {
+   "team": "DAL",
+   "g": 6,
+   "pts": "4.0",
+   "trb": "2.2",
+   "blk": "0.0"
+  },
+  "lawalto01": {
+   "team": "DAL",
+   "g": 8,
+   "pts": "1.4",
+   "trb": "1.1",
+   "blk": "0.0"
+  },
+  "howarje01": {
+   "team": "DAL",
+   "g": 8,
+   "pts": "1.9",
+   "trb": "0.1",
+   "blk": "0.0"
+  },
+  "jokicni01": {
+   "team": "DEN",
+   "g": 31,
+   "pts": "23.5",
+   "trb": "9.9",
+   "blk": "0.7"
+  },
+  "murraja01": {
+   "team": "DEN",
+   "g": 30,
+   "pts": "26.3",
+   "trb": "4.4",
+   "blk": "1.0"
+  },
+  "braunch01": {
+   "team": "DEN",
+   "g": 30,
+   "pts": "12.3",
+   "trb": "4.3",
+   "blk": "0.4"
+  },
+  "johnsca02": {
+   "team": "DEN",
+   "g": 28,
+   "pts": "11.5",
+   "trb": "3.4",
+   "blk": "0.2"
+  },
+  "gordoaa01": {
+   "team": "DEN/LAC",
+   "g": 27,
+   "pts": "10.6",
+   "trb": "5.1",
+   "blk": "0.5"
+  },
+  "derozde01": {
+   "team": "DEN",
+   "g": 26,
+   "pts": "9.8",
+   "trb": "2.3",
+   "blk": "0.2"
+  },
+  "brazitr01": {
+   "team": "DEN",
+   "g": 25,
+   "pts": "6.1",
+   "trb": "4.6",
+   "blk": "0.6"
+  },
+  "baglema01": {
+   "team": "DEN",
+   "g": 31,
+   "pts": "6.2",
+   "trb": "3.6",
+   "blk": "0.5"
+  },
+  "strawju01": {
+   "team": "DEN",
+   "g": 15,
+   "pts": "11.5",
+   "trb": "3.0",
+   "blk": "0.1"
+  },
+  "jonessp01": {
+   "team": "DEN",
+   "g": 13,
+   "pts": "3.4",
+   "trb": "2.0",
+   "blk": "0.5"
+  },
+  "jonesty01": {
+   "team": "DEN",
+   "g": 23,
+   "pts": "1.6",
+   "trb": "0.6",
+   "blk": "0.1"
+  },
+  "nembhry01": {
+   "team": "DEN",
+   "g": 16,
+   "pts": "3.6",
+   "trb": "0.9",
+   "blk": "0.1"
+  },
+  "hopkibr01": {
+   "team": "DEN",
+   "g": 12,
+   "pts": "4.2",
+   "trb": "3.0",
+   "blk": "0.0"
+  },
+  "dunnkr01": {
+   "team": "DEN/LAC",
+   "g": 31,
+   "pts": "5.9",
+   "trb": "3.7",
+   "blk": "0.4"
+  },
+  "jonesde02": {
+   "team": "DEN/LAC",
+   "g": 30,
+   "pts": "10.4",
+   "trb": "4.6",
+   "blk": "0.8"
+  },
+  "hachiru01": {
+   "team": "DEN/LAC",
+   "g": 25,
+   "pts": "14.1",
+   "trb": "6.1",
+   "blk": "0.2"
+  },
+  "diallal01": {
+   "team": "DEN",
+   "g": 13,
+   "pts": "1.6",
+   "trb": "0.8",
+   "blk": "0.2"
+  },
+  "whitmca01": {
+   "team": "DEN",
+   "g": 5,
+   "pts": "4.0",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "holmeda01": {
+   "team": "DEN",
+   "g": 9,
+   "pts": "0.8",
+   "trb": "0.6",
+   "blk": "0.0"
+  },
+  "nnajize01": {
+   "team": "DEN/LAC",
+   "g": 8,
+   "pts": "2.1",
+   "trb": "0.8",
+   "blk": "0.3"
+  },
+  "jenkida01": {
+   "team": "DET",
+   "g": 32,
+   "pts": "14.9",
+   "trb": "3.3",
+   "blk": "0.1"
+  },
+  "thompau01": {
+   "team": "DET",
+   "g": 31,
+   "pts": "11.3",
+   "trb": "8.5",
+   "blk": "1.1"
+  },
+  "huertke01": {
+   "team": "DET",
+   "g": 31,
+   "pts": "10.4",
+   "trb": "3.1",
+   "blk": "0.7"
+  },
+  "collijo01": {
+   "team": "DET",
+   "g": 31,
+   "pts": "12.2",
+   "trb": "5.3",
+   "blk": "0.9"
+  },
+  "robindu01": {
+   "team": "DET",
+   "g": 25,
+   "pts": "15.2",
+   "trb": "2.1",
+   "blk": "0.2"
+  },
+  "reedpa01": {
+   "team": "DET",
+   "g": 26,
+   "pts": "11.0",
+   "trb": "6.9",
+   "blk": "0.9"
+  },
+  "joeis01": {
+   "team": "DET",
+   "g": 21,
+   "pts": "14.5",
+   "trb": "2.3",
+   "blk": "0.2"
+  },
+  "cunnica01": {
+   "team": "DET",
+   "g": 15,
+   "pts": "24.2",
+   "trb": "5.1",
+   "blk": "0.9"
+  },
+  "hollaro01": {
+   "team": "DET",
+   "g": 29,
+   "pts": "7.2",
+   "trb": "3.5",
+   "blk": "0.5"
+  },
+  "greenja02": {
+   "team": "DET",
+   "g": 27,
+   "pts": "6.2",
+   "trb": "2.4",
+   "blk": "0.3"
+  },
+  "smithto05": {
+   "team": "DET",
+   "g": 19,
+   "pts": "3.3",
+   "trb": "3.9",
+   "blk": "0.5"
+  },
+  "okorieb01": {
+   "team": "DET",
+   "g": 15,
+   "pts": "6.5",
+   "trb": "0.7",
+   "blk": "0.1"
+  },
+  "laniech01": {
+   "team": "DET",
+   "g": 18,
+   "pts": "3.5",
+   "trb": "0.6",
+   "blk": "0.0"
+  },
+  "harklej01": {
+   "team": "DET",
+   "g": 13,
+   "pts": "3.2",
+   "trb": "1.2",
+   "blk": "0.2"
+  },
+  "durenja01": {
+   "team": "DET",
+   "g": 3,
+   "pts": "12.3",
+   "trb": "7.0",
+   "blk": "1.0"
+  },
+  "jonesis01": {
+   "team": "DET",
+   "g": 9,
+   "pts": "1.1",
+   "trb": "1.0",
+   "blk": "0.2"
+  },
+  "princta02": {
+   "team": "DET",
+   "g": 3,
+   "pts": "2.0",
+   "trb": "0.7",
+   "blk": "0.0"
+  },
+  "lendeya01": {
+   "team": "GSW",
+   "g": 33,
+   "pts": "18.4",
+   "trb": "7.2",
+   "blk": "0.7"
+  },
+  "podzibr01": {
+   "team": "GSW",
+   "g": 31,
+   "pts": "17.0",
+   "trb": "4.6",
+   "blk": "0.3"
+  },
+  "santogu01": {
+   "team": "GSW",
+   "g": 30,
+   "pts": "8.7",
+   "trb": "3.9",
+   "blk": "0.4"
+  },
+  "greendr01": {
+   "team": "GSW",
+   "g": 24,
+   "pts": "4.3",
+   "trb": "4.5",
+   "blk": "0.7"
+  },
+  "niangge01": {
+   "team": "GSW",
+   "g": 33,
+   "pts": "6.5",
+   "trb": "2.5",
+   "blk": "0.1"
+  },
+  "bassech01": {
+   "team": "GSW",
+   "g": 31,
+   "pts": "9.1",
+   "trb": "6.7",
+   "blk": "0.8"
+  },
+  "meltode01": {
+   "team": "GSW",
+   "g": 24,
+   "pts": "10.0",
+   "trb": "3.8",
+   "blk": "0.6"
+  },
+  "curryst01": {
+   "team": "GSW",
+   "g": 19,
+   "pts": "28.4",
+   "trb": "4.1",
+   "blk": "0.4"
+  },
+  "richawi02": {
+   "team": "GSW",
+   "g": 30,
+   "pts": "5.5",
+   "trb": "2.3",
+   "blk": "0.3"
+  },
+  "horfoal01": {
+   "team": "GSW",
+   "g": 28,
+   "pts": "4.3",
+   "trb": "3.7",
+   "blk": "0.9"
+  },
+  "paytoga02": {
+   "team": "GSW",
+   "g": 30,
+   "pts": "5.2",
+   "trb": "2.6",
+   "blk": "0.1"
+  },
+  "willibr03": {
+   "team": "GSW",
+   "g": 26,
+   "pts": "11.6",
+   "trb": "2.2",
+   "blk": "0.3"
+  },
+  "cryerlj01": {
+   "team": "GSW",
+   "g": 19,
+   "pts": "5.9",
+   "trb": "0.7",
+   "blk": "0.0"
+  },
+  "ikegr01": {
+   "team": "GSW",
+   "g": 18,
+   "pts": "3.7",
+   "trb": "2.2",
+   "blk": "0.3"
+  },
+  "leonsma01": {
+   "team": "GSW",
+   "g": 16,
+   "pts": "1.2",
+   "trb": "1.4",
+   "blk": "0.4"
+  },
+  "duranke01": {
+   "team": "HOU",
+   "g": 31,
+   "pts": "21.5",
+   "trb": "4.8",
+   "blk": "0.7"
+  },
+  "thompam01": {
+   "team": "HOU",
+   "g": 30,
+   "pts": "16.6",
+   "trb": "7.0",
+   "blk": "0.6"
+  },
+  "smithja05": {
+   "team": "HOU",
+   "g": 30,
+   "pts": "15.0",
+   "trb": "6.3",
+   "blk": "0.8"
+  },
+  "sengual01": {
+   "team": "HOU",
+   "g": 28,
+   "pts": "23.0",
+   "trb": "9.2",
+   "blk": "0.8"
+  },
+  "vanvlfr01": {
+   "team": "HOU",
+   "g": 26,
+   "pts": "12.1",
+   "trb": "2.6",
+   "blk": "0.4"
+  },
+  "easonta01": {
+   "team": "HOU",
+   "g": 31,
+   "pts": "10.8",
+   "trb": "5.8",
+   "blk": "1.0"
+  },
+  "smartma01": {
+   "team": "HOU",
+   "g": 25,
+   "pts": "7.3",
+   "trb": "2.7",
+   "blk": "0.4"
+  },
+  "sheppre01": {
+   "team": "HOU",
+   "g": 28,
+   "pts": "8.7",
+   "trb": "1.7",
+   "blk": "0.3"
+  },
+  "bogdabo01": {
+   "team": "HOU",
+   "g": 27,
+   "pts": "4.3",
+   "trb": "1.2",
+   "blk": "0.1"
+  },
+  "adamsst01": {
+   "team": "HOU",
+   "g": 13,
+   "pts": "3.6",
+   "trb": "4.9",
+   "blk": "0.3"
+  },
+  "capelca01": {
+   "team": "HOU",
+   "g": 13,
+   "pts": "2.5",
+   "trb": "4.5",
+   "blk": "0.7"
+  },
+  "crawfis01": {
+   "team": "HOU",
+   "g": 20,
+   "pts": "1.6",
+   "trb": "1.1",
+   "blk": "0.1"
+  },
+  "tshieos01": {
+   "team": "HOU",
+   "g": 13,
+   "pts": "2.4",
+   "trb": "2.8",
+   "blk": "0.3"
+  },
+  "tateja01": {
+   "team": "HOU",
+   "g": 18,
+   "pts": "0.8",
+   "trb": "1.1",
+   "blk": "0.0"
+  },
+  "thornbr01": {
+   "team": "HOU",
+   "g": 16,
+   "pts": "2.5",
+   "trb": "0.1",
+   "blk": "0.1"
+  },
+  "copelqu01": {
+   "team": "HOU",
+   "g": 1,
+   "pts": "3.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "phillju01": {
+   "team": "HOU",
+   "g": 1,
+   "pts": "3.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "siakapa01": {
+   "team": "IND",
+   "g": 30,
+   "pts": "21.9",
+   "trb": "5.4",
+   "blk": "0.4"
+  },
+  "nembhan01": {
+   "team": "IND",
+   "g": 28,
+   "pts": "12.5",
+   "trb": "2.7",
+   "blk": "0.1"
+  },
+  "nesmiaa01": {
+   "team": "IND",
+   "g": 28,
+   "pts": "13.6",
+   "trb": "3.4",
+   "blk": "0.3"
+  },
+  "oubreke01": {
+   "team": "IND",
+   "g": 30,
+   "pts": "13.2",
+   "trb": "3.7",
+   "blk": "1.0"
+  },
+  "zubaciv01": {
+   "team": "IND",
+   "g": 27,
+   "pts": "12.0",
+   "trb": "10.3",
+   "blk": "0.4"
+  },
+  "toppiob01": {
+   "team": "IND",
+   "g": 29,
+   "pts": "11.7",
+   "trb": "4.0",
+   "blk": "0.2"
+  },
+  "jacksqu01": {
+   "team": "IND",
+   "g": 21,
+   "pts": "9.1",
+   "trb": "3.2",
+   "blk": "0.2"
+  },
+  "slawsja01": {
+   "team": "IND",
+   "g": 29,
+   "pts": "4.5",
+   "trb": "3.5",
+   "blk": "0.7"
+  },
+  "walkeja02": {
+   "team": "IND",
+   "g": 24,
+   "pts": "5.4",
+   "trb": "4.0",
+   "blk": "0.3"
+  },
+  "nancela02": {
+   "team": "IND",
+   "g": 29,
+   "pts": "4.4",
+   "trb": "2.3",
+   "blk": "0.2"
+  },
+  "huffja01": {
+   "team": "IND",
+   "g": 25,
+   "pts": "6.7",
+   "trb": "2.6",
+   "blk": "0.5"
+  },
+  "mccontj01": {
+   "team": "IND",
+   "g": 18,
+   "pts": "7.4",
+   "trb": "2.3",
+   "blk": "0.2"
+  },
+  "smithbr01": {
+   "team": "IND",
+   "g": 18,
+   "pts": "3.9",
+   "trb": "1.5",
+   "blk": "0.2"
+  },
+  "halibty01": {
+   "team": "IND",
+   "g": 8,
+   "pts": "19.9",
+   "trb": "3.4",
+   "blk": "0.8"
+  },
+  "brownko01": {
+   "team": "IND",
+   "g": 11,
+   "pts": "3.5",
+   "trb": "1.8",
+   "blk": "0.0"
+  },
+  "weslebl01": {
+   "team": "IND/LAC",
+   "g": 7,
+   "pts": "3.0",
+   "trb": "2.0",
+   "blk": "0.3"
+  },
+  "furphjo01": {
+   "team": "IND",
+   "g": 4,
+   "pts": "3.8",
+   "trb": "2.8",
+   "blk": "0.0"
+  },
+  "sheppbe01": {
+   "team": "IND",
+   "g": 1,
+   "pts": "3.0",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "garlada01": {
+   "team": "LAC",
+   "g": 28,
+   "pts": "18.9",
+   "trb": "2.0",
+   "blk": "0.2"
+  },
+  "lopezbr01": {
+   "team": "LAC",
+   "g": 31,
+   "pts": "13.5",
+   "trb": "5.0",
+   "blk": "0.9"
+  },
+  "wagleke01": {
+   "team": "LAC",
+   "g": 30,
+   "pts": "11.3",
+   "trb": "3.5",
+   "blk": "0.1"
+  },
+  "strusma01": {
+   "team": "LAC",
+   "g": 25,
+   "pts": "8.4",
+   "trb": "4.6",
+   "blk": "0.0"
+  },
+  "sandeko01": {
+   "team": "LAC",
+   "g": 30,
+   "pts": "7.0",
+   "trb": "2.2",
+   "blk": "0.1"
+  },
+  "jacksis01": {
+   "team": "LAC",
+   "g": 26,
+   "pts": "7.1",
+   "trb": "4.5",
+   "blk": "0.8"
+  },
+  "ingrabr01": {
+   "team": "LAC",
+   "g": 14,
+   "pts": "16.1",
+   "trb": "4.4",
+   "blk": "0.5"
+  },
+  "dickgr01": {
+   "team": "LAC",
+   "g": 24,
+   "pts": "6.5",
+   "trb": "3.3",
+   "blk": "0.1"
+  },
+  "milleba01": {
+   "team": "LAC",
+   "g": 25,
+   "pts": "5.2",
+   "trb": "2.9",
+   "blk": "0.7"
+  },
+  "konanya01": {
+   "team": "LAC",
+   "g": 10,
+   "pts": "5.9",
+   "trb": "3.9",
+   "blk": "0.8"
+  },
+  "pickeja02": {
+   "team": "LAC",
+   "g": 11,
+   "pts": "3.8",
+   "trb": "1.0",
+   "blk": "0.1"
+  },
+  "chrisca02": {
+   "team": "LAC",
+   "g": 14,
+   "pts": "2.9",
+   "trb": "0.7",
+   "blk": "0.1"
+  },
+  "martini01": {
+   "team": "LAC",
+   "g": 11,
+   "pts": "3.2",
+   "trb": "1.6",
+   "blk": "0.1"
+  },
+  "kesslwa01": {
+   "team": "LAL",
+   "g": 31,
+   "pts": "12.0",
+   "trb": "11.3",
+   "blk": "2.4"
+  },
+  "reaveau01": {
+   "team": "LAL",
+   "g": 26,
+   "pts": "25.7",
+   "trb": "4.1",
+   "blk": "0.2"
+  },
+  "doncilu01": {
+   "team": "LAL",
+   "g": 25,
+   "pts": "36.0",
+   "trb": "6.5",
+   "blk": "0.5"
+  },
+  "grimequ01": {
+   "team": "LAL",
+   "g": 30,
+   "pts": "12.9",
+   "trb": "3.0",
+   "blk": "0.2"
+  },
+  "laravja01": {
+   "team": "LAL",
+   "g": 31,
+   "pts": "6.9",
+   "trb": "4.3",
+   "blk": "0.5"
+  },
+  "thybuma01": {
+   "team": "LAL",
+   "g": 31,
+   "pts": "6.5",
+   "trb": "2.4",
+   "blk": "0.8"
+  },
+  "mamuksa01": {
+   "team": "LAL",
+   "g": 32,
+   "pts": "7.9",
+   "trb": "3.9",
+   "blk": "0.5"
+  },
+  "willizi02": {
+   "team": "LAL",
+   "g": 29,
+   "pts": "8.6",
+   "trb": "2.7",
+   "blk": "0.2"
+  },
+  "sextoco01": {
+   "team": "LAL",
+   "g": 31,
+   "pts": "10.2",
+   "trb": "1.8",
+   "blk": "0.2"
+  },
+  "vandeja01": {
+   "team": "LAL",
+   "g": 23,
+   "pts": "1.4",
+   "trb": "3.7",
+   "blk": "0.3"
+  },
+  "thierad01": {
+   "team": "LAL",
+   "g": 15,
+   "pts": "2.4",
+   "trb": "1.8",
+   "blk": "0.7"
+  },
+  "carrca01": {
+   "team": "LAL",
+   "g": 11,
+   "pts": "3.4",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "looneke01": {
+   "team": "LAL",
+   "g": 8,
+   "pts": "1.8",
+   "trb": "2.6",
+   "blk": "0.0"
+  },
+  "coopeca02": {
+   "team": "LAL/MEM",
+   "g": 5,
+   "pts": "2.0",
+   "trb": "3.2",
+   "blk": "0.0"
+  },
+  "hardyja02": {
+   "team": "LAL",
+   "g": 10,
+   "pts": "1.7",
+   "trb": "0.4",
+   "blk": "0.0"
+  },
+  "jamesbr02": {
+   "team": "LAL",
+   "g": 9,
+   "pts": "1.7",
+   "trb": "0.1",
+   "blk": "0.1"
+  },
+  "manonch01": {
+   "team": "LAL",
+   "g": 2,
+   "pts": "1.0",
+   "trb": "0.5",
+   "blk": "0.0"
+  },
+  "loverla01": {
+   "team": "LAL/MEM",
+   "g": 7,
+   "pts": "1.0",
+   "trb": "1.4",
+   "blk": "0.3"
+  },
+  "cowarce01": {
+   "team": "MEM",
+   "g": 33,
+   "pts": "17.8",
+   "trb": "7.7",
+   "blk": "0.4"
+  },
+  "spencca01": {
+   "team": "MEM",
+   "g": 34,
+   "pts": "14.2",
+   "trb": "3.3",
+   "blk": "0.2"
+  },
+  "wellsja01": {
+   "team": "MEM",
+   "g": 34,
+   "pts": "9.9",
+   "trb": "3.4",
+   "blk": "0.1"
+  },
+  "murrakr01": {
+   "team": "MEM",
+   "g": 29,
+   "pts": "4.5",
+   "trb": "3.2",
+   "blk": "0.5"
+  },
+  "boozeca02": {
+   "team": "MEM",
+   "g": 20,
+   "pts": "15.5",
+   "trb": "8.3",
+   "blk": "0.7"
+  },
+  "edeyza01": {
+   "team": "MEM",
+   "g": 28,
+   "pts": "9.0",
+   "trb": "7.0",
+   "blk": "1.2"
+  },
+  "jeromty01": {
+   "team": "MEM",
+   "g": 19,
+   "pts": "21.9",
+   "trb": "3.4",
+   "blk": "0.2"
+  },
+  "grantje01": {
+   "team": "MEM",
+   "g": 24,
+   "pts": "10.5",
+   "trb": "2.0",
+   "blk": "0.8"
+  },
+  "stewais01": {
+   "team": "MEM",
+   "g": 28,
+   "pts": "10.3",
+   "trb": "4.4",
+   "blk": "1.1"
+  },
+  "hendrta01": {
+   "team": "MEM",
+   "g": 29,
+   "pts": "8.5",
+   "trb": "3.4",
+   "blk": "0.3"
+  },
+  "smallja01": {
+   "team": "MEM",
+   "g": 26,
+   "pts": "8.3",
+   "trb": "2.7",
+   "blk": "0.1"
+  },
+  "prospol01": {
+   "team": "MEM",
+   "g": 23,
+   "pts": "4.7",
+   "trb": "1.8",
+   "blk": "0.0"
+  },
+  "pippesc02": {
+   "team": "MEM",
+   "g": 15,
+   "pts": "7.8",
+   "trb": "2.1",
+   "blk": "0.1"
+  },
+  "mashaja01": {
+   "team": "MEM",
+   "g": 20,
+   "pts": "1.1",
+   "trb": "1.6",
+   "blk": "0.3"
+  },
+  "jacksgg01": {
+   "team": "MEM",
+   "g": 12,
+   "pts": "6.7",
+   "trb": "3.0",
+   "blk": "0.4"
+  },
+  "postqu01": {
+   "team": "MEM",
+   "g": 17,
+   "pts": "3.5",
+   "trb": "2.1",
+   "blk": "0.1"
+  },
+  "lopezka01": {
+   "team": "MEM",
+   "g": 7,
+   "pts": "1.3",
+   "trb": "0.9",
+   "blk": "0.3"
+  },
+  "mitchda01": {
+   "team": "MIA",
+   "g": 31,
+   "pts": "14.8",
+   "trb": "2.5",
+   "blk": "0.5"
+  },
+  "adebaba01": {
+   "team": "MIA",
+   "g": 32,
+   "pts": "19.4",
+   "trb": "8.6",
+   "blk": "0.7"
+  },
+  "antetgi01": {
+   "team": "MIA",
+   "g": 30,
+   "pts": "27.2",
+   "trb": "12.3",
+   "blk": "1.3"
+  },
+  "larsspe01": {
+   "team": "MIA",
+   "g": 28,
+   "pts": "11.0",
+   "trb": "3.2",
+   "blk": "0.1"
+  },
+  "thompkl01": {
+   "team": "MIA",
+   "g": 31,
+   "pts": "13.9",
+   "trb": "2.0",
+   "blk": "0.7"
+  },
+  "wiggian01": {
+   "team": "MIA",
+   "g": 30,
+   "pts": "8.3",
+   "trb": "2.6",
+   "blk": "0.6"
+  },
+  "conwery01": {
+   "team": "MIA",
+   "g": 30,
+   "pts": "8.1",
+   "trb": "1.7",
+   "blk": "0.1"
+  },
+  "portibo01": {
+   "team": "MIA",
+   "g": 32,
+   "pts": "7.3",
+   "trb": "5.3",
+   "blk": "0.4"
+  },
+  "jovicni01": {
+   "team": "MIA",
+   "g": 23,
+   "pts": "5.5",
+   "trb": "2.6",
+   "blk": "0.4"
+  },
+  "gardnmy01": {
+   "team": "MIA",
+   "g": 22,
+   "pts": "3.3",
+   "trb": "2.1",
+   "blk": "0.3"
+  },
+  "hardati02": {
+   "team": "MIA",
+   "g": 17,
+   "pts": "5.3",
+   "trb": "1.5",
+   "blk": "0.2"
+  },
+  "smithdr01": {
+   "team": "MIA",
+   "g": 16,
+   "pts": "2.2",
+   "trb": "1.4",
+   "blk": "0.1"
+  },
+  "fontesi01": {
+   "team": "MIA",
+   "g": 16,
+   "pts": "3.5",
+   "trb": "1.6",
+   "blk": "0.3"
+  },
+  "richani01": {
+   "team": "MIA",
+   "g": 12,
+   "pts": "1.6",
+   "trb": "0.8",
+   "blk": "0.2"
+  },
+  "johnske10": {
+   "team": "MIA",
+   "g": 3,
+   "pts": "0.0",
+   "trb": "1.3",
+   "blk": "0.0"
+  },
+  "donaltr01": {
+   "team": "MIA",
+   "g": 4,
+   "pts": "0.5",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "herroty01": {
+   "team": "MIL",
+   "g": 27,
+   "pts": "20.6",
+   "trb": "4.1",
+   "blk": "0.2"
+  },
+  "burribr01": {
+   "team": "MIL",
+   "g": 33,
+   "pts": "12.5",
+   "trb": "5.5",
+   "blk": "0.2"
+  },
+  "rolliry01": {
+   "team": "MIL",
+   "g": 31,
+   "pts": "12.7",
+   "trb": "4.2",
+   "blk": "0.3"
+  },
+  "wareke01": {
+   "team": "MIL",
+   "g": 33,
+   "pts": "11.8",
+   "trb": "8.2",
+   "blk": "1.2"
+  },
+  "kuzmaky01": {
+   "team": "MIL",
+   "g": 26,
+   "pts": "13.1",
+   "trb": "5.0",
+   "blk": "0.4"
+  },
+  "jaqueja01": {
+   "team": "MIL",
+   "g": 24,
+   "pts": "14.8",
+   "trb": "5.0",
+   "blk": "0.1"
+  },
+  "greenaj01": {
+   "team": "MIL",
+   "g": 32,
+   "pts": "6.7",
+   "trb": "1.8",
+   "blk": "0.1"
+  },
+  "amentna01": {
+   "team": "MIL",
+   "g": 27,
+   "pts": "7.0",
+   "trb": "3.1",
+   "blk": "0.2"
+  },
+  "turnemy01": {
+   "team": "MIL",
+   "g": 19,
+   "pts": "7.9",
+   "trb": "6.4",
+   "blk": "2.3"
+  },
+  "diengou01": {
+   "team": "MIL",
+   "g": 22,
+   "pts": "5.9",
+   "trb": "2.7",
+   "blk": "0.3"
+  },
+  "jakucka01": {
+   "team": "MIL",
+   "g": 22,
+   "pts": "8.3",
+   "trb": "2.6",
+   "blk": "0.0"
+  },
+  "nancepe01": {
+   "team": "MIL",
+   "g": 16,
+   "pts": "5.6",
+   "trb": "2.6",
+   "blk": "0.3"
+  },
+  "simsje01": {
+   "team": "MIL",
+   "g": 19,
+   "pts": "1.7",
+   "trb": "2.2",
+   "blk": "0.1"
+  },
+  "trentga02": {
+   "team": "MIL/POR",
+   "g": 16,
+   "pts": "6.7",
+   "trb": "0.9",
+   "blk": "0.0"
+  },
+  "leverca01": {
+   "team": "MIL",
+   "g": 11,
+   "pts": "2.6",
+   "trb": "1.5",
+   "blk": "0.2"
+  },
+  "markobo01": {
+   "team": "MIL",
+   "g": 6,
+   "pts": "0.7",
+   "trb": "1.5",
+   "blk": "0.0"
+  },
+  "ryanco01": {
+   "team": "MIL",
+   "g": 5,
+   "pts": "3.6",
+   "trb": "0.8",
+   "blk": "0.0"
+  },
+  "joneska03": {
+   "team": "MIL",
+   "g": 1,
+   "pts": "2.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "mcdanja02": {
+   "team": "MIN",
+   "g": 33,
+   "pts": "17.6",
+   "trb": "6.4",
+   "blk": "0.8"
+  },
+  "dosunay01": {
+   "team": "MIN",
+   "g": 34,
+   "pts": "17.6",
+   "trb": "4.3",
+   "blk": "0.6"
+  },
+  "goberru01": {
+   "team": "MIN",
+   "g": 32,
+   "pts": "9.9",
+   "trb": "10.9",
+   "blk": "1.0"
+  },
+  "kuminjo01": {
+   "team": "MIN",
+   "g": 31,
+   "pts": "14.3",
+   "trb": "5.5",
+   "blk": "0.6"
+  },
+  "ballla01": {
+   "team": "MIN",
+   "g": 27,
+   "pts": "18.8",
+   "trb": "4.4",
+   "blk": "0.1"
+  },
+  "lylestr01": {
+   "team": "MIN",
+   "g": 34,
+   "pts": "7.4",
+   "trb": "4.9",
+   "blk": "0.4"
+  },
+  "shannte01": {
+   "team": "MIN",
+   "g": 23,
+   "pts": "13.7",
+   "trb": "3.0",
+   "blk": "0.0"
+  },
+  "hylanbo01": {
+   "team": "MIN",
+   "g": 29,
+   "pts": "12.9",
+   "trb": "2.2",
+   "blk": "0.3"
+  },
+  "berinjo01": {
+   "team": "MIN",
+   "g": 25,
+   "pts": "5.3",
+   "trb": "6.2",
+   "blk": "1.4"
+  },
+  "clarkja02": {
+   "team": "MIN",
+   "g": 17,
+   "pts": "4.2",
+   "trb": "2.1",
+   "blk": "0.1"
+  },
+  "pullizy01": {
+   "team": "MIN",
+   "g": 19,
+   "pts": "5.2",
+   "trb": "1.4",
+   "blk": "0.1"
+  },
+  "edwaran01": {
+   "team": "MIN",
+   "g": 4,
+   "pts": "33.3",
+   "trb": "4.8",
+   "blk": "0.8"
+  },
+  "willico04": {
+   "team": "MIN",
+   "g": 16,
+   "pts": "1.3",
+   "trb": "0.9",
+   "blk": "0.2"
+  },
+  "broomjo01": {
+   "team": "MIN",
+   "g": 10,
+   "pts": "2.5",
+   "trb": "2.2",
+   "blk": "0.3"
+  },
+  "evansis01": {
+   "team": "MIN",
+   "g": 11,
+   "pts": "1.3",
+   "trb": "0.7",
+   "blk": "0.2"
+  },
+  "divindo01": {
+   "team": "MIN",
+   "g": 2,
+   "pts": "10.5",
+   "trb": "2.5",
+   "blk": "1.0"
+  },
+  "zikarro01": {
+   "team": "MIN",
+   "g": 2,
+   "pts": "0.0",
+   "trb": "0.5",
+   "blk": "0.0"
+  },
+  "fearsje01": {
+   "team": "NOP",
+   "g": 34,
+   "pts": "15.1",
+   "trb": "4.5",
+   "blk": "0.5"
+  },
+  "willizi01": {
+   "team": "NOP",
+   "g": 30,
+   "pts": "22.3",
+   "trb": "5.4",
+   "blk": "0.9"
+  },
+  "beysa01": {
+   "team": "NOP",
+   "g": 34,
+   "pts": "14.3",
+   "trb": "4.4",
+   "blk": "0.3"
+  },
+  "joneshe01": {
+   "team": "NOP",
+   "g": 32,
+   "pts": "5.5",
+   "trb": "2.6",
+   "blk": "0.4"
+  },
+  "queende01": {
+   "team": "NOP",
+   "g": 34,
+   "pts": "10.9",
+   "trb": "7.0",
+   "blk": "1.0"
+  },
+  "missiyv01": {
+   "team": "NOP",
+   "g": 22,
+   "pts": "5.3",
+   "trb": "7.3",
+   "blk": "1.1"
+  },
+  "watfotr01": {
+   "team": "NOP",
+   "g": 20,
+   "pts": "5.4",
+   "trb": "3.4",
+   "blk": "0.4"
+  },
+  "greenja05": {
+   "team": "NOP/PHO",
+   "g": 31,
+   "pts": "14.0",
+   "trb": "3.4",
+   "blk": "0.4"
+  },
+  "matkoka01": {
+   "team": "NOP",
+   "g": 21,
+   "pts": "5.4",
+   "trb": "3.3",
+   "blk": "0.4"
+  },
+  "mcgowbr01": {
+   "team": "NOP",
+   "g": 20,
+   "pts": "6.0",
+   "trb": "1.6",
+   "blk": "0.3"
+  },
+  "murrade01": {
+   "team": "NOP/PHO",
+   "g": 19,
+   "pts": "12.4",
+   "trb": "3.7",
+   "blk": "0.3"
+  },
+  "mathube01": {
+   "team": "NOP",
+   "g": 14,
+   "pts": "5.1",
+   "trb": "1.6",
+   "blk": "0.1"
+  },
+  "jordade01": {
+   "team": "NOP",
+   "g": 11,
+   "pts": "2.9",
+   "trb": "4.6",
+   "blk": "0.3"
+  },
+  "pierrja01": {
+   "team": "NOP",
+   "g": 7,
+   "pts": "6.1",
+   "trb": "2.4",
+   "blk": "0.1"
+  },
+  "johnsaj01": {
+   "team": "NOP",
+   "g": 7,
+   "pts": "1.0",
+   "trb": "0.4",
+   "blk": "0.1"
+  },
+  "reeseju01": {
+   "team": "NOP",
+   "g": 6,
+   "pts": "1.0",
+   "trb": "1.0",
+   "blk": "0.3"
+  },
+  "diama01": {
+   "team": "NOP",
+   "g": 2,
+   "pts": "2.0",
+   "trb": "0.5",
+   "blk": "0.5"
+  },
+  "brunsja01": {
+   "team": "NYK",
+   "g": 31,
+   "pts": "25.7",
+   "trb": "3.0",
+   "blk": "0.3"
+  },
+  "townska01": {
+   "team": "NYK",
+   "g": 30,
+   "pts": "21.2",
+   "trb": "13.4",
+   "blk": "0.8"
+  },
+  "bridgmi01": {
+   "team": "NYK",
+   "g": 32,
+   "pts": "11.9",
+   "trb": "3.6",
+   "blk": "0.6"
+  },
+  "hartjo01": {
+   "team": "NYK",
+   "g": 27,
+   "pts": "8.3",
+   "trb": "6.8",
+   "blk": "0.2"
+  },
+  "anunoog01": {
+   "team": "NYK",
+   "g": 26,
+   "pts": "15.7",
+   "trb": "5.4",
+   "blk": "0.9"
+  },
+  "shamela01": {
+   "team": "NYK",
+   "g": 28,
+   "pts": "11.4",
+   "trb": "2.4",
+   "blk": "0.1"
+  },
+  "mcbrimi01": {
+   "team": "NYK",
+   "g": 21,
+   "pts": "6.7",
+   "trb": "1.8",
+   "blk": "0.3"
+  },
+  "kolekty01": {
+   "team": "NYK",
+   "g": 27,
+   "pts": "3.8",
+   "trb": "1.6",
+   "blk": "0.1"
+  },
+  "alvarjo01": {
+   "team": "NYK",
+   "g": 24,
+   "pts": "4.8",
+   "trb": "1.2",
+   "blk": "0.2"
+  },
+  "drumman01": {
+   "team": "NYK",
+   "g": 22,
+   "pts": "3.4",
+   "trb": "6.6",
+   "blk": "0.7"
+  },
+  "wisemja01": {
+   "team": "NYK",
+   "g": 21,
+   "pts": "3.3",
+   "trb": "3.8",
+   "blk": "0.6"
+  },
+  "diawamo01": {
+   "team": "NYK",
+   "g": 16,
+   "pts": "3.1",
+   "trb": "1.9",
+   "blk": "0.3"
+  },
+  "dadiepa01": {
+   "team": "NYK",
+   "g": 17,
+   "pts": "3.6",
+   "trb": "0.8",
+   "blk": "0.1"
+  },
+  "clarkjo01": {
+   "team": "NYK",
+   "g": 15,
+   "pts": "4.7",
+   "trb": "1.6",
+   "blk": "0.1"
+  },
+  "knechda01": {
+   "team": "NYK",
+   "g": 10,
+   "pts": "2.6",
+   "trb": "1.4",
+   "blk": "0.2"
+  },
+  "nickety01": {
+   "team": "NYK",
+   "g": 4,
+   "pts": "1.3",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "akinsja01": {
+   "team": "NYK",
+   "g": 3,
+   "pts": "0.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "gilgesh01": {
+   "team": "OKC",
+   "g": 30,
+   "pts": "30.7",
+   "trb": "4.1",
+   "blk": "1.0"
+  },
+  "mccaija01": {
+   "team": "OKC",
+   "g": 32,
+   "pts": "16.4",
+   "trb": "3.1",
+   "blk": "0.2"
+  },
+  "harteis01": {
+   "team": "OKC",
+   "g": 29,
+   "pts": "8.6",
+   "trb": "11.0",
+   "blk": "0.6"
+  },
+  "willike04": {
+   "team": "OKC",
+   "g": 32,
+   "pts": "8.7",
+   "trb": "4.1",
+   "blk": "0.3"
+  },
+  "mitchaj01": {
+   "team": "OKC",
+   "g": 25,
+   "pts": "17.2",
+   "trb": "3.5",
+   "blk": "0.3"
+  },
+  "stirtbe01": {
+   "team": "OKC",
+   "g": 32,
+   "pts": "8.8",
+   "trb": "2.0",
+   "blk": "0.2"
+  },
+  "maraad01": {
+   "team": "OKC",
+   "g": 27,
+   "pts": "11.8",
+   "trb": "7.7",
+   "blk": "1.8"
+  },
+  "carusal01": {
+   "team": "OKC",
+   "g": 21,
+   "pts": "8.8",
+   "trb": "3.5",
+   "blk": "0.6"
+  },
+  "peavymi01": {
+   "team": "OKC",
+   "g": 21,
+   "pts": "3.4",
+   "trb": "3.6",
+   "blk": "0.2"
+  },
+  "cliffni01": {
+   "team": "OKC/SAC",
+   "g": 29,
+   "pts": "3.7",
+   "trb": "2.1",
+   "blk": "0.1"
+  },
+  "dixjo01": {
+   "team": "OKC",
+   "g": 16,
+   "pts": "2.5",
+   "trb": "1.9",
+   "blk": "0.1"
+  },
+  "willija07": {
+   "team": "OKC",
+   "g": 12,
+   "pts": "2.8",
+   "trb": "4.0",
+   "blk": "0.2"
+  },
+  "topicni01": {
+   "team": "OKC",
+   "g": 12,
+   "pts": "5.8",
+   "trb": "1.9",
+   "blk": "0.0"
+  },
+  "barnhbr01": {
+   "team": "OKC",
+   "g": 20,
+   "pts": "1.9",
+   "trb": "1.4",
+   "blk": "0.1"
+  },
+  "willija06": {
+   "team": "OKC",
+   "g": 3,
+   "pts": "13.7",
+   "trb": "4.7",
+   "blk": "0.7"
+  },
+  "holmgch01": {
+   "team": "OKC",
+   "g": 3,
+   "pts": "12.0",
+   "trb": "9.3",
+   "blk": "3.0"
+  },
+  "wallaca01": {
+   "team": "OKC",
+   "g": 3,
+   "pts": "6.3",
+   "trb": "2.7",
+   "blk": "0.0"
+  },
+  "terryda01": {
+   "team": "OKC",
+   "g": 2,
+   "pts": "1.0",
+   "trb": "3.0",
+   "blk": "0.0"
+  },
+  "banede01": {
+   "team": "ORL",
+   "g": 30,
+   "pts": "19.8",
+   "trb": "3.4",
+   "blk": "0.5"
+  },
+  "cartewe01": {
+   "team": "ORL",
+   "g": 30,
+   "pts": "11.8",
+   "trb": "8.6",
+   "blk": "0.8"
+  },
+  "dasiltr01": {
+   "team": "ORL",
+   "g": 29,
+   "pts": "14.1",
+   "trb": "3.7",
+   "blk": "0.2"
+  },
+  "blackan01": {
+   "team": "ORL",
+   "g": 27,
+   "pts": "13.7",
+   "trb": "5.1",
+   "blk": "0.9"
+  },
+  "wagnefr01": {
+   "team": "ORL",
+   "g": 23,
+   "pts": "24.7",
+   "trb": "6.8",
+   "blk": "0.4"
+  },
+  "suggsja01": {
+   "team": "ORL",
+   "g": 23,
+   "pts": "13.0",
+   "trb": "5.5",
+   "blk": "0.3"
+  },
+  "bitadgo01": {
+   "team": "ORL",
+   "g": 25,
+   "pts": "5.7",
+   "trb": "6.1",
+   "blk": "1.1"
+  },
+  "vucevni01": {
+   "team": "ORL",
+   "g": 28,
+   "pts": "5.2",
+   "trb": "4.8",
+   "blk": "0.4"
+  },
+  "carteje01": {
+   "team": "ORL",
+   "g": 25,
+   "pts": "3.9",
+   "trb": "1.1",
+   "blk": "0.2"
+  },
+  "cainja01": {
+   "team": "ORL",
+   "g": 24,
+   "pts": "3.8",
+   "trb": "2.3",
+   "blk": "0.1"
+  },
+  "richaja02": {
+   "team": "ORL",
+   "g": 19,
+   "pts": "4.3",
+   "trb": "1.3",
+   "blk": "0.4"
+  },
+  "porteke02": {
+   "team": "ORL",
+   "g": 12,
+   "pts": "11.4",
+   "trb": "3.7",
+   "blk": "0.1"
+  },
+  "moralal01": {
+   "team": "ORL",
+   "g": 16,
+   "pts": "1.6",
+   "trb": "1.4",
+   "blk": "0.0"
+  },
+  "banchpa01": {
+   "team": "ORL",
+   "g": 2,
+   "pts": "24.5",
+   "trb": "6.5",
+   "blk": "0.0"
+  },
+  "castlco01": {
+   "team": "ORL",
+   "g": 9,
+   "pts": "2.2",
+   "trb": "1.7",
+   "blk": "0.2"
+  },
+  "maxeyty01": {
+   "team": "PHI",
+   "g": 31,
+   "pts": "24.7",
+   "trb": "3.4",
+   "blk": "0.6"
+  },
+  "edgecvj01": {
+   "team": "PHI",
+   "g": 31,
+   "pts": "13.4",
+   "trb": "5.6",
+   "blk": "0.5"
+  },
+  "jamesle01": {
+   "team": "PHI",
+   "g": 24,
+   "pts": "18.1",
+   "trb": "6.6",
+   "blk": "0.5"
+  },
+  "caldwke01": {
+   "team": "PHI",
+   "g": 32,
+   "pts": "5.9",
+   "trb": "2.5",
+   "blk": "0.3"
+  },
+  "embiijo01": {
+   "team": "PHI",
+   "g": 22,
+   "pts": "19.9",
+   "trb": "8.9",
+   "blk": "1.0"
+  },
+  "simonan01": {
+   "team": "PHI",
+   "g": 32,
+   "pts": "9.6",
+   "trb": "1.6",
+   "blk": "0.1"
+  },
+  "brownja02": {
+   "team": "PHI",
+   "g": 21,
+   "pts": "19.9",
+   "trb": "5.6",
+   "blk": "0.4"
+  },
+  "wadede01": {
+   "team": "PHI",
+   "g": 20,
+   "pts": "4.8",
+   "trb": "4.2",
+   "blk": "0.5"
+  },
+  "walkeja01": {
+   "team": "PHI",
+   "g": 26,
+   "pts": "5.4",
+   "trb": "4.0",
+   "blk": "0.0"
+  },
+  "bonaad01": {
+   "team": "PHI",
+   "g": 24,
+   "pts": "3.0",
+   "trb": "4.2",
+   "blk": "1.0"
+  },
+  "barlodo01": {
+   "team": "PHI",
+   "g": 14,
+   "pts": "8.1",
+   "trb": "4.3",
+   "blk": "1.0"
+  },
+  "philola01": {
+   "team": "PHI",
+   "g": 22,
+   "pts": "3.2",
+   "trb": "0.7",
+   "blk": "0.1"
+  },
+  "edwarju01": {
+   "team": "PHI",
+   "g": 16,
+   "pts": "2.8",
+   "trb": "1.1",
+   "blk": "0.1"
+  },
+  "fallta01": {
+   "team": "PHI",
+   "g": 13,
+   "pts": "2.2",
+   "trb": "1.7",
+   "blk": "0.7"
+  },
+  "ruperra01": {
+   "team": "PHI",
+   "g": 6,
+   "pts": "2.3",
+   "trb": "2.3",
+   "blk": "0.0"
+  },
+  "loveca01": {
+   "team": "PHI",
+   "g": 6,
+   "pts": "1.3",
+   "trb": "0.5",
+   "blk": "0.0"
+  },
+  "bookede01": {
+   "team": "PHO",
+   "g": 32,
+   "pts": "26.8",
+   "trb": "3.0",
+   "blk": "0.2"
+  },
+  "bridgmi02": {
+   "team": "PHO",
+   "g": 32,
+   "pts": "15.3",
+   "trb": "6.5",
+   "blk": "0.5"
+  },
+  "brookdi01": {
+   "team": "PHO",
+   "g": 27,
+   "pts": "17.3",
+   "trb": "3.4",
+   "blk": "0.1"
+  },
+  "ighodos01": {
+   "team": "PHO",
+   "g": 30,
+   "pts": "5.4",
+   "trb": "4.8",
+   "blk": "0.7"
+  },
+  "gilleco01": {
+   "team": "PHO",
+   "g": 27,
+   "pts": "10.6",
+   "trb": "3.1",
+   "blk": "0.1"
+  },
+  "maluakh01": {
+   "team": "PHO",
+   "g": 32,
+   "pts": "7.5",
+   "trb": "6.5",
+   "blk": "1.0"
+  },
+  "goodwjo01": {
+   "team": "PHO",
+   "g": 28,
+   "pts": "7.8",
+   "trb": "4.4",
+   "blk": "0.3"
+  },
+  "dunnry01": {
+   "team": "PHO",
+   "g": 32,
+   "pts": "4.5",
+   "trb": "4.0",
+   "blk": "0.4"
+  },
+  "kennalu01": {
+   "team": "PHO",
+   "g": 26,
+   "pts": "6.6",
+   "trb": "1.7",
+   "blk": "0.0"
+  },
+  "bouyeja01": {
+   "team": "PHO",
+   "g": 18,
+   "pts": "3.6",
+   "trb": "0.9",
+   "blk": "0.2"
+  },
+  "flemira01": {
+   "team": "PHO",
+   "g": 17,
+   "pts": "1.8",
+   "trb": "1.6",
+   "blk": "0.1"
+  },
+  "peatko01": {
+   "team": "PHO",
+   "g": 14,
+   "pts": "2.6",
+   "trb": "0.7",
+   "blk": "0.1"
+  },
+  "reathdu01": {
+   "team": "PHO",
+   "g": 10,
+   "pts": "2.1",
+   "trb": "1.0",
+   "blk": "0.1"
+  },
+  "spencpa01": {
+   "team": "PHO",
+   "g": 9,
+   "pts": "1.3",
+   "trb": "0.8",
+   "blk": "0.2"
+  },
+  "timmedr01": {
+   "team": "PHO",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "camarto01": {
+   "team": "POR",
+   "g": 32,
+   "pts": "14.1",
+   "trb": "4.7",
+   "blk": "0.6"
+  },
+  "avdijde01": {
+   "team": "POR",
+   "g": 30,
+   "pts": "22.6",
+   "trb": "7.5",
+   "blk": "0.5"
+  },
+  "clingdo01": {
+   "team": "POR",
+   "g": 32,
+   "pts": "11.3",
+   "trb": "10.8",
+   "blk": "2.1"
+  },
+  "hendesc01": {
+   "team": "POR",
+   "g": 32,
+   "pts": "11.7",
+   "trb": "2.7",
+   "blk": "0.3"
+  },
+  "cissosi01": {
+   "team": "POR",
+   "g": 32,
+   "pts": "7.2",
+   "trb": "3.5",
+   "blk": "0.4"
+  },
+  "holidjr01": {
+   "team": "POR",
+   "g": 27,
+   "pts": "13.7",
+   "trb": "3.9",
+   "blk": "0.3"
+  },
+  "lillada01": {
+   "team": "POR",
+   "g": 18,
+   "pts": "20.9",
+   "trb": "3.2",
+   "blk": "0.2"
+  },
+  "moranja01": {
+   "team": "POR",
+   "g": 16,
+   "pts": "18.9",
+   "trb": "3.3",
+   "blk": "0.2"
+  },
+  "williro04": {
+   "team": "POR",
+   "g": 25,
+   "pts": "5.6",
+   "trb": "6.6",
+   "blk": "1.1"
+  },
+  "kentja01": {
+   "team": "POR",
+   "g": 21,
+   "pts": "4.5",
+   "trb": "2.1",
+   "blk": "0.0"
+  },
+  "pottemi01": {
+   "team": "POR",
+   "g": 20,
+   "pts": "2.9",
+   "trb": "2.6",
+   "blk": "0.2"
+  },
+  "carlsbr01": {
+   "team": "POR",
+   "g": 19,
+   "pts": "2.1",
+   "trb": "2.0",
+   "blk": "0.4"
+  },
+  "youngch01": {
+   "team": "POR",
+   "g": 11,
+   "pts": "4.0",
+   "trb": "1.1",
+   "blk": "0.1"
+  },
+  "yangha01": {
+   "team": "POR",
+   "g": 14,
+   "pts": "2.7",
+   "trb": "2.0",
+   "blk": "0.1"
+  },
+  "krejcvi01": {
+   "team": "POR",
+   "g": 7,
+   "pts": "2.7",
+   "trb": "1.6",
+   "blk": "0.0"
+  },
+  "tonjejo01": {
+   "team": "POR",
+   "g": 8,
+   "pts": "2.4",
+   "trb": "1.1",
+   "blk": "0.0"
+  },
+  "acuffda01": {
+   "team": "SAC",
+   "g": 30,
+   "pts": "25.0",
+   "trb": "3.4",
+   "blk": "0.3"
+  },
+  "huntede01": {
+   "team": "SAC",
+   "g": 28,
+   "pts": "14.5",
+   "trb": "4.7",
+   "blk": "0.3"
+  },
+  "sabondo01": {
+   "team": "SAC",
+   "g": 29,
+   "pts": "14.5",
+   "trb": "12.7",
+   "blk": "0.2"
+  },
+  "lavinza01": {
+   "team": "SAC",
+   "g": 23,
+   "pts": "19.7",
+   "trb": "3.7",
+   "blk": "0.5"
+  },
+  "achiupr01": {
+   "team": "SAC",
+   "g": 27,
+   "pts": "10.1",
+   "trb": "5.7",
+   "blk": "0.8"
+  },
+  "murrake02": {
+   "team": "SAC",
+   "g": 17,
+   "pts": "10.8",
+   "trb": "4.6",
+   "blk": "0.6"
+  },
+  "sharpem01": {
+   "team": "SAC",
+   "g": 30,
+   "pts": "4.9",
+   "trb": "1.3",
+   "blk": "0.2"
+  },
+  "monkma01": {
+   "team": "SAC",
+   "g": 26,
+   "pts": "7.8",
+   "trb": "1.2",
+   "blk": "0.1"
+  },
+  "blackle01": {
+   "team": "SAC",
+   "g": 24,
+   "pts": "3.6",
+   "trb": "2.8",
+   "blk": "0.5"
+  },
+  "cardwdy01": {
+   "team": "SAC",
+   "g": 20,
+   "pts": "3.2",
+   "trb": "4.3",
+   "blk": "0.7"
+  },
+  "plowdda01": {
+   "team": "SAC",
+   "g": 21,
+   "pts": "2.9",
+   "trb": "1.2",
+   "blk": "0.1"
+  },
+  "raynama01": {
+   "team": "SAC",
+   "g": 10,
+   "pts": "7.6",
+   "trb": "4.3",
+   "blk": "0.2"
+  },
+  "vincega01": {
+   "team": "SAC",
+   "g": 13,
+   "pts": "4.2",
+   "trb": "0.8",
+   "blk": "0.1"
+  },
+  "karabal01": {
+   "team": "SAC",
+   "g": 10,
+   "pts": "0.7",
+   "trb": "1.2",
+   "blk": "0.0"
+  },
+  "mogbojo01": {
+   "team": "SAC",
+   "g": 5,
+   "pts": "3.0",
+   "trb": "2.2",
+   "blk": "0.4"
+  },
+  "plumlma01": {
+   "team": "SAC",
+   "g": 2,
+   "pts": "1.0",
+   "trb": "1.0",
+   "blk": "0.5"
+  },
+  "castlst01": {
+   "team": "SAS",
+   "g": 33,
+   "pts": "17.6",
+   "trb": "5.0",
+   "blk": "0.5"
+  },
+  "champju02": {
+   "team": "SAS",
+   "g": 34,
+   "pts": "10.6",
+   "trb": "5.0",
+   "blk": "0.5"
+  },
+  "vassede01": {
+   "team": "SAS",
+   "g": 31,
+   "pts": "12.1",
+   "trb": "3.9",
+   "blk": "0.5"
+  },
+  "wembavi01": {
+   "team": "SAS",
+   "g": 30,
+   "pts": "31.9",
+   "trb": "12.7",
+   "blk": "3.6"
+  },
+  "harpedy01": {
+   "team": "SAS",
+   "g": 27,
+   "pts": "19.0",
+   "trb": "4.9",
+   "blk": "0.1"
+  },
+  "foxde01": {
+   "team": "SAS",
+   "g": 22,
+   "pts": "12.7",
+   "trb": "4.0",
+   "blk": "0.4"
+  },
+  "johnske04": {
+   "team": "SAS",
+   "g": 25,
+   "pts": "8.3",
+   "trb": "5.2",
+   "blk": "0.0"
+  },
+  "bryanca01": {
+   "team": "SAS",
+   "g": 33,
+   "pts": "5.2",
+   "trb": "2.5",
+   "blk": "0.3"
+  },
+  "kornelu01": {
+   "team": "SAS",
+   "g": 31,
+   "pts": "3.5",
+   "trb": "3.6",
+   "blk": "0.5"
+  },
+  "barneha02": {
+   "team": "SAS",
+   "g": 29,
+   "pts": "4.2",
+   "trb": "1.2",
+   "blk": "0.1"
+  },
+  "mclaujo01": {
+   "team": "SAS",
+   "g": 24,
+   "pts": "2.6",
+   "trb": "1.7",
+   "blk": "0.1"
+  },
+  "reedjta01": {
+   "team": "SAS",
+   "g": 22,
+   "pts": "2.5",
+   "trb": "3.6",
+   "blk": "0.4"
+  },
+  "harrito02": {
+   "team": "SAS",
+   "g": 7,
+   "pts": "9.6",
+   "trb": "6.9",
+   "blk": "0.6"
+  },
+  "gilleja02": {
+   "team": "SAS",
+   "g": 14,
+   "pts": "3.1",
+   "trb": "0.8",
+   "blk": "0.1"
+  },
+  "jonesda06": {
+   "team": "SAS",
+   "g": 11,
+   "pts": "1.3",
+   "trb": "0.8",
+   "blk": "0.1"
+  },
+  "brownma05": {
+   "team": "SAS",
+   "g": 3,
+   "pts": "0.0",
+   "trb": "0.3",
+   "blk": "0.0"
+  },
+  "walteja01": {
+   "team": "TOR",
+   "g": 32,
+   "pts": "10.8",
+   "trb": "3.6",
+   "blk": "0.2"
+  },
+  "quickim01": {
+   "team": "TOR",
+   "g": 29,
+   "pts": "18.0",
+   "trb": "3.8",
+   "blk": "0.0"
+  },
+  "barrerj01": {
+   "team": "TOR",
+   "g": 23,
+   "pts": "20.0",
+   "trb": "6.0",
+   "blk": "0.3"
+  },
+  "sheadja01": {
+   "team": "TOR",
+   "g": 32,
+   "pts": "7.6",
+   "trb": "1.9",
+   "blk": "0.3"
+  },
+  "poeltja01": {
+   "team": "TOR",
+   "g": 27,
+   "pts": "10.7",
+   "trb": "7.4",
+   "blk": "0.9"
+  },
+  "barnesc01": {
+   "team": "TOR",
+   "g": 20,
+   "pts": "28.1",
+   "trb": "6.8",
+   "blk": "1.2"
+  },
+  "graveal01": {
+   "team": "TOR",
+   "g": 32,
+   "pts": "6.1",
+   "trb": "4.3",
+   "blk": "0.3"
+  },
+  "murraco01": {
+   "team": "TOR",
+   "g": 26,
+   "pts": "11.5",
+   "trb": "6.0",
+   "blk": "1.3"
+  },
+  "battlja01": {
+   "team": "TOR",
+   "g": 28,
+   "pts": "9.6",
+   "trb": "3.1",
+   "blk": "0.0"
+  },
+  "martial01": {
+   "team": "TOR",
+   "g": 30,
+   "pts": "5.1",
+   "trb": "2.2",
+   "blk": "0.1"
+  },
+  "jackstr02": {
+   "team": "TOR",
+   "g": 15,
+   "pts": "3.3",
+   "trb": "2.9",
+   "blk": "0.5"
+  },
+  "anderky01": {
+   "team": "TOR",
+   "g": 16,
+   "pts": "1.1",
+   "trb": "1.1",
+   "blk": "0.3"
+  },
+  "smithma02": {
+   "team": "TOR",
+   "g": 13,
+   "pts": "2.5",
+   "trb": "0.8",
+   "blk": "0.1"
+  },
+  "bittlna01": {
+   "team": "TOR",
+   "g": 9,
+   "pts": "4.1",
+   "trb": "1.8",
+   "blk": "0.9"
+  },
+  "bradlja02": {
+   "team": "TOR",
+   "g": 12,
+   "pts": "1.5",
+   "trb": "0.5",
+   "blk": "0.0"
+  },
+  "leonaka01": {
+   "team": "TOR",
+   "g": 2,
+   "pts": "19.5",
+   "trb": "7.5",
+   "blk": "0.5"
+  },
+  "keyty01": {
+   "team": "TOR",
+   "g": 1,
+   "pts": "3.0",
+   "trb": "2.0",
+   "blk": "0.0"
+  },
+  "georgke01": {
+   "team": "UTA",
+   "g": 32,
+   "pts": "20.3",
+   "trb": "3.7",
+   "blk": "0.2"
+  },
+  "baileac01": {
+   "team": "UTA",
+   "g": 33,
+   "pts": "14.8",
+   "trb": "5.4",
+   "blk": "0.8"
+  },
+  "peterda02": {
+   "team": "UTA",
+   "g": 27,
+   "pts": "15.6",
+   "trb": "4.0",
+   "blk": "0.9"
+  },
+  "sensabr01": {
+   "team": "UTA",
+   "g": 33,
+   "pts": "11.6",
+   "trb": "3.7",
+   "blk": "0.3"
+  },
+  "hayesja02": {
+   "team": "UTA",
+   "g": 29,
+   "pts": "9.9",
+   "trb": "6.2",
+   "blk": "1.1"
+  },
+  "mykhasv01": {
+   "team": "UTA",
+   "g": 28,
+   "pts": "6.9",
+   "trb": "2.1",
+   "blk": "0.1"
+  },
+  "markkla01": {
+   "team": "UTA",
+   "g": 17,
+   "pts": "18.5",
+   "trb": "6.1",
+   "blk": "0.6"
+  },
+  "okogijo01": {
+   "team": "UTA",
+   "g": 32,
+   "pts": "3.7",
+   "trb": "2.6",
+   "blk": "0.3"
+  },
+  "greenjo02": {
+   "team": "UTA",
+   "g": 20,
+   "pts": "4.4",
+   "trb": "1.8",
+   "blk": "0.2"
+  },
+  "bambamo01": {
+   "team": "UTA",
+   "g": 20,
+   "pts": "6.6",
+   "trb": "5.3",
+   "blk": "1.3"
+  },
+  "colliis01": {
+   "team": "UTA",
+   "g": 22,
+   "pts": "6.4",
+   "trb": "2.7",
+   "blk": "0.0"
+  },
+  "nurkiju01": {
+   "team": "UTA",
+   "g": 12,
+   "pts": "7.1",
+   "trb": "8.0",
+   "blk": "0.3"
+  },
+  "jacksja02": {
+   "team": "UTA",
+   "g": 11,
+   "pts": "13.4",
+   "trb": "4.5",
+   "blk": "0.8"
+  },
+  "filipky01": {
+   "team": "UTA",
+   "g": 21,
+   "pts": "4.2",
+   "trb": "3.1",
+   "blk": "0.1"
+  },
+  "thomaca02": {
+   "team": "UTA",
+   "g": 12,
+   "pts": "11.2",
+   "trb": "2.1",
+   "blk": "0.1"
+  },
+  "bradlto01": {
+   "team": "UTA",
+   "g": 9,
+   "pts": "2.0",
+   "trb": "3.3",
+   "blk": "0.1"
+  },
+  "bufkiko01": {
+   "team": "UTA",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "aidoojo01": {
+   "team": "UTA",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "1.0",
+   "blk": "0.0"
+  },
+  "ingraha01": {
+   "team": "UTA",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  },
+  "youngtr01": {
+   "team": "WAS",
+   "g": 33,
+   "pts": "17.4",
+   "trb": "2.8",
+   "blk": "0.2"
+  },
+  "georgky01": {
+   "team": "WAS",
+   "g": 31,
+   "pts": "17.6",
+   "trb": "4.7",
+   "blk": "1.2"
+  },
+  "dybanaj01": {
+   "team": "WAS",
+   "g": 29,
+   "pts": "17.2",
+   "trb": "7.0",
+   "blk": "0.5"
+  },
+  "davisan02": {
+   "team": "WAS",
+   "g": 27,
+   "pts": "24.2",
+   "trb": "11.3",
+   "blk": "1.6"
+  },
+  "sarral01": {
+   "team": "WAS",
+   "g": 32,
+   "pts": "10.7",
+   "trb": "6.1",
+   "blk": "1.6"
+  },
+  "coulibi01": {
+   "team": "WAS",
+   "g": 32,
+   "pts": "6.3",
+   "trb": "3.5",
+   "blk": "0.8"
+  },
+  "johnstr03": {
+   "team": "WAS",
+   "g": 30,
+   "pts": "8.3",
+   "trb": "1.8",
+   "blk": "0.0"
+  },
+  "rileywi01": {
+   "team": "WAS",
+   "g": 30,
+   "pts": "5.4",
+   "trb": "1.5",
+   "blk": "0.2"
+  },
+  "carrica01": {
+   "team": "WAS",
+   "g": 27,
+   "pts": "4.6",
+   "trb": "1.5",
+   "blk": "0.1"
+  },
+  "aytonde01": {
+   "team": "WAS",
+   "g": 25,
+   "pts": "3.9",
+   "trb": "4.2",
+   "blk": "0.4"
+  },
+  "middlkh01": {
+   "team": "WAS",
+   "g": 23,
+   "pts": "3.3",
+   "trb": "1.8",
+   "blk": "0.0"
+  },
+  "champju01": {
+   "team": "WAS",
+   "g": 4,
+   "pts": "7.3",
+   "trb": "7.5",
+   "blk": "0.5"
+  },
+  "manntr01": {
+   "team": "WAS",
+   "g": 15,
+   "pts": "1.2",
+   "trb": "0.3",
+   "blk": "0.1"
+  },
+  "ukomajo01": {
+   "team": "WAS",
+   "g": 4,
+   "pts": "4.0",
+   "trb": "4.0",
+   "blk": "0.8"
+  },
+  "gillan01": {
+   "team": "WAS",
+   "g": 8,
+   "pts": "1.0",
+   "trb": "0.8",
+   "blk": "0.0"
+  },
+  "okparfe01": {
+   "team": "WAS",
+   "g": 5,
+   "pts": "1.4",
+   "trb": "0.4",
+   "blk": "0.0"
+  },
+  "beekmre01": {
+   "team": "WAS",
+   "g": 1,
+   "pts": "0.0",
+   "trb": "0.0",
+   "blk": "0.0"
+  }
+ }
+}
