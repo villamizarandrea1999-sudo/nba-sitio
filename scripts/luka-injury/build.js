@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-11-21', PUB_H = 'November 21, 2026';
-const UPDATED = '2026-12-29T09:45:22-05:00', UPDATED_H = 'December 29, 2026';
+const UPDATED = '2026-12-29T09:58:14-05:00', UPDATED_H = 'December 29, 2026';
 const STATUS_AS_OF = 'Nov. 21, 2026';
 const SLUG = 'luka-doncic-injury', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/luka-doncic-games-played-by-season.jpg';
@@ -50,7 +50,7 @@ async function chart() {
 // ---------- content ----------
 const title = 'Luka Doncic Injury Update: Status, Ankle, Back & Injury History';
 const h1 = 'Luka Doncic Injury Update: Is He Playing? Latest Status and Injury History';
-const desc = 'Is Luka Doncic injured? Latest status after his Nov. 11 ankle sprain and back tightness, games missed this season, and his full injury history with the Lakers and Mavs.';
+const desc = 'Luka Doncic injury update: out Dec. 25 and 27 with a right quad contusion, day-to-day and questionable Dec. 29 vs. Houston. Status and full injury history.';
 const faqs = [
   ['Is Luka Doncic injured right now?', 'No. As of November 21, 2026, Luka Doncic is healthy and not on the Lakers\' injury report. He has played five straight games since spraining his right ankle on November 11, including 43 points at Phoenix on November 15.'],
   ['Is Luka Doncic playing tonight?', 'The Lakers\' next game is Monday, November 23, 2026, at home against the Utah Jazz. Doncic was not on the team\'s most recent injury report, so he is expected to play unless the Lakers list him before the game. We update this page whenever his status changes.'],
@@ -189,7 +189,7 @@ const main = `<main class="max-w-container-max mx-auto px-grid-margin py-md">
 <header class="mb-lg">
 <span class="article-tag">Injury</span>
 <h1>${h1}</h1>
-<p class="article-dek">Luka Doncic is healthy and playing. Here's his current status, what happened with his ankle and back this season, the hamstring injury that cost him the 2026 playoffs, and his full injury history, updated whenever his status changes.</p>
+<p class="article-dek">Luka Doncic is day-to-day with a right quadriceps contusion. He missed the Lakers' games on Dec. 25 and Dec. 27 and was listed as questionable for Dec. 29 vs. Houston on the NBA's 9:45 a.m. ET injury report. Here's his current status, what happened with his ankle and back this season, the hamstring injury that cost him the 2026 playoffs, and his full injury history, updated whenever his status changes.</p>
 <div class="article-meta">
 <span>By <a href="/author/davis-vance/" rel="author" class="hover:text-primary underline">Davis Vance</a></span>
 <span>•</span>
