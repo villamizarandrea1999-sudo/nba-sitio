@@ -6,7 +6,15 @@
     <description>NBA news, injuries, trades, matchup hubs, guides and daily NBA puzzles.</description>
     <language>en-us</language>
     <atom:link href="https://nba-grid.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 27 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:02:37 GMT</lastBuildDate>
+    <item>
+      <title>6'8 NBA Players in 2026-27</title>
+      <link>https://nba-grid.com/blog/6-8-nba-players/</link>
+      <guid isPermaLink="true">https://nba-grid.com/blog/6-8-nba-players/</guid>
+      <pubDate>Wed, 30 Dec 2026 14:02:37 GMT</pubDate>
+      <description>Every NBA player listed at 6'8 in 2026-27 with real stats, the best 6-foot-8 players of all time, and how 6'8 compares in today's NBA.</description>
+      <enclosure url="https://nba-grid.com/assets/images/6-8-nba-players-height-chart.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>6'11 NBA Players in 2026-27</title>
       <link>https://nba-grid.com/blog/6-11-nba-players/</link>
@@ -68,7 +76,7 @@
       <link>https://nba-grid.com/blog/luka-doncic-injury/</link>
       <guid isPermaLink="true">https://nba-grid.com/blog/luka-doncic-injury/</guid>
       <pubDate>Sat, 21 Nov 2026 17:00:00 GMT</pubDate>
-      <description>Luka Doncic injury update: out Dec. 25 and 27 with a right quad contusion, day-to-day and questionable Dec. 29 vs. Houston. Status and full injury history.</description>
+      <description>Luka Doncic injury update: back from a right quad contusion, he scored 40 in 35 minutes vs. Houston on Dec. 29. Status, games missed and injury history.</description>
       <enclosure url="https://nba-grid.com/assets/images/luka-doncic-games-played-by-season.jpg" type="image/jpeg" length="0"/>
     </item>
     <item>
@@ -158,14 +166,6 @@
       <pubDate>Thu, 29 Oct 2026 17:00:00 GMT</pubDate>
       <description>The 2026 NBA preseason ran Oct. 3-16. See final preseason standings for all 30 teams, key dates, global games, whether preseason counts and how to watch.</description>
       <enclosure url="https://nba-grid.com/assets/images/nba-preseason-empty-arena.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>LeBron James makes his 76ers debut: chemistry with Maxey, Embiid and the start of his 24th season</title>
-      <link>https://nba-grid.com/blog/lebron-james-76ers-debut/</link>
-      <guid isPermaLink="true">https://nba-grid.com/blog/lebron-james-76ers-debut/</guid>
-      <pubDate>Sun, 04 Oct 2026 17:00:00 GMT</pubDate>
-      <description>LeBron James debuted with the 76ers in a scrimmage and already connected with Maxey, Embiid and Edgecombe. His official debut is October 20 vs. the Knicks.</description>
-      <enclosure url="https://nba-grid.com/assets/images/lebron-embiid-76ers.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

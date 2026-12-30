@@ -143,6 +143,7 @@ ${H2(`Is 6'9" Tall for the NBA?`, 'is-6-9-tall')}
 <p>In other words, 6'9" is big for a forward but on the short side for a center. For the extremes, see the ${int('/blog/tallest-nba-player-right-now/', 'tallest NBA player right now')} and the ${int('/blog/shortest-nba-player/', 'shortest NBA player')}. To see how the rosters add up, check ${int('/blog/how-many-nba-players-are-there/', 'how many NBA players there are')}.</p>
 <p>One inch taller, see <a href="/blog/6-10-nba-players/" class="text-primary underline">every 6'10" NBA player</a> this season, with their points and rebounds.</p>
 <p>Two inches taller, here's <a href="/blog/6-11-nba-players/" class="text-primary underline">every 6'11" NBA player</a> in 2026-27.</p>
+<p>One inch shorter, here's <a href="/blog/6-8-nba-players/" class="text-primary underline">every 6'8" NBA player</a> in 2026-27.</p>
 
 <div class="article-callout">
 <span class="callout-label">PLAY TODAY'S GRID</span>

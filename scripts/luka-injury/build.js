@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-11-21', PUB_H = 'November 21, 2026';
-const UPDATED = '2026-12-29T09:58:14-05:00', UPDATED_H = 'December 29, 2026';
+const UPDATED = '2026-12-30T08:51:44-05:00', UPDATED_H = 'December 30, 2026';
 const STATUS_AS_OF = 'Nov. 21, 2026';
 const SLUG = 'luka-doncic-injury', URL = `https://nba-grid.com/blog/${SLUG}/`;
 const IMG = '/assets/images/luka-doncic-games-played-by-season.jpg';
@@ -50,10 +50,10 @@ async function chart() {
 // ---------- content ----------
 const title = 'Luka Doncic Injury Update: Status, Ankle, Back & Injury History';
 const h1 = 'Luka Doncic Injury Update: Is He Playing? Latest Status and Injury History';
-const desc = 'Luka Doncic injury update: out Dec. 25 and 27 with a right quad contusion, day-to-day and questionable Dec. 29 vs. Houston. Status and full injury history.';
+const desc = 'Luka Doncic injury update: back from a right quad contusion, he scored 40 in 35 minutes vs. Houston on Dec. 29. Status, games missed and injury history.';
 const faqs = [
-  ['Is Luka Doncic injured right now?', 'No. As of November 21, 2026, Luka Doncic is healthy and not on the Lakers\' injury report. He has played five straight games since spraining his right ankle on November 11, including 43 points at Phoenix on November 15.'],
-  ['Is Luka Doncic playing tonight?', 'The Lakers\' next game is Monday, November 23, 2026, at home against the Utah Jazz. Doncic was not on the team\'s most recent injury report, so he is expected to play unless the Lakers list him before the game. We update this page whenever his status changes.'],
+  ['Is Luka Doncic injured right now?', 'No. As of December 30, 2026, Luka Doncic is back from the right quadriceps contusion that kept him out on Dec. 25 and Dec. 27: the NBA\'s official injury report listed him as available on Dec. 29, and he scored 40 points in 35 minutes against Houston. ESPN\'s injury report no longer lists him. Earlier, as of November 21, 2026, Luka Doncic is healthy and not on the Lakers\' injury report. He has played five straight games since spraining his right ankle on November 11, including 43 points at Phoenix on November 15.'],
+  ['Is Luka Doncic playing tonight?', 'The Lakers\' next game is Thursday, December 31, 2026, at New Orleans (8:00 p.m. ET). As of the NBA\'s 8:45 a.m. ET injury report on Dec. 30, the Lakers had not yet submitted their report for that game, and ESPN does not list Doncic as injured. He played 35 minutes on Dec. 29. We update this page whenever his status changes.'],
   ['What happened to Luka Doncic\'s ankle?', 'Doncic rolled his right ankle with just over four minutes left in the Lakers\' 123-112 win at Milwaukee on November 11, 2026, landing on Kyle Kuzma\'s foot after a step-back jumper. He stayed in to shoot his free throw, then left the game. He said it was "painful a little bit" but that he would be fine, and he did not miss a game.'],
   ['What is wrong with Luka Doncic\'s back?', 'Doncic has missed two games this season with low back tightness: October 28 at the LA Clippers and November 8 at Detroit. He returned the next game both times.'],
   ['How many games has Luka Doncic missed this season?', 'Two of the Lakers\' first 17 games, both with back tightness. He has played 15 games through November 20, 2026.'],
@@ -93,6 +93,10 @@ const history = [
 const gpRows = seasons.map(d => [d.s, `${d.gp}`, `${d.sched}`, d.note || '']).reverse();
 
 const body = `
+<div class="article-callout">
+<span class="callout-label">LATEST UPDATE (DEC. 30, 2026)</span>
+<p><strong>Luka Doncic returned on Dec. 29 and scored 40 points.</strong> The <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_10_15PM.pdf" class="text-primary underline" rel="noopener" target="_blank">NBA's official injury report (Dec. 29, 10:15 p.m. ET)</a> listed him as <strong>available</strong> despite the right quadriceps contusion, and he played <strong>35 minutes</strong> in the Lakers' 131-113 win over Houston: 40 points on 13-of-26 shooting (6-of-16 from three, 8-of-10 free throws), 10 assists and 3 rebounds (<a href="https://www.espn.com/nba/boxscore/_/gameId/401910219" class="text-primary underline" rel="noopener" target="_blank">ESPN box score</a>). He is no longer on <a href="https://www.espn.com/nba/injuries" class="text-primary underline" rel="noopener" target="_blank">ESPN's NBA injury report</a>. The Lakers' next game is Thursday, Dec. 31, at New Orleans (8:00 p.m. ET); as of the <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_08_45AM.pdf" class="text-primary underline" rel="noopener" target="_blank">8:45 a.m. ET report on Dec. 30</a>, the Lakers had not yet submitted their injury report for that game.</p>
+</div>
 <div class="article-callout">
 <span class="callout-label">LATEST UPDATE (DEC. 29, 2026)</span>
 <p><strong>Luka Doncic did not play on Dec. 27 against the Grizzlies.</strong> The <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_08_45PM.pdf" class="text-primary underline" rel="noopener" target="_blank">NBA's official injury report (Dec. 27, 8:45 p.m. ET)</a> listed him as <strong>out with a right quadriceps contusion</strong>, and he does not appear in the box score of the Lakers' 110-98 win over Memphis (<a href="https://www.espn.com/nba/boxscore/_/gameId/401910206" class="text-primary underline" rel="noopener" target="_blank">ESPN box score</a>). That is his second straight missed game, after Christmas Day. For tonight's home game against Houston (Tuesday, Dec. 29, 10:30 p.m. ET), the <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_09_30AM.pdf" class="text-primary underline" rel="noopener" target="_blank">official injury report (Dec. 29, 9:30 a.m. ET)</a> lists him as <strong>questionable</strong> with the same injury, and <a href="https://www.espn.com/nba/injuries" class="text-primary underline" rel="noopener" target="_blank">ESPN</a> lists him as <strong>day-to-day</strong>.</p>
@@ -189,7 +193,7 @@ const main = `<main class="max-w-container-max mx-auto px-grid-margin py-md">
 <header class="mb-lg">
 <span class="article-tag">Injury</span>
 <h1>${h1}</h1>
-<p class="article-dek">Luka Doncic is day-to-day with a right quadriceps contusion. He missed the Lakers' games on Dec. 25 and Dec. 27 and was listed as questionable for Dec. 29 vs. Houston on the NBA's 9:45 a.m. ET injury report. Here's his current status, what happened with his ankle and back this season, the hamstring injury that cost him the 2026 playoffs, and his full injury history, updated whenever his status changes.</p>
+<p class="article-dek">Luka Doncic is back. After missing Dec. 25 and Dec. 27 with a right quadriceps contusion, he was listed as available on the NBA's official injury report and scored 40 points in 35 minutes in the Lakers' 131-113 win over Houston on Dec. 29. Here's his current status, what happened with his ankle and back this season, the hamstring injury that cost him the 2026 playoffs, and his full injury history, updated whenever his status changes.</p>
 <div class="article-meta">
 <span>By <a href="/author/davis-vance/" rel="author" class="hover:text-primary underline">Davis Vance</a></span>
 <span>•</span>
