@@ -1,7 +1,7 @@
 // Data for /blog/who-are-nba-centers/.
 // Positions: official NBA.com team rosters (POSITION = C, C-F or F-C), the only source that splits C-F / F-C.
 // Heights: Basketball-Reference roster table on each team page (same source as the height pages).
-// 2026-27 per-game stats (G, GS, PTS, TRB, BLK): Basketball-Reference season totals on each team page,
+// 2026-27 per-game stats (G, GS, MP, PTS, TRB, AST, BLK) and advanced stats (BPM, WS): Basketball-Reference season totals on each team page,
 // summed across teams for traded players (the league per-game page stopped serving its table in Dec. 2026).
 // Run: node scripts/nba-centers/fetch.js && node scripts/nba-centers/build.js <dateModified ISO>
 const fs = require('fs'), path = require('path'), https = require('https');
@@ -23,13 +23,22 @@ const TEAMS = { ATL: 1610612737, BOS: 1610612738, BRK: 1610612751, CHO: 16106127
     const html = await get(`https://www.basketball-reference.com/teams/${tm}/2027.html`);
     const t = html.match(/<table[^>]*id="totals_stats"[\s\S]*?<\/table>/);
     const ro = html.match(/<table[^>]*id="roster"[\s\S]*?<\/table>/);
+    const adv = html.match(/<table[^>]*id="advanced"[\s\S]*?<\/table>/);
+    if (!adv) throw new Error('no advanced table for ' + tm);
     if (!t || !ro) throw new Error('missing tables for ' + tm);
     for (const [, r] of t[0].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
       const id = (r.match(/data-append-csv="([^"]+)"/) || [])[1]; if (!id) continue;
-      const x = tot[id] ||= { teams: [], g: 0, gs: 0, pts: 0, trb: 0, blk: 0, gsBy: {} };
+      const x = tot[id] ||= { teams: [], g: 0, gs: 0, mp: 0, pts: 0, trb: 0, ast: 0, blk: 0, gsBy: {}, ws: 0, bpmMp: 0, advMp: 0 };
       statName[tm + ':' + norm(txt((r.match(/data-stat="name_display"[^>]*>([\s\S]*?)<\/t[dh]>/) || [])[1] || ''))] = id;
       const g = +cell(r, 'games') || 0, gs = +cell(r, 'games_started') || 0;
-      x.teams.push(tm); x.g += g; x.gs += gs; x.gsBy[tm] = gs; x.pts += +cell(r, 'pts') || 0; x.trb += +cell(r, 'trb') || 0; x.blk += +cell(r, 'blk') || 0;
+      x.teams.push(tm); x.g += g; x.gs += gs; x.gsBy[tm] = gs; x.mp += +cell(r, 'mp') || 0; x.pts += +cell(r, 'pts') || 0; x.trb += +cell(r, 'trb') || 0; x.ast += +cell(r, 'ast') || 0; x.blk += +cell(r, 'blk') || 0;
+    }
+    // advanced: Win Shares add up across teams; BPM is combined as a minutes-weighted average of each team stint
+    for (const [, r] of adv[0].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+      const id = (r.match(/data-append-csv="([^"]+)"/) || [])[1]; if (!id || !tot[id]) continue;
+      const mp = +cell(r, 'mp') || 0, bpm = cell(r, 'bpm');
+      tot[id].ws += +cell(r, 'ws') || 0;
+      if (bpm !== '' && mp) { tot[id].bpmMp += +bpm * mp; tot[id].advMp += mp; }
     }
     for (const [, r] of ro[0].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
       const id = (r.match(/data-stat="player"[^>]*><a href='\/players\/[a-z]\/([a-z0-9]+)\.html'/) || [])[1]; if (!id) continue;
@@ -49,8 +58,8 @@ const TEAMS = { ATL: 1610612737, BOS: 1610612738, BRK: 1610612751, CHO: 16106127
     const sid = statName[p.team + ':' + norm(p.name)];
     const b = bref[p.team + ':' + norm(p.name)] || (sid && { id: sid, name: p.name, pos: '', ht: p.ht, tw: false, fromNba: true });
     if (!b) { unmatched.push(p.team + ' ' + p.name); continue; }
-    const s = tot[b.id] || { teams: [], g: 0, gs: 0, pts: 0, trb: 0, blk: 0, gsBy: {} };
-    players.push({ ...p, id: b.id, bName: b.name, brefPos: b.pos, htB: b.ht, htFrom: b.fromNba ? 'NBA.com' : 'Basketball-Reference', tw: b.tw, g: s.g, gs: s.gs, gsTeam: s.gsBy[p.team] || 0, statTeams: s.teams.join('/'), pts: avg(s.pts, s.g), trb: avg(s.trb, s.g), blk: avg(s.blk, s.g) });
+    const s = tot[b.id] || { teams: [], g: 0, gs: 0, mp: 0, pts: 0, trb: 0, ast: 0, blk: 0, gsBy: {}, ws: 0, bpmMp: 0, advMp: 0 };
+    players.push({ ...p, id: b.id, bName: b.name, brefPos: b.pos, htB: b.ht, htFrom: b.fromNba ? 'NBA.com' : 'Basketball-Reference', tw: b.tw, g: s.g, gs: s.gs, gsTeam: s.gsBy[p.team] || 0, statTeams: s.teams.join('/'), mpg: avg(s.mp, s.g), pts: avg(s.pts, s.g), trb: avg(s.trb, s.g), ast: avg(s.ast, s.g), blk: avg(s.blk, s.g), ws: s.g ? s.ws.toFixed(1) : '', bpm: s.advMp ? (s.bpmMp / s.advMp).toFixed(1) : '' });
   }
   fs.writeFileSync(path.join(__dirname, 'data.json'), JSON.stringify({ asOf: new Date().toISOString().slice(0, 10), nbaRosterSize: nba.length, brefCenters: Object.values(bref).filter(b => b.pos === 'C').length, unmatched, players }, null, 1) + '\n');
   console.log(players.length, 'centers;', 'unmatched:', unmatched);

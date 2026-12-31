@@ -34,6 +34,13 @@ const shortest = [...P].sort((a, b) => a.inches - b.inches)[0];
 const avgH = P.reduce((a, p) => a + p.inches, 0) / N, AVG_TXT = `${Math.floor(avgH / 12)}'${(avgH % 12).toFixed(1)}"`;
 const TW = P.filter(p => p.tw).length;
 const famous = topPts.slice(0, 4);
+// ranking: Box Plus/Minus (Basketball-Reference), min. 15 games and 20 minutes a game; ties broken by Win Shares
+const MIN_G = 15, MIN_MPG = 20;
+const ranked = P.filter(p => p.g >= MIN_G && +p.mpg >= MIN_MPG && p.bpm !== '').sort((a, b) => b.bpm - a.bpm || b.ws - a.ws);
+const top10 = ranked.slice(0, 10), next20 = ranked.slice(10, 30);
+if (top10.length < 10) throw new Error('fewer than 10 ranked centers');
+const topAst = top('ast');
+console.log('top 10 by BPM:', top10.map(p => `${p.name} ${p.bpm}`).join('; '), '| eligible', ranked.length);
 // starting center per team: the listed center with the most starts for that team this season
 const teamRows = Object.keys(TEAMS).map(t => {
   const c = P.filter(p => p.team === t), s = [...c].sort((a, b) => b.gsTeam - a.gsTeam || b.g - a.g)[0];
@@ -92,13 +99,19 @@ const bref = (id, txt) => ext(`https://www.basketball-reference.com/players/${id
 const dash = v => v === '' || v == null ? '—' : v;
 const lastName = n => n.split(' ').slice(-1)[0];
 const rowsOf = arr => [...arr].sort((a, b) => (b.g ? +b.pts : -1) - (a.g ? +a.pts : -1) || lastName(a.name).localeCompare(lastName(b.name)))
-  .map((p, i, a) => `<tr${tr(i, a.length)}><td class="py-2 pr-4"><strong>${esc(p.name)}</strong>${p.tw ? ' <span class="text-xs">(two-way)</span>' : ''}</td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${p.htShow}</td><td class="py-2 pr-4">${p.g}</td><td class="py-2 pr-4">${p.g ? p.pts : '—'}</td><td class="py-2 pr-4">${p.g ? p.trb : '—'}</td><td class="py-2">${p.g ? p.blk : '—'}</td></tr>`).join('\n');
-const teamTable = teamRows.map((r, i) => `<tr${tr(i, teamRows.length)}><td class="py-2 pr-4">${TEAMS[r.t]}</td><td class="py-2 pr-4">${r.s ? `<strong>${esc(r.s.name)}</strong> (${r.s.pos})` : '—'}</td><td class="py-2 pr-4">${r.s ? r.s.gsTeam : '—'}</td><td class="py-2 pr-4">${r.s ? dash(r.s.pts) : '—'}</td><td class="py-2 pr-4">${r.s ? dash(r.s.trb) : '—'}</td><td class="py-2">${r.n}</td></tr>`).join('\n');
+  .map((p, i, a) => `<tr${tr(i, a.length)}><td class="py-2 pr-4"><strong>${esc(p.name)}</strong>${p.tw ? ' <span class="text-xs">(two-way)</span>' : ''}</td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${p.htShow}</td><td class="py-2 pr-4">${p.g}</td><td class="py-2 pr-4">${p.g ? p.pts : '—'}</td><td class="py-2 pr-4">${p.g ? p.trb : '—'}</td><td class="py-2 pr-4">${p.g ? p.ast : '—'}</td><td class="py-2">${p.g ? p.blk : '—'}</td></tr>`).join('\n');
+const teamTable = teamRows.map((r, i) => `<tr${tr(i, teamRows.length)}><td class="py-2 pr-4">${TEAMS[r.t]}</td><td class="py-2 pr-4">${r.s ? `<strong>${esc(r.s.name)}</strong> (${r.s.pos})` : '—'}</td><td class="py-2 pr-4">${r.s ? r.s.gsTeam : '—'}</td><td class="py-2 pr-4">${r.s ? dash(r.s.pts) : '—'}</td><td class="py-2 pr-4">${r.s ? dash(r.s.trb) : '—'}</td><td class="py-2 pr-4">${r.s ? dash(r.s.ast) : '—'}</td><td class="py-2">${r.n}</td></tr>`).join('\n');
+const rankRows = (arr, start) => arr.map((p, i) => `<tr${tr(i, arr.length)}><td class="py-2 pr-4">${start + i}</td><td class="py-2 pr-4"><strong>${esc(p.name)}</strong></td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${p.pos}</td><td class="py-2 pr-4"><strong>${p.bpm}</strong></td><td class="py-2 pr-4">${p.ws}</td><td class="py-2 pr-4">${p.pts}</td><td class="py-2 pr-4">${p.trb}</td><td class="py-2 pr-4">${p.ast}</td><td class="py-2">${p.blk}</td></tr>`).join('\n');
+const RANK_HEADS = ['#', 'Player', 'Team', 'Pos.', 'BPM', 'WS', 'PPG', 'RPG', 'APG', 'BPG'];
+const LEAD = [['Points', topPts, 'pts'], ['Rebounds', topReb, 'trb'], ['Assists', topAst, 'ast'], ['Blocks', topBlk, 'blk']];
+const leadRows = [0, 1, 2, 3, 4].map(i => `<tr${tr(i, 5)}><td class="py-2 pr-4">${i + 1}</td>${LEAD.map(([, arr, k], j) => `<td class="py-2${j < 3 ? ' pr-4' : ''}">${arr[i] ? `<strong>${esc(arr[i].name)}</strong> ${arr[i][k]}` : '—'}</td>`).join('')}</tr>`).join('\n');
 const legRows = L.map((l, i) => `<tr${tr(i, L.length)}><td class="py-2 pr-4">${i + 1}</td><td class="py-2 pr-4"><strong>${bref(l.id, lname(l))}</strong></td><td class="py-2">${esc(pick(l.bling))}</td></tr>`).join('\n');
 const grpTxt = GROUPS.map(([k, label]) => `${by[k].length} ${label.split(' (')[0].toLowerCase().replace(/s$/, by[k].length === 1 ? '' : 's')} (${k})`);
 
 const faqs = [
   ['Who are the NBA centers right now?', `${N} players on 2026-27 NBA rosters are listed at center on NBA.com as of ${DATA_DATE}: ${list(grpTxt)}. The top scorers among them this season are ${list(famous.map(p => `${p.name} (${TEAMS[p.team]}, ${p.pts} points a game)`))}. The full list, with each team's starting center, is on this page.`],
+  ['Who are the top 5 NBA centers?', `Ranked by Box Plus/Minus (BPM) on Basketball-Reference, among centers with at least ${MIN_G} games and ${MIN_MPG} minutes a game, the top 5 NBA centers in 2026-27 as of ${DATA_DATE} are ${list(top10.slice(0, 5).map(p => `${p.name} (${TEAMS[p.team]}, ${p.bpm} BPM)`))}.`],
+  ['Who are the top 10 centers in the NBA for 2026?', `For the 2026-27 season, as of ${DATA_DATE}, the top 10 centers by Box Plus/Minus (Basketball-Reference; minimum ${MIN_G} games and ${MIN_MPG} minutes a game) are ${list(top10.map((p, i) => `${i + 1}. ${p.name} (${p.bpm})`))}. The ranking uses players NBA.com lists at C, C-F or F-C.`],
   ['How many centers are in the NBA?', `${N} of the ${TOTAL} players on NBA.com team rosters (${Math.round(N / TOTAL * 100)}%) are listed at C, C-F or F-C as of ${DATA_DATE}, ${TW} of them on two-way contracts. Counting only pure centers (C), there are ${by.C.length}. Basketball-Reference, which gives each player a single position, lists ${D.brefCenters} players at center.`],
   ['What is the difference between C, C-F and F-C?', `They are NBA.com roster listings. C means the player is listed only at center. In a two-position listing the first position comes first in his role, so C-F is a center who also plays forward and F-C is a forward who also plays center. This season there are ${list(grpTxt)}.`],
   ['Who is the best center in the NBA right now?', `By this season's numbers, ${topPts[0].name} leads all centers in scoring at ${topPts[0].pts} points a game, ${topReb[0].name} leads in rebounding at ${topReb[0].trb} and ${topBlk[0].name} leads in blocks at ${topBlk[0].blk} (minimum 10 games, Basketball-Reference).${jokicMvp ? ` Nikola Jokić has won ${jokicMvp} MVP awards, the most of any active center.` : ''}`],
@@ -110,17 +123,27 @@ const plain = s => s.replace(/<[^>]+>/g, '');
 const body = `
 <div class="article-callout">
 <span class="callout-label">QUICK ANSWER</span>
-<p><strong>${N} players</strong> on 2026-27 NBA rosters are listed at center on NBA.com, as of ${DATA_DATE}: <strong>${by.C.length}</strong> pure centers (C), <strong>${by['C-F'].length}</strong> center-forwards (C-F) and <strong>${by['F-C'].length}</strong> forward-centers (F-C). The top-scoring centers this season are ${list(famous.map(p => `<strong>${esc(p.name)}</strong> (${p.pts} PPG)`))}.</p>
+<p>NBA centers are the "5" in a lineup: usually a team's tallest player, who protects the rim, rebounds and scores close to the basket. <strong>${N} players</strong> on 2026-27 NBA rosters are listed at center on NBA.com, as of ${DATA_DATE}: <strong>${by.C.length}</strong> pure centers (C), <strong>${by['C-F'].length}</strong> center-forwards (C-F) and <strong>${by['F-C'].length}</strong> forward-centers (F-C). The top-scoring centers this season are ${list(famous.map(p => `<strong>${esc(p.name)}</strong> (${p.pts} PPG)`))}.</p>
 </div>
 <img class="hero-image" src="${IMG}" width="1280" height="720" alt="Bar chart of the ten top-scoring NBA centers in 2026-27, led by ${esc(topPts[0].name)} at ${topPts[0].pts} points per game" loading="eager" fetchpriority="high"/>
 <p class="article-caption">The 10 top scorers among players listed at C, C-F or F-C (minimum 10 games). Chart by NBA GRID from Basketball-Reference stats.</p>
 
 <p>When people ask who the NBA centers are, they usually get one of two things: a ranked top 10 from an opinion column, or a raw stats table. This page gives you the whole position instead. It has every player listed at center on all 30 rosters, each team's starting center, this season's real numbers and the greatest centers in league history.</p>
 
-${H2('Starting Center for Every NBA Team', 'by-team')}
-<p>For each team, this is the listed center (C, C-F or F-C) with the most starts for that team in 2026-27, followed by how many centers are on its roster.${zeroTeams.length ? ` ${list(zeroTeams)} ${zeroTeams.length === 1 ? 'has' : 'have'} no player listed at center on NBA.com, so a forward fills the role.` : ''}${noStarter.length > zeroTeams.length ? ` Where no listed center has started a game, the cell is empty.` : ''}</p>
-${table(['Team', 'Starting Center', 'Starts', 'PPG', 'RPG', 'Centers'], teamTable)}
-<p class="article-caption">Starts (GS) for the current team and per-game stats from Basketball-Reference, ${DATA_DATE}. Positions from NBA.com team rosters. A team can start a player listed as a forward at center; this table only counts players NBA.com lists at center.</p>
+${H2('Top 10 NBA Centers Right Now (2026-27)', 'top-10')}
+<p>This ranking orders centers by Box Plus/Minus (BPM), Basketball-Reference's estimate of points per 100 possessions a player adds over a league-average player, among the ${ranked.length} centers with at least ${MIN_G} games and ${MIN_MPG} minutes a game. Data as of ${DATA_DATE}.</p>
+${table(RANK_HEADS, rankRows(top10, 1))}
+<p class="article-caption">BPM and Win Shares (WS) from the advanced stats on Basketball-Reference team pages, ${DATA_DATE}; per-game stats from its season totals. For traded players, BPM is the minutes-weighted average of each team stint and WS is the sum. Positions from NBA.com rosters.</p>
+${H3('Centers 11-30', 'top-30')}
+${table(RANK_HEADS, rankRows(next20, 11))}
+<p class="article-caption">Same criterion and sources as the top 10.</p>
+
+${H2('NBA Center Stat Leaders 2026-27', 'leaders')}
+<p>The top five centers in each category, per game, among players listed at C, C-F or F-C with at least 10 games.</p>
+${table(['#', 'Points', 'Rebounds', 'Assists', 'Blocks'], leadRows)}
+<p class="article-caption">Per-game averages from Basketball-Reference season totals, ${DATA_DATE}.</p>
+<p>Among centers with at least 10 games, the top scorers are ${list(topPts.slice(0, 3).map(p => plv(p, `${p.pts} points a game`)))}. The leading rebounders are ${list(topReb.slice(0, 3).map(p => plv(p, `${p.trb} a game`)))}, and the top shot-blockers are ${list(topBlk.slice(0, 3).map(p => plv(p, `${p.blk} a game`)))}.</p>
+${jokicNow && jokicNow.g ? `<p><strong>Nikola Jokić</strong>${jokicMvp ? `, a ${jokicMvp}-time MVP,` : ''} is averaging ${jokicNow.pts} points and ${jokicNow.trb} rebounds in ${jokicNow.g} games for the ${TEAMS[jokicNow.team]}.</p>` : ''}
 
 ${H2('Every NBA Center in 2026-27', 'list')}
 <p>The three tables below follow NBA.com's position listings. Heights are from Basketball-Reference rosters, the same source as our ${int('/blog/6-10-nba-players/', `6'10"`)} and ${int('/blog/6-11-nba-players/', `6'11"`)} lists, and the stats are real 2026-27 per-game averages, sorted by points. The average listed height of the ${N} centers is about <strong>${AVG_TXT}</strong>, ranging from ${esc(shortest.name)} (${shortest.htShow}) to ${list(tallestAll.map(p => esc(p.name)))} (${tallest.htShow}).</p>
@@ -129,7 +152,7 @@ ${H2('Every NBA Center in 2026-27', 'list')}
 <p id="c-none" class="text-on-surface-variant mt-sm" hidden>No center matches that search.</p>
 ${GROUPS.map(([k, label, what]) => `${H3(`${label}: ${by[k].length}`, 'pos-' + k.toLowerCase())}
 <p>${by[k].length} players are ${what} on NBA.com.</p>
-${table(['Player', 'Team', 'Ht.', 'G', 'PPG', 'RPG', 'BPG'], rowsOf(by[k]), 'c-' + k.toLowerCase())}`).join('\n')}
+${table(['Player', 'Team', 'Ht.', 'G', 'PPG', 'RPG', 'APG', 'BPG'], rowsOf(by[k]), 'c-' + k.toLowerCase())}`).join('\n')}
 <script>
 (function () {
   var f = document.getElementById('c-filter'), none = document.getElementById('c-none');
@@ -144,9 +167,10 @@ ${table(['Player', 'Team', 'Ht.', 'G', 'PPG', 'RPG', 'BPG'], rowsOf(by[k]), 'c-'
 </script>
 <p class="article-caption">Positions from NBA.com team rosters, ${DATA_DATE}; only players on a roster that day are included. Heights from Basketball-Reference rosters. Stats are 2026-27 per-game averages computed from Basketball-Reference season totals; for traded players they cover all teams this season.</p>
 
-${H2('The Best Centers This Season', 'leaders')}
-<p>Among centers with at least 10 games, the top scorers are ${list(topPts.slice(0, 3).map(p => plv(p, `${p.pts} points a game`)))}. The leading rebounders are ${list(topReb.slice(0, 3).map(p => plv(p, `${p.trb} a game`)))}, and the top shot-blockers are ${list(topBlk.slice(0, 3).map(p => plv(p, `${p.blk} a game`)))}.</p>
-${jokicNow && jokicNow.g ? `<p><strong>Nikola Jokić</strong>${jokicMvp ? `, a ${jokicMvp}-time MVP,` : ''} is averaging ${jokicNow.pts} points and ${jokicNow.trb} rebounds in ${jokicNow.g} games for the ${TEAMS[jokicNow.team]}.</p>` : ''}
+${H2('Starting Center for Every NBA Team', 'by-team')}
+<p>For each team, this is the listed center (C, C-F or F-C) with the most starts for that team in 2026-27, followed by how many centers are on its roster.${zeroTeams.length ? ` ${list(zeroTeams)} ${zeroTeams.length === 1 ? 'has' : 'have'} no player listed at center on NBA.com, so a forward fills the role.` : ''}${noStarter.length > zeroTeams.length ? ` Where no listed center has started a game, the cell is empty.` : ''}</p>
+${table(['Team', 'Starting Center', 'Starts', 'PPG', 'RPG', 'APG', 'Centers'], teamTable)}
+<p class="article-caption">Starts (GS) for the current team and per-game stats from Basketball-Reference, ${DATA_DATE}. Positions from NBA.com team rosters. A team can start a player listed as a forward at center; this table only counts players NBA.com lists at center.</p>
 
 ${H2('What Does a Center Do?')}
 <p>The center is traditionally a team's tallest player and works closest to the basket. On defense, he protects the rim and finishes possessions with rebounds. On offense, he sets screens, rolls to the rim and scores inside. Today's centers stretch that job description: some run the offense from the top of the key, and many take threes. That's one reason NBA.com lists so many players at C-F or F-C. In this season's numbers, the ${by.C.length} pure centers average ${(by.C.filter(p => p.g >= 10).reduce((a, p) => a + +p.trb, 0) / Math.max(1, by.C.filter(p => p.g >= 10).length)).toFixed(1)} rebounds a game (minimum 10 games).</p>
