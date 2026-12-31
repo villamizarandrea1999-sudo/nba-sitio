@@ -1,0 +1,432 @@
+{
+ "asOf": "2026-12-31",
+ "legends": [
+  {
+   "id": "abdulka01",
+   "name": "Kareem Abdul-Jabbar",
+   "pos": "Center",
+   "ht": "7-2",
+   "bling": [
+    "Hall of Fame",
+    "19x All Star",
+    "2x Scoring Champ",
+    "1975-76 TRB Champ",
+    "4x BLK Champ",
+    "6x NBA Champ",
+    "15x All-NBA",
+    "11x All-Defensive",
+    "1969-70 All-Rookie",
+    "1969-70 ROY",
+    "2x Finals MVP",
+    "6x MVP",
+    "NBA 75th Anniv. Team",
+    "2x MBWA NBA MVP",
+    "1969-70 MBWA NBA ROY"
+   ]
+  },
+  {
+   "id": "russebi01",
+   "name": "Bill Russell",
+   "pos": "Center",
+   "ht": "6-10",
+   "bling": [
+    "Hall of Fame",
+    "12x All Star",
+    "4x TRB Champ",
+    "11x NBA Champ",
+    "11x All-NBA",
+    "5x MVP",
+    "1962-63 AS MVP",
+    "1968-69 All-Defensive",
+    "NBA 75th Anniv. Team",
+    "4x USBWA MVP",
+    "2x MBWA NBA MVP"
+   ]
+  },
+  {
+   "id": "chambwi01",
+   "name": "Wilt Chamberlain",
+   "pos": "Center",
+   "ht": "7-1",
+   "bling": [
+    "Hall of Fame",
+    "13x All Star",
+    "7x Scoring Champ",
+    "11x TRB Champ",
+    "1967-68 AST Champ",
+    "2x NBA Champ",
+    "10x All-NBA",
+    "1959-60 AS MVP",
+    "4x MVP",
+    "1959-60 ROY",
+    "2x All-Defensive",
+    "1971-72 Finals MVP",
+    "NBA 75th Anniv. Team",
+    "3x USBWA MVP",
+    "5x MBWA NBA MVP",
+    "1959-60 MBWA NBA ROY"
+   ]
+  },
+  {
+   "id": "onealsh01",
+   "name": "Shaquille O'Neal",
+   "pos": "Center",
+   "ht": "7-1",
+   "bling": [
+    "Hall of Fame",
+    "15x All Star",
+    "2x Scoring Champ",
+    "4x NBA Champ",
+    "14x All-NBA",
+    "1992-93 All-Rookie",
+    "1992-93 ROY",
+    "3x All-Defensive",
+    "3x AS MVP",
+    "3x Finals MVP",
+    "1999-00 MVP",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "olajuha01",
+   "name": "Hakeem Olajuwon",
+   "pos": "Center",
+   "ht": "7-0",
+   "bling": [
+    "Hall of Fame",
+    "12x All Star",
+    "2x TRB Champ",
+    "3x BLK Champ",
+    "2x NBA Champ",
+    "12x All-NBA",
+    "9x All-Defensive",
+    "1984-85 All-Rookie",
+    "2x Def. POY",
+    "2x Finals MVP",
+    "1993-94 MVP",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "duncati01",
+   "name": "Tim Duncan",
+   "pos": "Center and Power Forward",
+   "ht": "6-11",
+   "bling": [
+    "Hall of Fame",
+    "15x All Star",
+    "5x NBA Champ",
+    "15x All-NBA",
+    "15x All-Defensive",
+    "1997-98 All-Rookie",
+    "1997-98 ROY",
+    "3x Finals MVP",
+    "1999-00 AS MVP",
+    "2x MVP",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "malonmo01",
+   "name": "Moses Malone",
+   "pos": "Center and Power Forward",
+   "ht": "6-10",
+   "bling": [
+    "Hall of Fame",
+    "13x All Star",
+    "6x TRB Champ",
+    "1983 NBA Champ",
+    "8x All-NBA",
+    "1974-75 All-Rookie",
+    "2x All-Defensive",
+    "3x MVP",
+    "1982-83 Finals MVP",
+    "ABA All-Time Team",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "robinda01",
+   "name": "David Robinson",
+   "pos": "Center",
+   "ht": "7-1",
+   "bling": [
+    "Hall of Fame",
+    "10x All Star",
+    "1993-94 Scoring Champ",
+    "1990-91 TRB Champ",
+    "1991-92 BLK Champ",
+    "2x NBA Champ",
+    "10x All-NBA",
+    "8x All-Defensive",
+    "1989-90 All-Rookie",
+    "1989-90 ROY",
+    "1991-92 Def. POY",
+    "1994-95 MVP",
+    "2000-01 Sportsmanship",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "jokicni01",
+   "name": "Nikola Jokić",
+   "pos": "Center",
+   "ht": "6-11",
+   "bling": [
+    "8x All Star",
+    "2025-26 TRB Champ",
+    "2025-26 AST Champ",
+    "2023 NBA Champ",
+    "8x All-NBA",
+    "2015-16 All-Rookie",
+    "3x MVP",
+    "2022-23 WCF MVP",
+    "2022-23 Finals MVP"
+   ]
+  },
+  {
+   "id": "ewingpa01",
+   "name": "Patrick Ewing",
+   "pos": "Center and Power Forward",
+   "ht": "7-0",
+   "bling": [
+    "Hall of Fame",
+    "11x All Star",
+    "7x All-NBA",
+    "1985-86 All-Rookie",
+    "1985-86 ROY",
+    "3x All-Defensive",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "mikange01",
+   "name": "George Mikan",
+   "pos": "Center",
+   "ht": "6-10",
+   "bling": [
+    "Hall of Fame",
+    "4x All Star",
+    "3x Scoring Champ",
+    "1952-53 TRB Champ",
+    "5x BAA/NBA Champ",
+    "6x All-BAA/NBA",
+    "1952-53 AS MVP",
+    "NBA 75th Anniv. Team",
+    "2x MBWA NBA MVP"
+   ]
+  },
+  {
+   "id": "embiijo01",
+   "name": "Joel Embiid",
+   "pos": "Center",
+   "ht": "7-0",
+   "bling": [
+    "7x All Star",
+    "2x Scoring Champ",
+    "5x All-NBA",
+    "2016-17 All-Rookie",
+    "3x All-Defensive",
+    "2022-23 MVP"
+   ]
+  },
+  {
+   "id": "reedwi01",
+   "name": "Willis Reed",
+   "pos": "Center and Power Forward",
+   "ht": "6-10",
+   "bling": [
+    "Hall of Fame",
+    "7x All Star",
+    "2x NBA Champ",
+    "5x All-NBA",
+    "1964-65 All-Rookie",
+    "1964-65 ROY",
+    "1969-70 All-Defensive",
+    "1969-70 AS MVP",
+    "2x Finals MVP",
+    "1969-70 MVP",
+    "NBA 75th Anniv. Team",
+    "2x MBWA NBA MVP",
+    "1964-65 MBWA NBA ROY"
+   ]
+  },
+  {
+   "id": "cowenda01",
+   "name": "Dave Cowens",
+   "pos": "Center and Power Forward",
+   "ht": "6-9",
+   "bling": [
+    "Hall of Fame",
+    "8x All Star",
+    "2x NBA Champ",
+    "3x All-NBA",
+    "1970-71 All-Rookie",
+    "1970-71 ROY",
+    "1972-73 AS MVP",
+    "1972-73 MVP",
+    "3x All-Defensive",
+    "NBA 75th Anniv. Team",
+    "1974-75 MBWA NBA MVP",
+    "1970-71 MBWA NBA ROY"
+   ]
+  },
+  {
+   "id": "unselwe01",
+   "name": "Wes Unseld",
+   "pos": "Center",
+   "ht": "6-7",
+   "bling": [
+    "Hall of Fame",
+    "5x All Star",
+    "1974-75 TRB Champ",
+    "1978 NBA Champ",
+    "1968-69 All-NBA",
+    "1968-69 All-Rookie",
+    "1968-69 MVP",
+    "1968-69 ROY",
+    "1977-78 Finals MVP",
+    "NBA 75th Anniv. Team",
+    "1968-69 MBWA NBA ROY"
+   ]
+  },
+  {
+   "id": "waltobi01",
+   "name": "Bill Walton",
+   "pos": "Center",
+   "ht": "6-11",
+   "bling": [
+    "Hall of Fame",
+    "2x All Star",
+    "1976-77 TRB Champ",
+    "1976-77 BLK Champ",
+    "2x NBA Champ",
+    "2x All-NBA",
+    "2x All-Defensive",
+    "1976-77 Finals MVP",
+    "1977-78 MVP",
+    "1985-86 Sixth Man",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "howardw01",
+   "name": "Dwight Howard",
+   "pos": "Center and Power Forward",
+   "ht": "6-10",
+   "bling": [
+    "Hall of Fame",
+    "8x All Star",
+    "5x TRB Champ",
+    "2x BLK Champ",
+    "2020 NBA Champ",
+    "8x All-NBA",
+    "2004-05 All-Rookie",
+    "5x All-Defensive",
+    "3x Def. POY"
+   ]
+  },
+  {
+   "id": "mutomdi01",
+   "name": "Dikembe Mutombo",
+   "pos": "Center",
+   "ht": "7-2",
+   "bling": [
+    "Hall of Fame",
+    "8x All Star",
+    "2x TRB Champ",
+    "3x BLK Champ",
+    "3x All-NBA",
+    "1991-92 All-Rookie",
+    "6x All-Defensive",
+    "4x Def. POY"
+   ]
+  },
+  {
+   "id": "mournal01",
+   "name": "Alonzo Mourning",
+   "pos": "Center and Power Forward",
+   "ht": "6-10",
+   "bling": [
+    "Hall of Fame",
+    "7x All Star",
+    "2x BLK Champ",
+    "2006 NBA Champ",
+    "2x All-NBA",
+    "1992-93 All-Rookie",
+    "2x All-Defensive",
+    "2x Def. POY"
+   ]
+  },
+  {
+   "id": "parisro01",
+   "name": "Robert Parish",
+   "pos": "Center",
+   "ht": "7-1",
+   "bling": [
+    "Hall of Fame",
+    "9x All Star",
+    "4x NBA Champ",
+    "2x All-NBA",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "thurmna01",
+   "name": "Nate Thurmond",
+   "pos": "Center and Power Forward",
+   "ht": "6-11",
+   "bling": [
+    "Hall of Fame",
+    "7x All Star",
+    "1963-64 All-Rookie",
+    "5x All-Defensive",
+    "NBA 75th Anniv. Team"
+   ]
+  },
+  {
+   "id": "bellawa01",
+   "name": "Walt Bellamy",
+   "pos": "Center",
+   "ht": "6-11",
+   "bling": [
+    "Hall of Fame",
+    "4x All Star",
+    "1961-62 ROY",
+    "1961-62 MBWA NBA ROY"
+   ]
+  },
+  {
+   "id": "gasolpa01",
+   "name": "Pau Gasol",
+   "pos": "Center and Power Forward",
+   "ht": "7-0",
+   "bling": [
+    "Hall of Fame",
+    "6x All Star",
+    "2x NBA Champ",
+    "4x All-NBA",
+    "2001-02 All-Rookie",
+    "2001-02 ROY"
+   ]
+  },
+  {
+   "id": "mcadobo01",
+   "name": "Bob McAdoo",
+   "pos": "Center and Power Forward",
+   "ht": "6-9",
+   "bling": [
+    "Hall of Fame",
+    "5x All Star",
+    "3x Scoring Champ",
+    "2x NBA Champ",
+    "2x All-NBA",
+    "1972-73 All-Rookie",
+    "1972-73 ROY",
+    "1974-75 MVP",
+    "NBA 75th Anniv. Team",
+    "1972-73 MBWA NBA ROY"
+   ]
+  }
+ ]
+}

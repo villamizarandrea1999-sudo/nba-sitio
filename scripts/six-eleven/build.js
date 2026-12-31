@@ -155,6 +155,7 @@ ${H2(`Is 6'11" Tall for the NBA?`, 'is-6-11-tall')}
 ${table(['Position', 'Average Height', 'Players'], avgRows)}
 <p class="article-caption">Averages of listed heights on 2026-27 team rosters via Basketball-Reference, ${ROSTER_DATE}, by each player's listed position.</p>
 <p>So 6'11" is ${vsC}, and taller than the average power forward (${fmtIn(avgOf('PF'))}). One inch down, ${int('/blog/6-10-nba-players/', `6'10"`)} is a mix of centers and power forwards; at ${int('/blog/6-9-nba-players/', `6'9"`)} and ${int('/blog/6-7-nba-players/', `6'7"`)} the lists fill up with forwards and wings. For the extremes, see the ${int('/blog/tallest-nba-player-right-now/', 'tallest NBA player right now')} and the ${int('/blog/shortest-nba-player/', 'shortest NBA player')}, or check ${int('/blog/how-many-nba-players-are-there/', 'how many NBA players there are')}.</p>
+<p>At 6'11", most players are centers. See ${int('/blog/who-are-nba-centers/', 'every NBA center in 2026-27')}, with each team's starting center and this season's stats.</p>
 
 <div class="article-callout">
 <span class="callout-label">PLAY TODAY'S GRID</span>

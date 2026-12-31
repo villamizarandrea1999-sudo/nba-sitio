@@ -154,6 +154,7 @@ ${table(['Position', 'Average Height', 'Players'], avgRows)}
 <p class="article-caption">Averages of listed heights on 2026-27 team rosters via Basketball-Reference, ${ROSTER_DATE}, by each player's listed position.</p>
 <p>A 6'10" player is taller than the average power forward (${fmtIn(avgOf('PF'))}) and a bit shorter than the average center (${fmtIn(avgOf('C'))}). Go down to ${int('/blog/6-9-nba-players/', `6'9"`)} or ${int('/blog/6-7-nba-players/', `6'7"`)} and the lists fill up with forwards and wings. For the extremes, see the ${int('/blog/tallest-nba-player-right-now/', 'tallest NBA player right now')} and the ${int('/blog/shortest-nba-player/', 'shortest NBA player')}, or check ${int('/blog/how-many-nba-players-are-there/', 'how many NBA players there are')}.</p>
 <p>One inch taller, see ${int('/blog/6-11-nba-players/', `every 6'11" NBA player`)} this season.</p>
+<p>Many 6'10" players are centers. For the full position, see ${int('/blog/who-are-nba-centers/', 'every NBA center in 2026-27')}, with each team's starting center.</p>
 
 <div class="article-callout">
 <span class="callout-label">PLAY TODAY'S GRID</span>
