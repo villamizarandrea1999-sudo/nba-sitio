@@ -150,6 +150,7 @@ ${H2(TOP ? `6'7" Is the NBA's Most Common Height` : `6'7" Is the NBA's Median (a
 <p>Three inches up, at 6'10", it's almost all centers and power forwards: here's <a href="/blog/6-10-nba-players/" class="text-primary underline">every 6'10" NBA player</a> this season.</p>
 <p>And at 6'11", here's <a href="/blog/6-11-nba-players/" class="text-primary underline">every 6'11" NBA player</a>, from Nikola Jokić to Kevin Durant.</p>
 <p>One inch taller, here's <a href="/blog/6-8-nba-players/" class="text-primary underline">every 6'8" NBA player</a> in 2026-27.</p>
+<p>One inch shorter, here's <a href="/blog/6-6-nba-players/" class="text-primary underline">every 6'6" NBA player</a> in 2026-27, including Shai Gilgeous-Alexander, Kawhi Leonard and Jimmy Butler.</p>
 
 ${H2(`Every 6'7" NBA Player in 2026-27`)}
 <p>Here's the full list, sorted by team. ${TW} of the ${N} are on two-way contracts, so they split time between the big club and its G League affiliate. ${teamSentence}${zeroSentence} The oldest is ${oldest.name} (${oldest.age}); the youngest is ${youngest.name} (${youngest.age}).</p>

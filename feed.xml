@@ -6,7 +6,15 @@
     <description>NBA news, injuries, trades, matchup hubs, guides and daily NBA puzzles.</description>
     <language>en-us</language>
     <atom:link href="https://nba-grid.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 16:04:57 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:38:20 GMT</lastBuildDate>
+    <item>
+      <title>6'6 NBA Players in 2026-27</title>
+      <link>https://nba-grid.com/blog/6-6-nba-players/</link>
+      <guid isPermaLink="true">https://nba-grid.com/blog/6-6-nba-players/</guid>
+      <pubDate>Fri, 01 Jan 2027 23:38:20 GMT</pubDate>
+      <description>Every NBA player listed at 6'6 in 2026-27 with real stats, the best 6-foot-6 players of all time, and how 6'6 compares in today's NBA.</description>
+      <enclosure url="https://nba-grid.com/assets/images/6-6-nba-players-height-chart.jpg" type="image/jpeg" length="0"/>
+    </item>
     <item>
       <title>Who Are the NBA Centers? Every Center in 2026-27</title>
       <link>https://nba-grid.com/blog/who-are-nba-centers/</link>
@@ -158,14 +166,6 @@
       <pubDate>Sat, 31 Oct 2026 16:42:47 GMT</pubDate>
       <description>Jalen Williams had surgery on a fractured left fibula and ankle ligaments. The latest Thunder injury update, return timeline and what it means for OKC.</description>
       <enclosure url="https://nba-grid.com/assets/images/jalen-williams-thunder.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Anthony Edwards Injury Update: Timberwolves Star Has Knee Surgery, Expected to Miss Up to Two Months</title>
-      <link>https://nba-grid.com/blog/anthony-edwards-injury/</link>
-      <guid isPermaLink="true">https://nba-grid.com/blog/anthony-edwards-injury/</guid>
-      <pubDate>Fri, 30 Oct 2026 03:52:51 GMT</pubDate>
-      <description>Anthony Edwards had right-knee surgery and is expected to miss up to two months. The latest Timberwolves injury update, return timeline and what it means.</description>
-      <enclosure url="https://nba-grid.com/assets/images/anthony-edwards-timberwolves.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
