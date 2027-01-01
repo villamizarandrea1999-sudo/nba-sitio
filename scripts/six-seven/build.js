@@ -6,10 +6,11 @@ const ROOT = path.resolve(__dirname, '../..');
 const PUB = '2026-11-05', PUB_H = 'November 5, 2026';
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'roster-all.json'), 'utf8'));
 // Page edit date (byline + dateModified); the data dates below (UPD, STATS_DATE) come from the data files.
-const UPDATED = '2026-12-25', UPDATED_H = 'December 25, 2026';
+const UPDATED = process.argv[2] || '2026-12-25'; // run with the edit time (Windows clock, ET)
+const UPDATED_H = new Date(UPDATED.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const ASOF = new Date(DATA.asOf + 'T12:00:00');
-// 2026-27 per-game stats (PPG/RPG) from Basketball-Reference, shared with the 6'9" page: node scripts/six-nine/fetch.js
-const ST = JSON.parse(fs.readFileSync(path.join(__dirname, '../six-nine/data.json'), 'utf8'));
+// 2026-27 stats (PPG/RPG/APG, BPM, WS) from Basketball-Reference, this page's own snapshot: node scripts/six-seven/fetch-stats.js
+const ST = JSON.parse(fs.readFileSync(path.join(__dirname, 'stats.json'), 'utf8'));
 const STATS_DATE = new Date(ST.asOf + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 // players on current rosters that Basketball-Reference does not list yet: height from ESPN's roster
 const FALLBACK = [{ name: 'Dylan Cardwell', team: 'SAC', inches: 82 }];
@@ -56,7 +57,13 @@ const MIN_G = 10, qualified = P.filter(p => st(p) && st(p).g >= MIN_G);
 const topPts = [...qualified].sort((a, b) => st(b).pts - st(a).pts), topReb = [...qualified].sort((a, b) => st(b).trb - st(a).trb);
 const sgSorted = [...sgs].sort((a, b) => (st(b) ? +st(b).pts : -1) - (st(a) ? +st(a).pts : -1));
 const noGames = P.filter(p => !st(p));
-if (!topPts.length || !sgSorted.length || !st(sgSorted[0])) throw new Error('stats missing: rerun scripts/six-nine/fetch.js');
+if (!topPts.length || !sgSorted.length || !st(sgSorted[0])) throw new Error('stats missing: rerun scripts/six-seven/fetch-stats.js');
+// "right now" ranking: Box Plus/Minus (Basketball-Reference), min. 15 games and 20 minutes a game, ties broken by Win Shares
+const R_G = 15, R_MPG = 20;
+const ranked = P.filter(p => st(p) && st(p).g >= R_G && +st(p).mpg >= R_MPG && st(p).bpm !== '').sort((a, b) => st(b).bpm - st(a).bpm || st(b).ws - st(a).ws);
+const rank10 = ranked.slice(0, 10);
+if (rank10.length < 10) throw new Error('fewer than 10 ranked 6-7 players');
+console.log('BPM top 10:', rank10.map(p => `${p.name} ${st(p).bpm}`).join('; '), '| eligible', ranked.length);
 console.log({ N, TW, maxTeam, topTeams, zero, oldest: oldest.name + ' ' + oldest.age, youngest: youngest.name + ' ' + youngest.age, pg: pgs.map(g => g.name), sg: sgs.map(g => g.name) });
 
 // ---------- chart ----------
@@ -88,6 +95,7 @@ async function chart() {
 const title = "6'7 NBA Players: Full 2026-27 List by Team + Best 6-7s Ever";
 const desc = `Every NBA player listed at 6'7" this season, team by team, plus the best 6'7" players right now and of all time, and where the "6-7" meme comes from.`;
 const faqs = [
+  [`How many NBA players are 6 ft 7?`, `${N} players on 2026-27 NBA rosters are listed at 6 ft 7 in (6'7") as of ${UPD}, out of ${TOTAL} rostered players, two-way contracts included (${TW} of the ${N} are on two-way deals). Heights are from the team rosters on Basketball-Reference.`],
   [`Which NBA players are 6'7"?`, `${N} players on 2026-27 NBA rosters are listed at 6'7" as of ${UPD}, including LaMelo Ball, OG Anunoby, Khris Middleton, Amen and Ausar Thompson, Dyson Daniels and Brandon Miller. ${TW} of the ${N} are on two-way contracts.`],
   [`Is 6'7" tall for an NBA player?`, `Not by NBA standards. 6'7" is right in the middle: it's the league's median height and ${TOP ? 'its most common one' : 'tied for its most common one'} this season. Of ${TOTAL} rostered players, ${BELOW} are shorter and ${ABOVE} are taller, and the average listing is about ${AVG_TXT}.`],
   [`Who is the best 6'7" NBA player of all time?`, `Julius Erving has the best case. Dr. J made 11 NBA All-Star teams, won the 1981 NBA MVP plus three ABA MVPs, and took home three titles (two ABA, one NBA). Rick Barry, Clyde Drexler and Paul Pierce are 6'7" Hall of Famers too.`],
@@ -102,7 +110,8 @@ const faqs = [
 const lastName = n => n.split(' ').slice(-1)[0];
 const sorted = [...P].sort((a, b) => TEAMS[a.team].localeCompare(TEAMS[b.team]) || lastName(a.name).localeCompare(lastName(b.name)));
 const tr = (i, len) => i < len - 1 ? ' class="border-b border-on-surface-variant/20"' : '';
-const rows = sorted.map((p, i) => `<tr${tr(i, sorted.length)}><td class="py-2 pr-4"><strong>${esc(p.name)}</strong>${p.tw ? ' <span class="text-xs">(two-way)</span>' : ''}</td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${p.pos}</td><td class="py-2 pr-4">${p.age}</td><td class="py-2 pr-4">${p.exp === 'R' ? 'Rookie' : p.exp}</td><td class="py-2 pr-4">${st(p) ? st(p).pts : '—'}</td><td class="py-2">${st(p) ? st(p).trb : '—'}</td></tr>`).join('\n');
+const rows = sorted.map((p, i) => `<tr${tr(i, sorted.length)}><td class="py-2 pr-4"><strong>${esc(p.name)}</strong>${p.tw ? ' <span class="text-xs">(two-way)</span>' : ''}</td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${p.pos}</td><td class="py-2 pr-4">${p.age}</td><td class="py-2 pr-4">${p.exp === 'R' ? 'Rookie' : p.exp}</td><td class="py-2 pr-4">${st(p) ? st(p).pts : '—'}</td><td class="py-2 pr-4">${st(p) ? st(p).trb : '—'}</td><td class="py-2">${st(p) ? st(p).ast : '—'}</td></tr>`).join('\n');
+const rankRows = rank10.map((p, i) => `<tr${tr(i, rank10.length)}><td class="py-2 pr-4">${i + 1}</td><td class="py-2 pr-4"><strong>${esc(p.name)}</strong></td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${p.pos}</td><td class="py-2 pr-4"><strong>${st(p).bpm}</strong></td><td class="py-2 pr-4">${st(p).ws}</td><td class="py-2 pr-4">${st(p).pts}</td><td class="py-2 pr-4">${st(p).trb}</td><td class="py-2">${st(p).ast}</td></tr>`).join('\n');
 const sgRows = sgSorted.map((p, i) => `<tr${tr(i, sgSorted.length)}><td class="py-2 pr-4"><strong>${esc(p.name)}</strong>${p.tw ? ' <span class="text-xs">(two-way)</span>' : ''}</td><td class="py-2 pr-4">${TEAMS[p.team]}</td><td class="py-2 pr-4">${st(p) ? st(p).g : 0}</td><td class="py-2 pr-4">${st(p) ? st(p).pts : '—'}</td><td class="py-2">${st(p) ? st(p).trb : '—'}</td></tr>`).join('\n');
 const posRows = posOrder.map((k, i) => `<tr${tr(i, posOrder.length)}><td class="py-2 pr-4"><strong>${POS_NAME[k][0].toUpperCase() + POS_NAME[k].slice(1)}</strong> (${k})</td><td class="py-2 pr-4">${byPos[k].length}</td><td class="py-2">${Math.round(byPos[k].length / N * 100)}%</td></tr>`).join('\n');
 const avgRows = posAvg.map(([k, a, n], i) => `<tr${tr(i, posAvg.length)}><td class="py-2 pr-4"><strong>${POS_NAME[k][0].toUpperCase() + POS_NAME[k].slice(1)}</strong></td><td class="py-2 pr-4">${fmtIn(a)}</td><td class="py-2">${n}</td></tr>`).join('\n');
@@ -138,7 +147,7 @@ const zeroSentence = zero.length ? ` ${list(zero)} ${zero.length === 1 ? 'is the
 const body = `
 <div class="article-callout">
 <span class="callout-label">QUICK ANSWER</span>
-<p><strong>${N} players</strong> on 2026-27 NBA rosters are listed at <strong>6'7"</strong>${TOP ? ', more than at any other height' : `, ${modeClaim}`}. The best known include <strong>LaMelo Ball</strong>, <strong>OG Anunoby</strong>, <strong>Khris Middleton</strong> and the <strong>Thompson twins</strong>. The greatest 6'7" player ever is <strong>Julius Erving</strong>.</p>
+<p><strong>${N} players</strong> on 2026-27 NBA rosters are listed at <strong>6'7"</strong> as of ${UPD}${TOP ? ', more than at any other height' : `, ${modeClaim}`}. The best known include <strong>LaMelo Ball</strong>, <strong>OG Anunoby</strong>, <strong>Khris Middleton</strong> and the <strong>Thompson twins</strong>. The greatest 6'7" player ever is <strong>Julius Erving</strong>.</p>
 </div>
 <img class="hero-image" src="${IMG}" width="1280" height="720" alt="Bar chart of NBA players by listed height in 2026-27, with 6 foot 7 at ${N} players${TIED ? ', tied for the tallest bar' : ', the tallest bar'}" loading="eager" fetchpriority="high"/>
 <p class="article-caption">6'7" is ${TOP ? 'the peak of' : 'tied for the peak of'} the league's height curve: ${N} of ${TOTAL} rostered players. Chart by NBA GRID from team rosters on Basketball-Reference.</p>
@@ -154,11 +163,29 @@ ${H2(TOP ? `6'7" Is the NBA's Most Common Height` : `6'7" Is the NBA's Median (a
 
 ${H2(`Every 6'7" NBA Player in 2026-27`)}
 <p>Here's the full list, sorted by team. ${TW} of the ${N} are on two-way contracts, so they split time between the big club and its G League affiliate. ${teamSentence}${zeroSentence} The oldest is ${oldest.name} (${oldest.age}); the youngest is ${youngest.name} (${youngest.age}).</p>
-${table(['Player', 'Team', 'Pos.', 'Age', 'NBA Seasons', 'PPG', 'RPG'], rows)}
+<div class="mt-md"><label for="h-filter" class="font-label-caps text-xs text-on-surface-variant">Search the list</label>
+<input id="h-filter" type="search" placeholder="Player or team" autocomplete="off" class="mt-1 w-full md:w-80 border border-on-surface-variant/40 rounded px-3 py-2 text-base bg-surface"/></div>
+${table(['Player', 'Team', 'Pos.', 'Age', 'NBA Seasons', 'PPG', 'RPG', 'APG'], rows).replace('<table', '<table id="h-table"')}
+<p id="h-none" class="text-on-surface-variant" hidden>No 6'7" player matches that search.</p>
+<script>
+(function () {
+  var f = document.getElementById('h-filter'), rows = document.querySelectorAll('#h-table tbody tr'), none = document.getElementById('h-none');
+  f.addEventListener('input', function () {
+    var q = f.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), n = 0;
+    rows.forEach(function (r) { var hit = !q || r.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
+    none.hidden = n > 0;
+  });
+})();
+</script>
 <p class="article-caption">Heights as listed on 2026-27 team rosters via Basketball-Reference, checked ${UPD}. Only players on a roster that day are included. Ages as of ${UPD}. "NBA Seasons" counts prior seasons of experience. Rosters move with every trade and signing, so I'll keep this list updated through the season. PPG and RPG are 2026-27 per-game averages via Basketball-Reference as of ${STATS_DATE}; a dash means no games played this season. For traded players, stats cover all teams.</p>
 <p>On the court this season, <strong>${topPts[0].name}</strong> leads the 6'7" group in scoring at ${st(topPts[0]).pts} points per game, ahead of ${topPts[1].name} (${st(topPts[1]).pts}) and ${topPts[2].name} (${st(topPts[2]).pts}). ${topReb[0].name} is the top rebounder at ${st(topReb[0]).trb} a game (minimum ${MIN_G} games).</p>
 
 ${H2(`The Best 6'7" Players in the NBA Right Now`)}
+<h3 class="font-headline-md text-[20px] mt-md mb-xs">Best 6'7" NBA Players Right Now (2026-27), by BPM</h3>
+<p>This table ranks this season's play by Box Plus/Minus (BPM), Basketball-Reference's estimate of points per 100 possessions a player adds over a league-average player, among the ${ranked.length} players listed at 6'7" with at least ${R_G} games and ${R_MPG} minutes a game. Data as of ${STATS_DATE}.</p>
+${table(['#', 'Player', 'Team', 'Pos.', 'BPM', 'WS', 'PPG', 'RPG', 'APG'], rankRows)}
+<p class="article-caption">BPM and Win Shares (WS) from the Advanced table on Basketball-Reference team pages, ${STATS_DATE}; per-game stats from its season totals. For traded players, BPM is the minutes-weighted average of each team stint and WS is the sum.</p>
+<h3 class="font-headline-md text-[20px] mt-md mb-xs">By career résumé</h3>
 <p>Any ranking is partly a matter of taste, so I stuck to the record books for this one. Players are ordered by All-Star selections, then titles and major awards. Each honor comes from the player's career page on Basketball-Reference or Wikipedia.</p>
 ${table(['#', 'Player', 'Team', 'Career Highlights'], bestRows)}
 <p><strong>LaMelo Ball</strong> is the biggest name here, meme or no meme. He won Rookie of the Year in 2020-21, has an All-Star nod and plays for Minnesota now. <strong>Khris Middleton</strong> has the better résumé, though. He's a three-time All-Star and was a key piece of Milwaukee's 2021 title team, and these days he's in Washington. What jumps out about this group is the defense. <strong>Dyson Daniels</strong>, <strong>OG Anunoby</strong> and <strong>Ausar Thompson</strong> have all led the NBA in steals, and Daniels picked up Most Improved Player in 2024-25. Want the full numbers? Basketball-Reference has them for ${bref('ballla01', 'LaMelo Ball')} and ${bref('daniedy01', 'Dyson Daniels')}.</p>
@@ -204,7 +231,8 @@ ${faqs.map(([q, a]) => `<div><h3 class="font-headline-md text-[18px] mb-1">${esc
 ${H2('Sources')}
 <ul class="list-disc pl-lg space-y-2">
 <li><a href="https://www.basketball-reference.com/leagues/NBA_2027.html" class="text-primary underline" rel="noopener" target="_blank">Basketball-Reference — 2026-27 NBA season and team rosters</a></li>
-<li><a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" class="text-primary underline" rel="noopener" target="_blank">Basketball-Reference — 2026-27 NBA player per-game stats</a> (PPG and RPG, as of ${STATS_DATE})</li>
+<li><a href="https://www.basketball-reference.com/leagues/NBA_2027_per_game.html" class="text-primary underline" rel="noopener" target="_blank">Basketball-Reference — 2026-27 NBA player per-game stats</a> (PPG, RPG and APG, as of ${STATS_DATE})</li>
+<li><a href="https://www.basketball-reference.com/leagues/NBA_2027.html" class="text-primary underline" rel="noopener" target="_blank">Basketball-Reference — 2026-27 team pages</a> (season totals and Advanced tables: BPM and Win Shares, as of ${STATS_DATE})</li>
 <li><a href="https://en.wikipedia.org/wiki/Julius_Erving" class="text-primary underline" rel="noopener" target="_blank">Wikipedia — Julius Erving</a> (plus the profiles of Barry, Drexler, Pierce, King, Marion, Middleton, Barnes and Grant)</li>
 <li><a href="https://en.wikipedia.org/wiki/6-7" class="text-primary underline" rel="noopener" target="_blank">Wikipedia — 6-7 (meme)</a></li>
 <li><a href="https://whyy.org/articles/meaning-6-7-skrilla-philadelphia/" class="text-primary underline" rel="noopener" target="_blank">WHYY — What "6-7" means and its Philadelphia roots</a></li>
